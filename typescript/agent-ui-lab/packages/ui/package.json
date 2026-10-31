@@ -1,0 +1,23 @@
+{
+  "name": "@agent-ui/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "@agent-ui/ag-ui-contracts": "*",
+    "@agent-ui/agent-runtime": "*",
+    "@agent-ui/ai-client": "*",
+    "@agent-ui/auth": "*",
+    "@agent-ui/mock-services": "*",
+    "@agent-ui/telemetry": "*",
+    "lucide-react": "1.65.0"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

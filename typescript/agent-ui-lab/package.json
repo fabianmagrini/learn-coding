@@ -1,0 +1,41 @@
+{
+  "name": "agent-ui-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @agent-ui/banking-copilot",
+    "dev:banking": "npm run dev -w @agent-ui/banking-copilot",
+    "dev:review": "npm run dev -w @agent-ui/pr-review",
+    "dev:incident": "npm run dev -w @agent-ui/incident-commander",
+    "dev:designer": "npm run dev -w @agent-ui/solution-designer",
+    "dev:onboarding": "npm run dev -w @agent-ui/onboarding",
+    "dev:analytics": "npm run dev -w @agent-ui/analytics-studio",
+    "dev:document": "npm run dev -w @agent-ui/document-studio",
+    "dev:tower": "npm run dev -w @agent-ui/agent-control-tower",
+    "typecheck": "tsc --noEmit -p tooling/configs/tsconfig.all.json",
+    "build": "npm run typecheck && npm run build --workspaces --if-present",
+    "test": "vitest run --config tooling/configs/vitest.config.ts",
+    "test:watch": "vitest --config tooling/configs/vitest.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm test && npm run build && npm run format:check"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "30.1.3",
+    "prettier": "3.6.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

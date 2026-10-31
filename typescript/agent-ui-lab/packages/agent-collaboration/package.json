@@ -1,0 +1,12 @@
+{
+  "name": "@agent-ui/agent-collaboration",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@agent-ui/ag-ui-contracts": "*"
+  }
+}

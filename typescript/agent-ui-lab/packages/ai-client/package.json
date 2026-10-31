@@ -1,0 +1,15 @@
+{
+  "name": "@agent-ui/ai-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@agent-ui/ag-ui-contracts": "*"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
+}
