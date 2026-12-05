@@ -33,7 +33,7 @@ Run this checklist before merging a change that affects layout or interaction:
 7. At a mobile viewport (approximately 390 × 844), open and close the navigation and confirm the laboratory content remains usable without horizontal page overflow.
 8. Check the browser console for uncaught errors and React warnings.
 
-Playwright runs desktop Chromium and an iPhone-sized Chromium context. Install its browser once with `npx playwright install chromium`. GitHub Actions installs the browser and runs all unit, coverage, build, and E2E checks for changes under `typescript/cryptolab`.
+Playwright runs desktop Chromium and an iPhone-sized Chromium context. Install its browser once with `npx playwright install chromium`. GitHub Actions runs browser tests in the version-matched `mcr.microsoft.com/playwright:v1.58.2-noble` container, avoiding dependence on the changing `ubuntu-latest` runner image. It runs all unit, coverage, build, and E2E checks for changes under `typescript/cryptolab`.
 
 ## Adding a feature
 
