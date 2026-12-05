@@ -8,16 +8,23 @@ CryptoLab is an educational system that makes cryptographic choices observable. 
 
 ```text
 React application
-  ├── labs and reusable presentation components
-  ├── static catalogue and synthetic estate data
-  └── domain modules
+  ├── App.tsx
+  │    ├── application shell and navigation
+  │    ├── laboratory views
+  │    ├── reusable presentation helpers
+  │    └── local interaction state
+  ├── data.ts
+  │    └── static catalogue and synthetic estate data
+  └── domain/
        ├── hashing and byte encoding
-       ├── ML-KEM learning state machine
+       ├── ML-KEM learning state transitions
        ├── cryptographic policies and compatibility
        └── discovery filtering and summaries
 ```
 
-`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, and small provider contracts. React owns interaction state and rendering only. `src/data.ts` provides synthetic demonstration records.
+`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is presently the application-composition layer: it owns rendering, local interaction state, lab-specific configuration, and synthetic benchmark generation.
+
+This is intentionally a small MVP, not yet a component-per-lab architecture. Extract a laboratory into its own feature module when it gains independent data loading, complex state, or enough presentation logic that `App.tsx` becomes difficult to navigate. Domain rules must remain independent of React during that evolution.
 
 ## Provider direction
 
@@ -43,4 +50,4 @@ Private keys must remain opaque provider handles. A future API should select pro
 
 ## Intended monorepo evolution
 
-When real providers arrive, split the project into `apps/web`, `apps/api`, `packages/contracts`, `packages/crypto-policy`, and provider packages. The current domain APIs are deliberately small enough to move without rewriting the UI.
+When real providers arrive, the target architecture is a split into `apps/web`, `apps/api`, `packages/contracts`, `packages/crypto-policy`, and provider packages. This is a future direction rather than the current repository layout. The current domain APIs are deliberately small enough to move without rewriting the UI.

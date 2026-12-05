@@ -7,7 +7,7 @@ CryptoLab uses Vitest, Testing Library, and jsdom.
 - Domain unit tests cover encoding, hashing, bounded KEM transitions, policy compatibility, and discovery queries.
 - UI journey tests cover hashing, ML-KEM progression/reset, crypto-policy consequences, and CBOM filtering.
 - `npm run build` supplies strict TypeScript and production-bundle verification.
-- Browser smoke testing remains appropriate for responsive layout and visual regressions.
+- A manual browser smoke test covers responsive layout and visual behavior that jsdom cannot verify.
 
 ## Commands
 
@@ -18,6 +18,21 @@ npm run build
 ```
 
 Coverage thresholds apply to `src/domain`: 90% lines/functions/statements and 80% branches. UI tests intentionally assert user-visible outcomes instead of component internals.
+
+## Manual browser smoke test
+
+Run this checklist before merging a change that affects layout or interaction:
+
+1. Run `npm run dev` and open the URL printed by Vite.
+2. At a desktop viewport (approximately 1440 × 900), confirm the command center, estate chart, activity list, and laboratory cards render without overlap.
+3. Open the classical lab, change the message, generate a digest, and confirm the status becomes **Verified**.
+4. Complete all four ML-KEM steps, confirm the final button is disabled, then reset the experiment.
+5. Select the PQC policy, confirm the Payment Gateway requires an update, and rotate the keys.
+6. Filter discovery findings by `sha-256` and confirm only the certificate-chain finding remains.
+7. At a mobile viewport (approximately 390 × 844), open and close the navigation and confirm the laboratory content remains usable without horizontal page overflow.
+8. Check the browser console for uncaught errors and React warnings.
+
+There is not yet an automated real-browser suite. When browser behavior becomes release-critical, add Playwright and expose it through an `npm run test:e2e` script rather than relying on undocumented local tooling.
 
 ## Adding a feature
 

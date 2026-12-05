@@ -4,12 +4,21 @@ An interactive post-quantum cryptography and crypto-agility learning playground.
 
 ## Run locally
 
+### Prerequisites
+
+- Node.js `20.19+` or `22.12+` (Node.js 22 LTS or newer is recommended)
+- npm 10 or newer
+
+The browser application does not require Node.js 24. Node.js 24 is only required when a future native ML-KEM or ML-DSA provider service is introduced.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Then open the URL printed by Vite.
+
+Use `npm ci` for a reproducible installation from `package-lock.json`. Use `npm install` only when intentionally changing dependencies.
 
 ## Included in this MVP
 

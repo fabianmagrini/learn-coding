@@ -23,4 +23,6 @@ CryptoLab is a learning environment, not a production cryptographic system.
 
 ## Reporting
 
-Do not submit real secrets or real customer data in an issue. Describe the affected component and a minimal synthetic reproduction.
+This educational project does not currently offer a private vulnerability-reporting or security-response program. For defects involving only synthetic CryptoLab data, open a [GitHub issue](https://github.com/fabianmagrini/learn-coding/issues) and include the affected component, impact, and a minimal synthetic reproduction.
+
+Do not submit real secrets, credentials, customer data, exploit material targeting a real system, or other sensitive information in a public issue. If a report cannot be safely demonstrated with synthetic data, do not publish it through this repository. Use the affected product or dependency maintainer's official private security channel instead.
