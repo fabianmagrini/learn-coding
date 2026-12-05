@@ -19,7 +19,7 @@ npm run build
 npm run test:e2e
 ```
 
-Coverage thresholds apply to `src/domain` and `server`: 85% lines/functions/statements and 80% branches. UI tests intentionally assert user-visible outcomes instead of component internals.
+Coverage thresholds apply to `src/domain` and `server`: 100% statements, branches, functions, and lines. UI tests intentionally assert user-visible outcomes instead of component internals.
 
 ## Manual browser smoke test
 

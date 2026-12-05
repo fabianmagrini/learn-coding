@@ -12,7 +12,7 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/domain/**/*.ts', 'server/**/*.ts'],
       exclude: ['server/index.ts'],
-      thresholds: { lines: 85, functions: 85, branches: 80, statements: 85 },
+      thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },
     },
   },
 });

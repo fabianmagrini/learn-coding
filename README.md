@@ -86,7 +86,7 @@ Interactive learning environment for exploring classical cryptography, post-quan
 - **Features**: Eight connected laboratories, real browser and API-backed classical experiments, real ML-KEM-768 execution, persisted experiment evidence, signature-size benchmarking, simulated bank policy migration, CBOM-oriented discovery, AI remediation workflows, and an enterprise Crypto Storm scenario.
 - **Technology Stack**: React 19, TypeScript, Vite, Fastify, SQLite, Node.js Crypto, Noble Post-Quantum, Web Crypto, Vitest, Testing Library, Playwright
 - **Architecture**: Capability-specific providers keep private keys behind expiring opaque handles; an orchestration service persists only public and redacted evidence, while framework-independent domain modules isolate policies and discovery rules from React.
-- **Quality**: Strict web and API production builds, 30 unit and integration tests, Playwright desktop/mobile smoke tests, enforced coverage thresholds, dependency auditing, and dedicated architecture, security, runtime, and testing documentation.
+- **Quality**: Strict web and API production builds, 31 unit and integration tests, Playwright desktop/mobile smoke tests, enforced 100% domain and service coverage, dependency auditing, and dedicated architecture, security, runtime, and testing documentation.
 
 ### Node.js
 
