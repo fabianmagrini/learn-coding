@@ -1,19 +1,19 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { webcrypto } from 'node:crypto';
-import { afterEach } from 'vitest';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { webcrypto } from "node:crypto";
+import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
-  if (typeof window !== 'undefined') window.history.replaceState({}, '', '/');
+  if (typeof window !== "undefined") window.history.replaceState({}, "", "/");
 });
 
-Object.defineProperty(globalThis, 'crypto', {
+Object.defineProperty(globalThis, "crypto", {
   value: webcrypto,
   configurable: true,
 });
 
-Object.defineProperty(globalThis, 'scrollTo', {
+Object.defineProperty(globalThis, "scrollTo", {
   value: () => undefined,
   configurable: true,
 });

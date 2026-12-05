@@ -1,0 +1,70 @@
+# Contributing CryptoLab lessons
+
+CryptoLab lessons teach cryptographic reasoning through repeatable evidence, not feature tours. This guide is the authoring contract for people and coding agents.
+
+## Before authoring
+
+1. Select one stable item from the [learning backlog](LEARNING-BACKLOG.md) and confirm its dependencies.
+2. Read [AGENTS.md](../AGENTS.md), the relevant [ADRs](decisions/README.md), and the runtime/security documentation.
+3. Write the learner outcome, audience, prerequisites, misconceptions, acceptance criteria, and required primary sources before UI code.
+4. Identify which claims are standard-defined, measured, derived, illustrative, or hypothetical.
+
+Use synthetic messages and identities. Never paste credentials, production data, private keys, shared secrets, or learner content into a lesson, fixture, screenshot, log, or test output.
+
+## Required learning sequence
+
+A complete lesson follows **Learn → Predict → Run → Inspect → Challenge → Check → Continue**.
+
+| Activity | Learner purpose | Authoring requirement |
+| --- | --- | --- |
+| Learn | Build the mental model | Short explanation, misconceptions, and auditable claims |
+| Predict | Commit to an expectation | Ask before revealing results; explain each option |
+| Run | Observe behavior | Identify real versus simulated execution and provider |
+| Inspect | Read the evidence | Explain artifacts, protection needs, sizes, and provenance |
+| Challenge | Explore failure safely | Classify mathematical, protocol, or policy failure and provide reset |
+| Check | Test understanding | Explain correct and incorrect answers; allow retry |
+| Continue | Connect concepts | Name the next lesson and why it follows |
+
+Optional mathematical and enterprise depth must not block the main journey. A learner must be able to complete every interaction by keyboard, understand state without color, use reduced motion, and access a textual equivalent for every diagram.
+
+## Typed content
+
+Lesson definitions must parse with `lessonSchema` in `src/learning/schema.ts`. Use stable kebab-case IDs; IDs become persistence and deep-link contracts, so do not rename them casually. Do not add lesson-only object shapes when a shared activity can represent the behavior.
+
+Every lesson supplies:
+
+- audience, prerequisites, objectives, duration, misconceptions, and review date;
+- references and claim-level provenance;
+- unique lesson, section, activity, objective, claim, and reference IDs;
+- at least one section and activity;
+- a valid choice for each prediction and knowledge check;
+- a next lesson through the continue activity.
+
+Schema changes require tests, documentation, migration consideration, and an ADR update or replacement.
+
+## Evidence and citations
+
+Prefer standards bodies, RFCs, official provider/runtime documentation, and original research. Blogs may clarify a concept but cannot be the sole authority for a standard or security claim.
+
+| Provenance | Use for | Required context |
+| --- | --- | --- |
+| `standard-defined` | Parameters or behavior specified by a standard | At least one primary reference |
+| `measured` | Locally observed duration, size, or outcome | Provider and environment |
+| `derived` | A conclusion calculated from cited inputs | Source references and derivation in prose |
+| `illustrative` | Deliberately invented teaching values | Explicitly label as illustrative |
+| `hypothetical` | Threat or migration scenario | Explicitly label assumptions |
+
+Do not imply equivalent security from key size, universal performance from browser timing, authentication from a KEM, or real-world quantum capability from a toy simulation. Record the date a source was accessed and the date the lesson was reviewed.
+
+## Review and verification
+
+Add schema tests for valid content and each new validation rule. Match implementation tests to their layer: domain rules use unit tests, provider behavior uses provider contracts, APIs use Fastify injection, React interactions use Testing Library, and complete learner journeys use Playwright.
+
+Run:
+
+```bash
+npm run verify
+npm run verify:full
+```
+
+Before marking a backlog item complete, add evidence links beside the item and obtain human review for security claims, mathematics, new providers, secret handling, dependencies, and standard-defined claims. Completion requires current documentation, passing accessibility/security checks, and no unsupported claim.

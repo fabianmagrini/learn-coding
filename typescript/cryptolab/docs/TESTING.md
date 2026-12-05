@@ -1,25 +1,24 @@
 # Testing strategy
 
-CryptoLab uses Vitest, Testing Library, and jsdom.
+CryptoLab uses Vitest, Testing Library, jsdom, Playwright, architecture fitness checks, and documentation link checks.
 
 ## Test layers
 
 - Domain unit tests cover encoding, hashing, bounded KEM transitions, policy compatibility, discovery queries, key expiry, and provider contracts.
 - API integration tests execute AES-GCM, ECDSA, and ML-KEM-768 against in-memory SQLite and validate persistence, redaction, rejection, and retrieval.
 - UI journey tests cover hashing, ML-KEM progression/reset, crypto-policy consequences, and CBOM filtering.
+- `npm run architecture:check` prevents forbidden dependency directions.
 - `npm run build` supplies strict TypeScript and production-bundle verification.
-- Playwright smoke tests cover deep links, real Web Crypto behavior, mobile navigation, and browser-console errors.
+- Playwright smoke tests cover deep links, real Web Crypto behavior, mobile navigation, browser-console errors, and Axe WCAG A/AA checks across key routes at desktop and mobile sizes.
 
 ## Commands
 
 ```bash
-npm test
-npm run test:coverage
-npm run build
-npm run test:e2e
+npm run verify
+npm run verify:full
 ```
 
-Coverage thresholds apply to `src/domain` and `server`: 100% statements, branches, functions, and lines. UI tests intentionally assert user-visible outcomes instead of component internals.
+`verify` runs formatting, architecture, unit/integration, coverage, build, and documentation checks. `verify:full` adds Playwright and a high-severity dependency audit. Coverage thresholds apply to `src/domain`, `src/learning`, and `server`: 100% statements, branches, functions, and lines. UI tests intentionally assert user-visible outcomes instead of component internals.
 
 ## Manual browser smoke test
 

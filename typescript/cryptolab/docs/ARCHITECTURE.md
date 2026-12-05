@@ -10,11 +10,11 @@ CryptoLab is an educational system that makes cryptographic choices observable. 
 React application
   ├── App.tsx
   │    ├── route-driven application shell and navigation
-  │    ├── remaining MVP laboratory views
-  │    ├── reusable presentation helpers
-  │    └── local interaction state
+  │    └── feature composition through the public feature surface
   ├── features/
-  │    └── classical lab and its interaction state
+  │    ├── one deep module per laboratory
+  │    ├── feature-owned interaction state and presentation
+  │    └── index.ts public application surface
   ├── components/
   │    └── shared laboratory presentation primitives
   ├── data.ts
@@ -35,9 +35,9 @@ Fastify experiment service
   └── SQLite public experiment evidence
 ```
 
-`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, browser cryptographic operations, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is the route-driven application-composition layer and still owns several MVP labs and synthetic benchmark generation. The classical lab demonstrates the intended feature boundary under `src/features/classical`.
+`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, browser cryptographic operations, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is a thin route and application-composition layer. Each laboratory hides its interaction and presentation decisions behind an entry point under `src/features`; `src/features/index.ts` is the public surface visible to composition.
 
-This is intentionally an incremental feature architecture, not yet a component-per-lab structure. Extract another laboratory when it gains independent data loading, complex state, or enough presentation logic that `App.tsx` becomes difficult to navigate. Domain rules must remain independent of React during that evolution.
+This is a feature-oriented modular architecture. A feature is deep when its small entry surface hides cohesive behavior and decisions; depth is not created by splitting every visual fragment into another file. Extract reusable domain rules only when they are framework-independent, and shared presentation only when it expresses recurring visual semantics. `npm run architecture:check` makes the documented dependency direction executable.
 
 Laboratories have stable routes (`/labs/classical`, `/labs/pqc`, and so on). Browser history, direct navigation, and refresh therefore preserve the selected lab.
 
@@ -65,6 +65,7 @@ Private keys remain opaque provider handles. The API validates inputs at its bou
 3. Keep provider-specific APIs behind narrow capability interfaces.
 4. Treat measured results and illustrative values as different data types and label them in the UI.
 5. Add a user-journey test for every new interactive lab flow.
+6. Expose feature entry points through `src/features/index.ts`; do not deep-import feature implementation from application composition.
 
 ## Intended monorepo evolution
 

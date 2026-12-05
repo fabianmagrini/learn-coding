@@ -2,6 +2,8 @@
 
 An interactive post-quantum cryptography and crypto-agility learning playground.
 
+CryptoLab is also an architecture learning example: it uses deep feature and service modules, explicit trust boundaries, executable dependency rules, and layered tests. See [Engineering Standards](docs/ENGINEERING-STANDARDS.md).
+
 ## Run locally
 
 ### Prerequisites
@@ -40,26 +42,32 @@ The guided PQC walkthrough is conceptual; the provider runtime performs real ML-
 ## Quality checks
 
 ```bash
-npm test
-npm run test:coverage
-npm run build
-npm run test:e2e
+npm run verify
+npm run verify:full
 ```
+
+`verify` runs formatting, unit/integration tests, coverage, the production build, and documentation link checks. `verify:full` also runs browser journeys and the dependency audit.
 
 ## Project structure
 
 ```text
 src/components/ Shared laboratory presentation components
 src/domain/     Framework-independent cryptographic rules and provider seams
-src/features/   Feature-owned laboratory UI and interaction state
+src/features/   Deep feature modules exposed through one public surface
+src/learning/   Versioned lesson, activity, claim, and progress contracts
 server/         Fastify API, providers, key vault, orchestration and SQLite
 src/test/       Shared browser-like test setup
 src/App.tsx     Routed application shell and remaining MVP labs
 src/data.ts     Typed synthetic catalogue and estate records
 e2e/            Playwright desktop and mobile smoke tests
-docs/           Architecture, testing, and security decisions
+docs/learning/  Long-form learning guides and their authoring conventions
+docs/decisions/ Durable architecture decision records
+fixtures/       Synthetic educational inputs only
+AGENTS.md       Repository rules for human and agentic contributors
 ```
 
-Read [Architecture](docs/ARCHITECTURE.md), [Testing](docs/TESTING.md), and [Security](docs/SECURITY.md) before adding a real cryptographic provider.
+Read [Architecture](docs/ARCHITECTURE.md), [Engineering Standards](docs/ENGINEERING-STANDARDS.md), [Testing](docs/TESTING.md), and [Security](docs/SECURITY.md) before adding a real cryptographic provider.
 
 The API and evidence model are documented in [Experiment Runtime](docs/EXPERIMENT-RUNTIME.md).
+
+Educational work is planned and tracked in the [Learning Backlog](docs/LEARNING-BACKLOG.md). The active milestone is the gold-standard ML-KEM-768 lesson. Before contributing learning content, read the [lesson authoring guide](docs/CONTRIBUTING-LESSONS.md) and the [agent instructions](AGENTS.md).

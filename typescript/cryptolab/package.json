@@ -19,15 +19,19 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "format": "prettier --write \"{server,src/features/experiments}/**/*.{ts,tsx}\"",
-    "format:check": "prettier --check \"{server,src/features/experiments}/**/*.{ts,tsx}\""
+    "architecture:check": "node scripts/check-architecture.mjs",
+    "docs:check": "node scripts/check-doc-links.mjs",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"server/**/*.ts\" \"e2e/**/*.ts\" \"*.{ts,tsx,mjs}\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"server/**/*.ts\" \"e2e/**/*.ts\" \"*.{ts,tsx,mjs}\" \"scripts/**/*.mjs\"",
+    "verify": "npm run format:check && npm run architecture:check && npm test && npm run test:coverage && npm run build && npm run docs:check",
+    "verify:full": "npm run verify && npm run test:e2e && npm audit --audit-level=high"
   },
   "dependencies": {
     "@fastify/rate-limit": "11.3.0",
     "@noble/post-quantum": "0.7.1",
     "@vitejs/plugin-react": "6.3.1",
     "fastify": "5.12.8",
-    "lucide-react": "1.87.0",
+    "lucide-react": "1.88.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.7",
@@ -36,7 +40,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "1.58.2",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.14",

@@ -1,0 +1,7 @@
+# Learning fixtures
+
+This directory contains deliberately synthetic, reusable inputs for lessons and tests. Fixtures make examples deterministic and prevent personal, confidential, or production data from entering the repository.
+
+Allowed fixture categories include invented messages, public artifacts, malformed inputs, and tampered variants. Private keys and shared secrets must be generated ephemerally by the approved provider and must never be committed, logged, snapshotted, or persisted here.
+
+Every fixture must state its teaching purpose, use obviously fictional identities, and avoid values that could be mistaken for production measurements. A tampered fixture must retain its untampered source so learners can compare them.

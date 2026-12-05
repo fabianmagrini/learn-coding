@@ -1,0 +1,287 @@
+# CryptoLab learning backlog
+
+This is the source of truth for CryptoLab's educational experience roadmap. Update item status and acceptance evidence in the same change that implements an item.
+
+## Tracking conventions
+
+| Marker | Status | Meaning |
+| --- | --- | --- |
+| `[ ]` | Planned | Accepted into the backlog but not started |
+| `[-]` | In progress | Active implementation work exists |
+| `[x]` | Complete | Acceptance criteria are implemented and verified |
+| `[?]` | Blocked | Cannot proceed; document the blocker beside the item |
+
+Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancement). Stable IDs must not be reused. If scope is removed, retain the item and mark it cancelled with a short decision note.
+
+## AF — Architecture Fitness (complete)
+
+**Goal:** Make CryptoLab an inspectable example of deep modules, explicit dependency direction, modern tooling, and layered verification.
+
+- [x] **AF.1 · P0** — Extract laboratory behavior behind a feature public surface — Evidence: [feature index](../src/features/index.ts) and [application composition](../src/App.tsx)
+- [x] **AF.2 · P0** — Enforce dependency direction in CI — Evidence: [architecture fitness check](../scripts/check-architecture.mjs), invoked by `.github/workflows/cryptolab-ci.yml`
+- [x] **AF.3 · P0** — Format the complete TypeScript source tree — Evidence: [canonical scripts](../package.json)
+- [x] **AF.4 · P0** — Document deep-module and technology policy — Evidence: [engineering standards](ENGINEERING-STANDARDS.md) and [ADR 0006](decisions/0006-deep-feature-modules.md)
+- [x] **AF.5 · P0** — Align current browser tooling and full verification — Evidence: [package manifest](../package.json), [Playwright configuration](../playwright.config.ts), and [testing strategy](TESTING.md)
+
+## Current focus
+
+**Active milestone:** M1 — Gold-standard ML-KEM-768 lesson  
+**Immediate sprint:** M1.1 through M1.6  
+**Outcome:** A learner can understand the KEM flow, predict outcomes, execute real ML-KEM-768, and inspect safe evidence.  
+**Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
+
+## Shared lesson model
+
+Every complete lesson follows this sequence:
+
+1. **Learn** — introduce the concept.
+2. **Predict** — record the learner's expectation.
+3. **Run** — execute a real or explicitly labelled simulated experiment.
+4. **Inspect** — explain artifacts and evidence.
+5. **Challenge** — safely produce and understand a failure.
+6. **Check** — answer explained knowledge questions.
+7. **Continue** — recommend the next concept.
+
+Every lesson includes objectives, prerequisites, estimated time, progressive depth, misconceptions, primary references, provenance labels, and locally saved progress.
+
+---
+
+## M1 — Gold-standard ML-KEM-768 lesson
+
+**Goal:** Establish the reusable educational pattern through the most important post-quantum experiment.  
+**Estimate:** 2–3 weeks.  
+**Milestone done when:** A learner completes the lesson, executes real ML-KEM-768, inspects public evidence, explores safe failures, explains the authentication boundary, passes the knowledge check, and resumes after refresh.
+
+- [ ] **M1.1 · P0 — Reusable lesson shell**
+  - Direct lesson URL, section progress, previous/next navigation, resume/reset, estimated time, prerequisites, objectives, and optional depth.
+  - Acceptance: keyboard-complete, refresh-safe, reusable without ML-KEM-specific logic.
+- [ ] **M1.2 · P0 — Objectives and prerequisite check** · Depends on M1.1
+  - Cover public/private keys, shared secrets, symmetric encryption, and untrusted channels.
+  - Acceptance: skippable; incorrect answers link to refreshers; no certification claim.
+- [ ] **M1.3 · P0 — Interactive KEM sequence** · Depends on M1.1
+  - Key generation, public-key transfer, encapsulation, ciphertext transfer, and decapsulation.
+  - Acceptance: forward/back/reset; synchronized participants and artifacts; secrets never shown on the channel.
+- [ ] **M1.4 · P0 — Prediction prompts** · Depends on M1.3
+  - Predict public artifacts, transmitted values, tampering behavior, and authentication properties.
+  - Acceptance: predictions precede results and misconceptions receive explanations.
+- [ ] **M1.5 · P0 — Real ML-KEM execution** · Uses existing experiment runtime
+  - Execute key generation, encapsulation, decapsulation, secret comparison, measurement, and evidence persistence.
+  - Acceptance: opaque private key; redacted shared secret; exact sizes; claim provenance; educational failure state.
+- [ ] **M1.6 · P0 — Artifact inspector** · Depends on M1.5
+  - Explain public key, key handle, ciphertext, shared-secret length, provider, duration, and assertions.
+  - Acceptance: diagram synchronization, protected-material guidance, size and provenance always visible.
+- [ ] **M1.7 · P0 — Safe failure challenges** · Depends on M1.5
+  - Modified ciphertext, wrong private key, random ciphertext, ciphertext/application-data confusion, and false authentication assumptions.
+  - Acceptance: synthetic-only; mathematical/protocol/policy classification; resettable; implicit rejection explained.
+- [ ] **M1.8 · P1 — Module-LWE intuition** · Depends on M1.3
+  - Vectors, matrices, modular arithmetic, structured lattices, small errors, and simplified adjustable-noise visualization.
+  - Acceptance: simplifications clearly labelled and mathematical depth is optional.
+- [ ] **M1.9 · P1 — Engineering and enterprise implications** · Depends on M1.6
+  - Sizes, TLS implications, authentication, hybrid deployment, lifecycle, interoperability, versioning, downgrade resistance, migration sequencing.
+- [ ] **M1.10 · P1 — Knowledge check** · Depends on M1.2–M1.9
+  - Five to eight explained, retryable questions with local completion tracking.
+- [ ] **M1.11 · P0 — Primary references and provenance**
+  - NIST FIPS 203, NIST SP 800-227, provider documentation, and relevant protocol sources.
+  - Acceptance: security and size claims cite primary sources and use standard-defined/measured/illustrative/hypothetical/derived labels.
+- [ ] **M1.12 · P0 — Accessibility and journey tests** · Depends on all M1 work
+  - Navigation, persistence, prediction, execution, failures, quiz feedback, mobile, keyboard, reduced motion, labels, and console cleanliness.
+
+---
+
+## M2 — Learning platform foundation
+
+**Goal:** Generalize the M1 lesson infrastructure for every laboratory.
+
+- [x] **M2.1 · P0** — Typed lesson and section definitions — Evidence: [versioned lesson schema](../src/learning/schema.ts) and [schema tests](../src/learning/schema.test.ts)
+- [x] **M2.2 · P0** — Typed activity schema and content validation — Evidence: [discriminated activity schema](../src/learning/schema.ts) and [authoring rules](CONTRIBUTING-LESSONS.md)
+- [ ] **M2.3 · P0** — Versioned local progress storage
+- [ ] **M2.4 · P0** — Resume, reset, and completion summaries
+- [ ] **M2.5 · P1** — Quick, engineering, mathematical, and enterprise depth levels
+- [ ] **M2.6 · P0** — Reusable prediction activities
+- [ ] **M2.7 · P0** — Reusable challenge activities
+- [ ] **M2.8 · P0** — Reusable knowledge checks with explained answers
+- [ ] **M2.9 · P0** — Claim provenance component
+- [ ] **M2.10 · P1** — Accessible glossary popover
+- [ ] **M2.11 · P1** — Related concepts and next-lesson recommendations
+- [ ] **M2.12 · P1** — Learner progress export and deletion
+
+**Done when:** A new lesson is primarily typed content and activities, without duplicating navigation, progress, quiz, reference, or persistence logic.
+
+## M3 — Classical cryptography learning path
+
+**Goal:** Teach the foundations required for post-quantum learning.
+
+- [ ] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption
+- [ ] **M3.2 · P0** — HMAC: shared-key authentication and MAC versus signature
+- [ ] **M3.3 · P0** — HKDF: extract/expand, salt, context, and domain separation
+- [ ] **M3.4 · P0** — AES-256-GCM: confidentiality, integrity, nonce, tag, associated data, and tampering
+- [ ] **M3.5 · P0** — ECDSA P-256: signing, verification, hashing, nonce safety, and modified-message failure
+- [ ] **M3.6 · P0** — X25519: agreement, ephemeral keys, forward secrecy, authentication boundary, and KDF requirement
+- [ ] **M3.7 · P1** — RSA: modular arithmetic, padding, encryption/signature distinction, sizes, and quantum exposure
+
+**Done when:** Learners can distinguish hashing, encryption, MACs, signatures, KDFs, and key agreement.
+
+## M4 — Post-quantum algorithm path
+
+**Goal:** Extend the M1 lesson pattern across standardized PQC.
+
+- [ ] **M4.1 · P1** — ML-KEM-512 comparison
+- [ ] **M4.2 · P1** — ML-KEM-1024 comparison
+- [ ] **M4.3 · P0** — ML-DSA-44 lesson
+- [ ] **M4.4 · P0** — ML-DSA-65 lesson
+- [ ] **M4.5 · P1** — ML-DSA-87 lesson
+- [ ] **M4.6 · P1** — SLH-DSA lesson
+- [ ] **M4.7 · P1** — Lattice intuition module
+- [ ] **M4.8 · P1** — Hash-based signature intuition
+- [ ] **M4.9 · P0** — Security-category comparison
+- [ ] **M4.10 · P0** — Key, ciphertext, and signature-size comparison
+- [ ] **M4.11 · P1** — Provider interoperability experiments
+- [ ] **M4.12 · P1** — PQC algorithm-selection guide
+
+## M5 — Hybrid migration path
+
+**Goal:** Explain transition without a flag-day replacement.
+
+- [ ] **M5.1 · P0** — X25519 and ML-KEM refreshers
+- [ ] **M5.2 · P0** — Hybrid shared-secret combination
+- [ ] **M5.3 · P0** — KDF and transcript binding
+- [ ] **M5.4 · P0** — Authentication in hybrid protocols
+- [ ] **M5.5 · P0** — Downgrade attack simulation
+- [ ] **M5.6 · P1** — Compatibility matrix
+- [ ] **M5.7 · P1** — Hybrid TLS walkthrough
+- [ ] **M5.8 · P1** — Certificate and handshake-size impact
+- [ ] **M5.9 · P0** — Migration sequencing exercise
+
+## M6 — Quantum threat learning path
+
+**Goal:** Explain the threat accurately without overstating current capabilities.
+
+- [ ] **M6.1 · P0** — Quantum-computing primer
+- [ ] **M6.2 · P1** — Small Shor demonstration
+- [ ] **M6.3 · P1** — Small Grover demonstration
+- [ ] **M6.4 · P0** — Symmetric versus asymmetric impact
+- [ ] **M6.5 · P0** — Harvest-now-decrypt-later timeline
+- [ ] **M6.6 · P0** — Mosca inequality calculator
+- [ ] **M6.7 · P0** — Data-lifetime risk exercise
+- [ ] **M6.8 · P0** — “What this simulation does not prove” module
+- [ ] **M6.9 · P1** — Unexpected algorithm advisory scenario
+
+## M7 — Benchmarking and protocol impact
+
+**Goal:** Teach cryptographic selection as an engineering trade-off.
+
+- [ ] **M7.1 · P0** — Reproducible methodology, warm-up, and repeated measurements
+- [ ] **M7.2 · P0** — Median and percentile reporting
+- [ ] **M7.3 · P0** — Provider and environment metadata
+- [ ] **M7.4 · P0** — Key, ciphertext, and signature-size comparisons
+- [ ] **M7.5 · P1** — TLS, JWT, HTTP-header, and certificate-chain impact
+- [ ] **M7.6 · P1** — Throughput and concurrency
+- [ ] **M7.7 · P0** — Measured versus illustrative labels
+- [ ] **M7.8 · P1** — Benchmark interpretation guide
+
+## M8 — Crypto-agility learning path
+
+**Goal:** Demonstrate that algorithm replacement is a lifecycle and architecture problem.
+
+- [ ] **M8.1 · P0** — Policy-profile tutorial and provider selection
+- [ ] **M8.2 · P0** — Key rotation and versioned formats
+- [ ] **M8.3 · P0** — Backward compatibility and dual-read/write migration
+- [ ] **M8.4 · P0** — Downgrade prevention
+- [ ] **M8.5 · P0** — Service compatibility testing
+- [ ] **M8.6 · P1** — Failed migration recovery
+- [ ] **M8.7 · P0** — Second Crypto Storm exercise
+- [ ] **M8.8 · P1** — Architecture decision and migration retrospective
+
+## M9 — Discovery and CBOM learning path
+
+**Goal:** Teach how organizations discover and manage their cryptographic estate.
+
+- [ ] **M9.1 · P0** — Cryptographic asset taxonomy
+- [ ] **M9.2 · P0** — Source-scanning walkthrough and hard-coded algorithm discovery
+- [ ] **M9.3 · P1** — Certificate and TLS discovery
+- [ ] **M9.4 · P1** — Transitive cryptographic dependencies
+- [ ] **M9.5 · P0** — Evidence confidence and false positives
+- [ ] **M9.6 · P0** — CycloneDX CBOM generation and inspector
+- [ ] **M9.7 · P1** — Dependency graph
+- [ ] **M9.8 · P0** — Risk prioritization and migration backlog
+
+## M10 — AI-assisted remediation path
+
+**Goal:** Teach governed AI use in cryptographic engineering.
+
+- [ ] **M10.1 · P0** — Verified result versus hypothesis
+- [ ] **M10.2 · P0** — Deterministic tool use
+- [ ] **M10.3 · P1** — Educational weakened-cipher investigation
+- [ ] **M10.4 · P0** — CBOM risk explanation and migration recommendations
+- [ ] **M10.5 · P0** — Proposed changes, generated tests, and verification
+- [ ] **M10.6 · P0** — Human approval gate and audit trail
+- [ ] **M10.7 · P0** — Prompt-injection and untrusted-source exercise
+- [ ] **M10.8 · P1** — Agent limitations knowledge check
+
+## M11 — Learning paths, navigation, and glossary
+
+**Goal:** Make the accumulated content easy to discover and complete.
+
+- [ ] **M11.1 · P0** — Beginner path
+- [ ] **M11.2 · P1** — Software-engineer path
+- [ ] **M11.3 · P1** — Security-engineer path
+- [ ] **M11.4 · P1** — Enterprise-architect path
+- [ ] **M11.5 · P0** — Post-quantum migration path
+- [ ] **M11.6 · P1** — AI and discovery path
+- [ ] **M11.7 · P0** — Searchable algorithm catalogue
+- [ ] **M11.8 · P0** — Searchable, keyboard-accessible glossary
+- [ ] **M11.9 · P1** — Bookmarks, estimated-time summaries, and progress dashboard
+
+## M12 — Written learning guides
+
+**Goal:** Keep the learning journey useful without running the application.
+
+- [ ] **M12.1 · P0** — `START-HERE.md`
+- [ ] **M12.2 · P0** — `CRYPTOGRAPHY-FUNDAMENTALS.md`
+- [ ] **M12.3 · P0** — `POST-QUANTUM-PRIMER.md`
+- [ ] **M12.4 · P0** — `ML-KEM-WALKTHROUGH.md`
+- [ ] **M12.5 · P1** — `HYBRID-MIGRATION.md`
+- [ ] **M12.6 · P1** — `CRYPTO-AGILITY.md`
+- [ ] **M12.7 · P1** — `CBOM-AND-DISCOVERY.md`
+- [ ] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`
+- [ ] **M12.9 · P1** — `THREAT-MODELLING.md`
+- [ ] **M12.10 · P1** — `AI-ASSISTED-REMEDIATION.md`
+- [ ] **M12.11 · P0** — `GLOSSARY.md`
+
+Each guide includes audience, prerequisites, objectives, time, concepts, hands-on steps, misconceptions, review questions, primary references, and the next guide.
+
+---
+
+## Cross-cutting requirements
+
+These are acceptance requirements for every milestone rather than separate future work:
+
+- **Accessibility:** keyboard completion, focus visibility, screen-reader labels, non-color status, reduced motion, chart alternatives, and automated checks.
+- **Content quality:** primary sources, claim provenance, review dates, consistent terminology, simulation boundaries, and no unsupported security claims.
+- **Learner privacy:** local-only progress by default, no account, export/delete support, synthetic data, and no certification claims.
+- **Engineering quality:** typed content, validation, unit/integration/Playwright coverage, link checks, mobile verification, no console warnings, and CI enforcement.
+
+## Delivery order
+
+1. M1 — Gold-standard ML-KEM lesson
+2. M2 — Learning platform foundation
+3. M3 — Classical foundations
+4. M5 — Hybrid migration
+5. M8 — Crypto-agility
+6. M4 — Remaining PQC algorithms
+7. M7 — Benchmarking
+8. M6 — Quantum threats
+9. M9 — Discovery and CBOM
+10. M10 — AI remediation
+11. M11 — Navigation and glossary
+12. M12 — Written guides
+
+## Backlog maintenance checklist
+
+When completing an item:
+
+1. Change `[ ]` or `[-]` to `[x]`.
+2. Add a short evidence link to the implementation, test, or guide.
+3. Confirm the item's acceptance criteria.
+4. Update the active milestone and immediate sprint if needed.
+5. Record scope or sequencing decisions in the relevant architecture documentation.

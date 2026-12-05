@@ -1,0 +1,16 @@
+# CryptoLab learning guides
+
+This directory will hold long-form guides that remain useful without running the application. Their delivery is tracked in milestone M12 of the [learning backlog](../LEARNING-BACKLOG.md).
+
+Each guide includes, in order:
+
+1. audience and prerequisites;
+2. objectives and estimated time;
+3. concepts and terminology;
+4. hands-on steps using synthetic inputs;
+5. common misconceptions and safety boundaries;
+6. review questions with explained answers;
+7. primary references and a review date;
+8. the recommended next guide.
+
+Use uppercase kebab-case filenames named in the backlog. Follow the [lesson authoring guide](../CONTRIBUTING-LESSONS.md) for provenance, accessibility, citations, and review. Do not duplicate behavior that is already documented in the architecture, runtime, testing, or security guides; link to it.

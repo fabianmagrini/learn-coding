@@ -8,24 +8,27 @@ export type KemStep = Readonly<{
 
 export const mlKem768Steps: readonly KemStep[] = [
   {
-    title: 'Alice generates an ML-KEM key pair',
-    description: 'The public key can travel freely. The private key remains an opaque handle.',
-    packetLabel: 'Public key',
+    title: "Alice generates an ML-KEM key pair",
+    description:
+      "The public key can travel freely. The private key remains an opaque handle.",
+    packetLabel: "Public key",
   },
   {
-    title: 'Bob encapsulates a shared secret',
-    description: 'Bob uses Alice’s public key to produce a ciphertext and a 32-byte secret.',
-    packetLabel: 'Ciphertext',
+    title: "Bob encapsulates a shared secret",
+    description:
+      "Bob uses Alice’s public key to produce a ciphertext and a 32-byte secret.",
+    packetLabel: "Ciphertext",
   },
   {
-    title: 'Ciphertext crosses the channel',
-    description: 'An observer sees the 1,088-byte ciphertext, but cannot derive the secret.',
-    packetLabel: 'In transit',
+    title: "Ciphertext crosses the channel",
+    description:
+      "An observer sees the 1,088-byte ciphertext, but cannot derive the secret.",
+    packetLabel: "In transit",
   },
   {
-    title: 'Alice decapsulates the ciphertext',
-    description: 'Alice derives the same shared secret using her private key.',
-    packetLabel: 'Secret match ✓',
+    title: "Alice decapsulates the ciphertext",
+    description: "Alice derives the same shared secret using her private key.",
+    packetLabel: "Secret match ✓",
   },
 ] as const;
 
@@ -34,5 +37,7 @@ export function advanceKemStep(current: number): number {
 }
 
 export function getKemStep(step: number): KemStep | undefined {
-  return step > 0 && step <= ML_KEM_768_STEP_COUNT ? mlKem768Steps[step - 1] : undefined;
+  return step > 0 && step <= ML_KEM_768_STEP_COUNT
+    ? mlKem768Steps[step - 1]
+    : undefined;
 }

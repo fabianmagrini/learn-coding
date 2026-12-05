@@ -1,47 +1,135 @@
-import { useMemo, useState } from 'react';
-import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, Atom, Check, ChevronDown, CircleDot, Code2, FlaskConical, LockKeyhole, Menu, Play, RefreshCw, RotateCcw, Search, ShieldCheck, Terminal, X, Zap } from 'lucide-react';
-import { findings, labs, signatureData } from './data';
-import { AlgorithmStrip, ConceptCard, LabShell, Pill } from './components/LabUi';
-import { filterFindings } from './domain/discovery';
-import { advanceKemStep, getKemStep, ML_KEM_768_STEP_COUNT } from './domain/kem';
-import { compatibilityFor, cryptoPolicies } from './domain/policies';
-import { ClassicalLab } from './features/classical/ClassicalLab';
+import { Atom, Code2, Menu, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BrowserRouter, useLocation, useNavigate } from "react-router-dom";
+import { Pill } from "./components/LabUi";
+import { labs } from "./data";
+import {
+  AgilityLab,
+  BenchmarkLab,
+  ClassicalLab,
+  DiscoveryLab,
+  GuidedLab,
+  Overview,
+  PqcLab,
+} from "./features";
 
-function Metric({ label, value, delta }: { label: string; value: string; delta: string }) {
-  return <div className="metric"><div className="metric-top"><span>{label}</span><span className="metric-arrow">↗</span></div><strong>{value}</strong><small>{delta}</small></div>;
-}
+function RoutedApp() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const routeId =
+    location.pathname === "/"
+      ? "overview"
+      : (location.pathname.match(/^\/labs\/([^/]+)$/)?.[1] ?? "overview");
+  const page = labs.some((lab) => lab.id === routeId) ? routeId : "overview";
+  const selected = useMemo(() => labs.find((lab) => lab.id === page)!, [page]);
+  const [navigationOpen, setNavigationOpen] = useState(false);
 
-function Overview({ onNavigate }: { onNavigate: (id: string) => void }) {
-  const [storm, setStorm] = useState(false);
-  return <div className="page fade-in">
-    <section className="hero">
-      <div><Pill>System operational</Pill><h1>Cryptographic<br/><em>intelligence.</em></h1><p>Explore, measure, and migrate the algorithms protecting a simulated financial estate—from classical foundations to a post-quantum future.</p><div className="hero-actions"><button className="primary" onClick={() => onNavigate('classical')}><FlaskConical size={16}/> Start experimenting</button><button className="ghost" onClick={() => setStorm(!storm)}><Zap size={16}/> {storm ? 'Close scenario' : 'Launch crypto storm'}</button></div></div>
-      <div className="orbit" aria-label="Crypto-agility illustration"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-core"><ShieldCheck/><span>67%</span><small>PQC READY</small></div>{['RSA','AES','KEM','DSA'].map((x,i)=><span key={x} className={`orb orb-${i}`}>{x}</span>)}</div>
-    </section>
-    {storm && <section className="storm"><div><Pill tone="red">Simulation active</Pill><h3>Operation Crypto Storm</h3><p>A fictional advisory has flagged RSA signatures. Discover exposure, propose a migration, and validate the estate.</p></div><div className="storm-steps">{['Advisory','Discover','Assess','Migrate','Validate'].map((s,i)=><div className={i<2?'active':''} key={s}><span>{i<2?<Check size={13}/>:i+1}</span>{s}</div>)}</div><button className="primary" onClick={()=>onNavigate('discovery')}>Investigate exposure <ArrowRight size={15}/></button></section>}
-    <div className="metrics"><Metric label="Algorithms" value="12" delta="7 classical · 5 PQC"/><Metric label="Experiments" value="24" delta="3 completed this week"/><Metric label="Vulnerable assets" value="8" delta="2 critical findings"/><Metric label="PQC readiness" value="67%" delta="↑ 12% since baseline"/></div>
-    <div className="dashboard-grid">
-      <section className="panel estate"><div className="panel-head"><div><span className="eyebrow">Cryptographic estate</span><h2>Migration posture</h2></div><button className="icon-btn"><span>•••</span></button></div><div className="estate-content"><div className="donut"><div><strong>67%</strong><span>ready</span></div></div><div className="legend"><div><i className="quantum"/><span>Quantum-resistant</span><strong>67%</strong></div><div><i className="migration"/><span>Migration required</span><strong>25%</strong></div><div><i className="unknown"/><span>Unknown</span><strong>8%</strong></div></div></div></section>
-      <section className="panel"><div className="panel-head"><div><span className="eyebrow">Activity stream</span><h2>Recent experiments</h2></div><button className="text-btn">View all <ArrowRight size={14}/></button></div><div className="activity-list">{[['ML-KEM-768','Key establishment','142 ms','green'],['ML-DSA-65','Signature verification','4.8 ms','blue'],['X25519 + ML-KEM','Hybrid TLS migration','Passed','amber']].map(([a,b,c,t],i)=><button key={a} onClick={()=>onNavigate(i===2?'hybrid':'pqc')}><span className={`activity-icon ${t}`}><Terminal size={16}/></span><span><strong>{a}</strong><small>{b}</small></span><span className="activity-result">{c}<ArrowRight size={14}/></span></button>)}</div></section>
+  function navigateTo(id: string) {
+    navigate(id === "overview" ? "/" : `/labs/${id}`);
+    setNavigationOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  return (
+    <div className="app">
+      <aside className={`sidebar ${navigationOpen ? "open" : ""}`}>
+        <div className="brand">
+          <span>
+            <Atom />
+          </span>
+          <div>
+            <strong>
+              CRYPTO<span>LAB</span>
+            </strong>
+            <small>POST-QUANTUM PLAYGROUND</small>
+          </div>
+          <button
+            aria-label="Close navigation"
+            onClick={() => setNavigationOpen(false)}
+          >
+            <X />
+          </button>
+        </div>
+        <nav aria-label="Laboratories">
+          <span className="nav-label">LABORATORIES</span>
+          {labs.map((lab) => (
+            <button
+              key={lab.id}
+              className={page === lab.id ? "active" : ""}
+              onClick={() => navigateTo(lab.id)}
+            >
+              <lab.icon size={17} />
+              <span>
+                {lab.name} <small>{lab.kicker}</small>
+              </span>{" "}
+              <em>
+                <span className="sr-only">Lab </span> {lab.number}
+              </em>
+            </button>
+          ))}
+        </nav>
+        <div className="side-status">
+          <div>
+            <span />
+            <div>
+              <strong>Browser provider</strong>
+              <small>Web Crypto connected</small>
+            </div>
+          </div>
+          <button>
+            <Code2 size={16} /> View repository
+          </button>
+        </div>
+      </aside>
+      <main>
+        <div className="topbar">
+          <button
+            aria-label="Open navigation"
+            className="menu"
+            onClick={() => setNavigationOpen(true)}
+          >
+            <Menu />
+          </button>
+          <div className="crumb">
+            <span>CRYPTOLAB</span>
+            <b>/</b>
+            <strong>{selected.name.toUpperCase()}</strong>
+          </div>
+          <div>
+            <Pill>SAFE LAB MODE</Pill>
+            <button className="avatar" aria-label="FM user profile">
+              FM
+            </button>
+          </div>
+        </div>
+        {page === "overview" ? (
+          <Overview onNavigate={navigateTo} />
+        ) : page === "classical" ? (
+          <ClassicalLab />
+        ) : page === "pqc" ? (
+          <PqcLab />
+        ) : page === "benchmark" ? (
+          <BenchmarkLab />
+        ) : page === "agility" ? (
+          <AgilityLab />
+        ) : page === "discovery" ? (
+          <DiscoveryLab />
+        ) : (
+          <GuidedLab id={page} />
+        )}
+        <footer>
+          <span>CryptoLab v0.2</span>
+          <span>Educational use only · Synthetic data</span>
+        </footer>
+      </main>
     </div>
-    <section className="lab-launch"><div className="section-title"><div><span className="eyebrow">Learning path</span><h2>Enter a laboratory</h2></div><span>08 interconnected labs</span></div><div className="lab-cards">{labs.slice(1).map((lab)=><button key={lab.id} onClick={()=>onNavigate(lab.id)}><span className="lab-no">LAB {lab.number}</span><lab.icon size={24}/><h3>{lab.name}</h3><p>{lab.kicker}</p><ArrowRight size={15}/></button>)}</div></section>
-  </div>;
+  );
 }
 
-function PqcLab() {
-  const [step,setStep]=useState(0); const currentStep=getKemStep(step);
-  return <LabShell no="02" title="Post-quantum cryptography" sub="See how standardized quantum-resistant primitives establish trust." tag="FIPS 203 · 204 · 205"><div className="kem-grid"><section className="panel kem"><div className="panel-head"><div><span className="eyebrow">ML-KEM-768</span><h2>Key encapsulation mechanism</h2></div><span className="step-count">Step {step} of {ML_KEM_768_STEP_COUNT}</span></div><div className="channel"><div className="person"><span>A</span><strong>Alice</strong><small>Key owner</small></div><div className="channel-line"><div className={`packet p-${step}`}>{currentStep?.packetLabel ?? 'Ready'}</div></div><div className="person bob"><span>B</span><strong>Bob</strong><small>Initiator</small></div></div><div className="step-copy">{!currentStep?<><h3>Alice and Bob need a shared secret.</h3><p>Follow the four-step flow across an untrusted channel.</p></>:<><h3>{currentStep.title}</h3><p>{currentStep.description}</p></>}</div><div className="experiment-actions"><button className="ghost" onClick={()=>setStep(0)}><RotateCcw size={15}/> Reset</button><button className="primary" onClick={()=>setStep(advanceKemStep)} disabled={step===ML_KEM_768_STEP_COUNT}>{step===0?'Generate keys':step===ML_KEM_768_STEP_COUNT?'Complete':'Next step'} <ArrowRight size={15}/></button></div></section><section className="panel telemetry"><span className="eyebrow">Experiment telemetry</span><h3>ML-KEM-768</h3>{[['Public key','1,184 B'],['Ciphertext','1,088 B'],['Shared secret','32 B'],['Security category','NIST 3']].map(([a,b])=><div key={a}><span>{a}</span><strong>{b}</strong></div>)}<div className="notice"><AlertTriangle size={16}/><p>Conceptual browser simulation. Execute real ML-KEM operations in the Node.js 24 provider.</p></div></section></div><AlgorithmStrip active="ML-KEM-768" items={['ML-KEM-512','ML-KEM-768','ML-KEM-1024','ML-DSA-44','ML-DSA-65','ML-DSA-87','SLH-DSA']}/></LabShell>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <RoutedApp />
+    </BrowserRouter>
+  );
 }
-
-function BenchmarkLab(){const [running,setRunning]=useState(false); const [factor,setFactor]=useState(1); function run(){setRunning(true);setTimeout(()=>{setFactor(.92+Math.random()*.16);setRunning(false)},700)} return <LabShell no="05" title="Cryptographic benchmarking" sub="Measure the resource costs hidden behind an algorithm choice." tag="SYNTHETIC RUNTIME"><div className="benchmark-head"><div><Pill tone="amber">Size comparison</Pill><h2>Digital signature payload</h2><p>Raw signature bytes, excluding protocol and encoding overhead.</p></div><button className="primary" onClick={run}><RefreshCw size={15} className={running?'spin':''}/>{running?'Running…':'Run benchmark'}</button></div><section className="panel chart">{signatureData.map((d)=><div className="bar-row" key={d.name}><span>{d.name}</span><div><i style={{width:`${Math.max(2,(d.bytes/7856)*100*factor)}%`}} className={d.family==='PQC'?'pqc-bar':''}/></div><strong>{Math.round(d.bytes*factor).toLocaleString()} B</strong></div>)}</section><div className="callout"><CircleDot/><div><strong>Compare properties, not just bytes.</strong><p>These schemes do not provide identical security levels, assumptions, or operational characteristics.</p></div></div></LabShell>}
-
-function AgilityLab(){const [active,setActive]=useState(1); const [rotated,setRotated]=useState(false);const policy=cryptoPolicies[active];return <LabShell no="06" title="Crypto-agility" sub="Change cryptographic policy without rewriting business logic." tag="SIMULATED BANK"><div className="policy-grid"><section><span className="eyebrow">Active policy profile</span><h2>Choose a migration posture</h2><div className="profiles">{cryptoPolicies.map((p,i)=><button key={p.id} className={active===i?'active':''} onClick={()=>{setActive(i);setRotated(false)}}><span className="radio">{active===i&&<i/>}</span><span><strong>{p.name}</strong><small>{p.keyEstablishment} · {p.signature}</small></span><Pill tone={i===0?'blue':i===1?'green':'amber'}>{p.status}</Pill></button>)}</div></section><section className="panel policy-detail"><div className="panel-head"><div><span className="eyebrow">Policy CRY-POL-00{active+1}</span><h2>{policy.name}</h2></div><LockKeyhole/></div><div className="policy-pair"><span>KEY ESTABLISHMENT<strong>{policy.keyEstablishment}</strong></span><ArrowRight/><span>SIGNATURES<strong>{policy.signature}</strong></span></div><div className="compat"><span>Compatibility checks</span>{['Customer API','Payment Gateway','Document Service'].map((x,i)=>{const result=compatibilityFor(policy.id,i);return <div key={x}><span>{x}</span><Pill tone={result==='Update required'?'amber':'green'}>{result}</Pill></div>})}</div><button className="primary wide" onClick={()=>setRotated(true)}>{rotated?<Check size={15}/>:<RefreshCw size={15}/>} {rotated?'Keys rotated':'Apply policy & rotate keys'}</button></section></div></LabShell>}
-
-function DiscoveryLab(){const [query,setQuery]=useState('');const filtered=filterFindings(findings,query);return <LabShell no="07" title="Discovery & CBOM" sub="Find cryptographic dependencies before they become surprises." tag="4 REPOSITORIES SCANNED"><div className="scan-summary"><div><Pill tone="green">Scan complete</Pill><h2>Cryptographic estate inventory</h2><p>42 assets discovered across the simulated bank.</p></div><div className="scan-counts"><span><strong>42</strong>Assets</span><span><strong>8</strong>Findings</span><span><strong>2</strong>Critical</span></div></div><section className="panel findings"><div className="findings-toolbar"><div className="search"><Search size={15}/><input aria-label="Filter cryptographic assets" placeholder="Filter assets…" value={query} onChange={e=>setQuery(e.target.value)}/></div><button className="ghost">Export CycloneDX <ChevronDown size={14}/></button></div><div className="table-head"><span>FINDING</span><span>SERVICE</span><span>SEVERITY</span><span>MIGRATION</span></div>{filtered.map(f=><div className="finding-row" key={f.id}><span><small>{f.id}</small><strong>{f.title}</strong><em>{f.algo} → {f.target}</em></span><span>{f.service}</span><span><Pill tone={f.severity==='Critical'?'red':f.severity==='High'?'amber':'blue'}>{f.severity}</Pill></span><span><i><b style={{width:`${f.progress}%`}}/></i><small>{f.progress}%</small></span></div>)}</section></LabShell>}
-
-function GenericLab({id}:{id:string}){const lab=labs.find(l=>l.id===id)!;const copy:Record<string,[string,string,string[]]>= {hybrid:['Hybrid key establishment','Combine classical and post-quantum assumptions during migration.',['X25519 ephemeral share','ML-KEM-768 ciphertext','HKDF combined secret']],threat:['Quantum threat simulator','Model risk without overstating the capabilities of today’s machines.',['Shor: tiny educational factors','Grover: reduced search space','Mosca migration inequality']],ai:['AI cryptanalysis & remediation','Use governed agents to investigate, propose, and verify changes.',['Evidence-backed findings','Deterministic crypto tools','Human-approved patches']]};const [active,setActive]=useState(0);return <LabShell no={lab.number} title={lab.name} sub={copy[id][1]} tag="INTERACTIVE MODEL"><div className="generic-grid"><section className="panel"><span className="eyebrow">Guided experiment</span><h2>{copy[id][0]}</h2><div className="step-list">{copy[id][2].map((s,i)=><button key={s} className={i<=active?'done':''} onClick={()=>setActive(i)}><span>{i<active?<Check/>:i+1}</span><div><strong>{s}</strong><small>{i<=active?'Evidence available':'Waiting'}</small></div></button>)}</div><button className="primary" onClick={()=>setActive(Math.min(2,active+1))}><Play size={15}/> Run next stage</button></section><ConceptCard title="Learning boundary" text="This lab uses synthetic data and deliberately constrained demonstrations. It does not claim production cryptography has been broken." items={['Reproducible evidence','Explicit assumptions','Safe educational scope']}/></div></LabShell>}
-
-function RoutedApp(){const location=useLocation();const navigate=useNavigate();const routeId=location.pathname==='/'?'overview':location.pathname.match(/^\/labs\/([^/]+)$/)?.[1]??'overview';const page=labs.some((lab)=>lab.id===routeId)?routeId:'overview';const [open,setOpen]=useState(false);const selected=useMemo(()=>labs.find(x=>x.id===page)!,[page]);function nav(id:string){navigate(id==='overview'?'/':`/labs/${id}`);setOpen(false);window.scrollTo({top:0,behavior:'smooth'})}return <div className="app"><aside className={`sidebar ${open?'open':''}`}><div className="brand"><span><Atom/></span><div><strong>CRYPTO<span>LAB</span></strong><small>POST-QUANTUM PLAYGROUND</small></div><button aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></button></div><nav aria-label="Laboratories"><span className="nav-label">LABORATORIES</span>{labs.map(l=><button aria-label={`${l.name} — ${l.kicker} — Lab ${l.number}`} key={l.id} className={page===l.id?'active':''} onClick={()=>nav(l.id)}><l.icon size={17}/><span>{l.name}<small>{l.kicker}</small></span><em>{l.number}</em></button>)}</nav><div className="side-status"><div><span/><div><strong>Browser provider</strong><small>Web Crypto connected</small></div></div><button><Code2 size={16}/> View repository</button></div></aside><main><div className="topbar"><button aria-label="Open navigation" className="menu" onClick={()=>setOpen(true)}><Menu/></button><div className="crumb"><span>CRYPTOLAB</span><b>/</b><strong>{selected.name.toUpperCase()}</strong></div><div><Pill>SAFE LAB MODE</Pill><button className="avatar" aria-label="User profile">FM</button></div></div>{page==='overview'?<Overview onNavigate={nav}/>:page==='classical'?<ClassicalLab/>:page==='pqc'?<PqcLab/>:page==='benchmark'?<BenchmarkLab/>:page==='agility'?<AgilityLab/>:page==='discovery'?<DiscoveryLab/>:<GenericLab id={page}/>}<footer><span>CryptoLab v0.2</span><span>Educational use only · Synthetic data</span></footer></main></div>}
-
-export default function App(){return <BrowserRouter><RoutedApp/></BrowserRouter>}

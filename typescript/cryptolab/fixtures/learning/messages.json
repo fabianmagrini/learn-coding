@@ -1,0 +1,16 @@
+{
+  "description": "Synthetic messages for deterministic learning activities; never production data.",
+  "messages": [
+    {
+      "id": "orbital-lab-status",
+      "purpose": "Demonstrate authenticated encryption and signature verification.",
+      "plaintext": "Synthetic status: training satellite ORBIT-7 is nominal."
+    },
+    {
+      "id": "orbital-lab-status-tampered",
+      "purpose": "Demonstrate that modified content fails authentication or verification.",
+      "plaintext": "Synthetic status: training satellite ORBIT-7 is diverted.",
+      "tamperedFrom": "orbital-lab-status"
+    }
+  ]
+}
