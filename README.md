@@ -83,10 +83,10 @@ Eight independently runnable applications demonstrating governed, collaborative 
 
 #### [`typescript/cryptolab/`](./typescript/cryptolab/) - Post-Quantum and Crypto-Agility Playground
 Interactive learning environment for exploring classical cryptography, post-quantum algorithms, hybrid migration, cryptographic discovery, and enterprise crypto-agility.
-- **Features**: Eight connected laboratories, a real browser SHA-256 experiment, an ML-KEM-768 walkthrough, signature-size benchmarking, simulated bank policy migration, CBOM-oriented discovery, AI remediation workflows, and an enterprise Crypto Storm scenario.
-- **Technology Stack**: React 19, TypeScript, Vite, Web Crypto, Vitest, Testing Library
-- **Architecture**: Framework-independent domain modules isolate cryptographic operations, KEM state transitions, policies, compatibility rules, and discovery logic from the React interface; documented provider seams support future Node.js 24 and post-quantum execution services.
-- **Quality**: Strict production build, 19 unit and integration tests, Playwright desktop/mobile smoke tests, enforced domain coverage thresholds, and dedicated architecture, security, and testing documentation.
+- **Features**: Eight connected laboratories, real browser and API-backed classical experiments, real ML-KEM-768 execution, persisted experiment evidence, signature-size benchmarking, simulated bank policy migration, CBOM-oriented discovery, AI remediation workflows, and an enterprise Crypto Storm scenario.
+- **Technology Stack**: React 19, TypeScript, Vite, Fastify, SQLite, Node.js Crypto, Noble Post-Quantum, Web Crypto, Vitest, Testing Library, Playwright
+- **Architecture**: Capability-specific providers keep private keys behind expiring opaque handles; an orchestration service persists only public and redacted evidence, while framework-independent domain modules isolate policies and discovery rules from React.
+- **Quality**: Strict web and API production builds, 30 unit and integration tests, Playwright desktop/mobile smoke tests, enforced coverage thresholds, dependency auditing, and dedicated architecture, security, runtime, and testing documentation.
 
 ### Node.js
 

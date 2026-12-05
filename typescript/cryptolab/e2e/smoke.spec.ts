@@ -20,3 +20,18 @@ test('opens mobile navigation and enters the PQC lab', async ({ page }, testInfo
   await expect(page).toHaveURL(/\/labs\/pqc$/);
   await expect(page.getByRole('heading', { name: 'Post-quantum cryptography' })).toBeVisible();
 });
+
+test('executes and revisits persisted ML-KEM evidence', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop API evidence check');
+  await page.goto('/labs/classical');
+  await page.getByRole('button', { name: /ML-KEM-768/ }).click();
+  await page.getByRole('button', { name: /Run ML-KEM-768/ }).click();
+  await expect(page.getByText('Shared secrets match')).toBeVisible();
+  await expect(page.getByText('redacted')).toBeVisible();
+  const history = await page.request.get('/api/experiments');
+  expect(history.ok()).toBeTruthy();
+  const results = await history.json();
+  expect(results[0]).toMatchObject({ algorithm: 'ML-KEM-768', status: 'passed' });
+  const detail = await page.request.get(`/api/experiments/${results[0].id}`);
+  expect(detail.ok()).toBeTruthy();
+});

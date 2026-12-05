@@ -6,7 +6,7 @@ CryptoLab is a learning environment, not a production cryptographic system.
 
 - Browser experiments may display public material and derived demonstration output only.
 - Private keys and shared secrets must remain inside the provider that created them.
-- The current post-quantum flows are explicitly conceptual simulations.
+- The guided post-quantum walkthrough is conceptual; the provider runtime executes real ML-KEM-768 through Noble Post-Quantum.
 - Discovery records, bank services, advisories, and vulnerabilities are synthetic.
 - AI-generated hypotheses are untrusted until verified by deterministic tooling.
 
@@ -20,6 +20,15 @@ CryptoLab is a learning environment, not a production cryptographic system.
 - Prevent downgrade attacks by binding policy and negotiated algorithms into authenticated transcripts.
 - Never log keys, plaintext, shared secrets, or full sensitive payloads.
 - Use synthetic fixtures in demonstrations and automated tests.
+
+## Runtime controls
+
+- Messages are limited to 16 KiB and Fastify request bodies to 20 KB.
+- Requests have a 10-second server timeout, a 60-request-per-minute process-local rate limit, and only three allowlisted experiment routes.
+- Private and secret keys are stored under random opaque handles in a process-local vault and expire after five minutes.
+- SQLite receives public keys, ciphertexts, signatures, sizes, assertions, redacted secret metadata, and opaque handles only.
+- Large public artifacts are truncated in API evidence while their full byte counts are retained.
+- Noble Post-Quantum is suitable for this educational provider but does not claim constant-time execution. Do not reuse it as a production security design.
 
 ## Reporting
 

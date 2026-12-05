@@ -1,7 +1,10 @@
 node_modules/
 dist/
+dist-api/
 coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo
 .DS_Store
+data/
+*.sqlite

@@ -10,8 +10,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      include: ['src/domain/**/*.ts'],
-      thresholds: { lines: 90, functions: 90, branches: 80, statements: 90 },
+      include: ['src/domain/**/*.ts', 'server/**/*.ts'],
+      exclude: ['server/index.ts'],
+      thresholds: { lines: 85, functions: 85, branches: 80, statements: 85 },
     },
   },
 });

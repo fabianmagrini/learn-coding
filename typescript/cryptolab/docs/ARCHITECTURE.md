@@ -24,6 +24,15 @@ React application
        ├── ML-KEM learning state transitions
        ├── cryptographic policies and compatibility
        └── discovery filtering and summaries
+
+Fastify experiment service
+  ├── HTTP validation and resource limits
+  ├── ExperimentService orchestration
+  ├── capability-specific providers
+  │    ├── node:crypto (AES-GCM and ECDSA)
+  │    └── @noble/post-quantum (ML-KEM-768)
+  ├── process-local expiring KeyVault
+  └── SQLite public experiment evidence
 ```
 
 `src/domain` is framework-independent. It contains deterministic rules, immutable configuration, browser cryptographic operations, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is the route-driven application-composition layer and still owns several MVP labs and synthetic benchmark generation. The classical lab demonstrates the intended feature boundary under `src/features/classical`.
@@ -32,19 +41,22 @@ This is intentionally an incremental feature architecture, not yet a component-p
 
 Laboratories have stable routes (`/labs/classical`, `/labs/pqc`, and so on). Browser history, direct navigation, and refresh therefore preserve the selected lab.
 
+The API follows dependency inversion: orchestration depends on `AeadProvider`, `SignatureProvider`, `KemProvider`, and `ExperimentRepository` contracts rather than concrete libraries. Provider outputs contain opaque key handles and public artifacts. `ExperimentService` reduces them to persistable evidence; raw keys and shared secrets are never part of `ExperimentResult`.
+
+SQLite is accessed through Node's built-in `node:sqlite` module. Node.js currently reports that API as experimental, so the repository contract is deliberately narrow and replaceable.
+
 ## Provider direction
 
-Production-like cryptographic experiments should execute behind capability-specific contracts:
+Cryptographic experiments execute behind capability-specific contracts:
 
 ```ts
-interface KeyEncapsulationProvider {
-  generateKeyPair(algorithm: KemAlgorithm): Promise<KemKeyPair>;
-  encapsulate(publicKey: PublicKeyReference): Promise<EncapsulationResult>;
-  decapsulate(privateKey: PrivateKeyReference, ciphertext: Uint8Array): Promise<Uint8Array>;
+interface KemProvider {
+  readonly id: string;
+  run(): Promise<KemProviderResult>;
 }
 ```
 
-Private keys must remain opaque provider handles. A future API should select providers from policy, validate inputs at its boundary, emit structured experiment results, and never return secret key material to the browser.
+Private keys remain opaque provider handles. The API validates inputs at its boundary, emits structured experiment results, and never returns secret key material to the browser. Provider contracts can evolve toward finer-grained key generation, encapsulation, and decapsulation when the learning UI requires those individual operations.
 
 ## Extension rules
 
@@ -56,4 +68,4 @@ Private keys must remain opaque provider handles. A future API should select pro
 
 ## Intended monorepo evolution
 
-When real providers arrive, the target architecture is a split into `apps/web`, `apps/api`, `packages/contracts`, `packages/crypto-policy`, and provider packages. This is a future direction rather than the current repository layout. The current domain APIs are deliberately small enough to move without rewriting the UI.
+If the runtime grows beyond this learning project, the target architecture is a split into `apps/web`, `apps/api`, `packages/contracts`, `packages/crypto-policy`, and provider packages. This is a future direction rather than the current repository layout. The current provider and repository APIs are deliberately small enough to move without rewriting the UI.

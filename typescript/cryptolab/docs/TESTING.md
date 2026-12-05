@@ -4,7 +4,8 @@ CryptoLab uses Vitest, Testing Library, and jsdom.
 
 ## Test layers
 
-- Domain unit tests cover encoding, hashing, bounded KEM transitions, policy compatibility, and discovery queries.
+- Domain unit tests cover encoding, hashing, bounded KEM transitions, policy compatibility, discovery queries, key expiry, and provider contracts.
+- API integration tests execute AES-GCM, ECDSA, and ML-KEM-768 against in-memory SQLite and validate persistence, redaction, rejection, and retrieval.
 - UI journey tests cover hashing, ML-KEM progression/reset, crypto-policy consequences, and CBOM filtering.
 - `npm run build` supplies strict TypeScript and production-bundle verification.
 - Playwright smoke tests cover deep links, real Web Crypto behavior, mobile navigation, and browser-console errors.
@@ -18,7 +19,7 @@ npm run build
 npm run test:e2e
 ```
 
-Coverage thresholds apply to `src/domain`: 90% lines/functions/statements and 80% branches. UI tests intentionally assert user-visible outcomes instead of component internals.
+Coverage thresholds apply to `src/domain` and `server`: 85% lines/functions/statements and 80% branches. UI tests intentionally assert user-visible outcomes instead of component internals.
 
 ## Manual browser smoke test
 
@@ -33,7 +34,7 @@ Run this checklist before merging a change that affects layout or interaction:
 7. At a mobile viewport (approximately 390 × 844), open and close the navigation and confirm the laboratory content remains usable without horizontal page overflow.
 8. Check the browser console for uncaught errors and React warnings.
 
-Playwright runs desktop Chromium and an iPhone-sized Chromium context. Install its browser once with `npx playwright install chromium`. GitHub Actions runs browser tests in the version-matched `mcr.microsoft.com/playwright:v1.58.2-noble` container, avoiding dependence on the changing `ubuntu-latest` runner image. It runs all unit, coverage, build, and E2E checks for changes under `typescript/cryptolab`.
+Playwright runs desktop Chromium and an iPhone-sized Chromium context. It starts the API and web servers, executes API-backed ML-KEM, and revisits the persisted result. Install Chromium once with `npx playwright install chromium`. GitHub Actions uses the matching Playwright container and runs unit, coverage, API build, web build, and E2E checks.
 
 ## Adding a feature
 

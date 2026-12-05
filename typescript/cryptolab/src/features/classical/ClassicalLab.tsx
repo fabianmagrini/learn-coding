@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AlgorithmStrip, ConceptCard, LabShell, Pill } from '../../components/LabUi';
 import { aesGcmRoundTrip, ecdsaSignAndVerify } from '../../domain/classicalCrypto';
 import { sha256Text } from '../../domain/hash';
+import { ExperimentRuntime } from '../experiments/ExperimentRuntime';
 
 type SupportedExperiment = 'SHA-256' | 'AES-256-GCM' | 'ECDSA';
 const algorithms = ['AES-256-GCM','RSA','ECDSA','X25519','SHA-256','HMAC','HKDF'];
@@ -44,5 +45,6 @@ export function ClassicalLab() {
   return <LabShell no="01" title="Classical cryptography" sub="Build intuition for the primitives that secure today’s systems." tag="LIVE WEB CRYPTO">
     <div className="experiment-layout"><section className="panel experiment"><div className="panel-head"><div><span className="eyebrow">{active}</span><h2>{copy[0]}</h2></div><Pill tone={status==='Verified'?'green':status==='Failed'?'red':'blue'}>{status}</Pill></div><label htmlFor="classical-message">MESSAGE</label><textarea id="classical-message" value={message} onChange={(event)=>{setMessage(event.target.value);setStatus('Modified')}}/><button className="primary" onClick={run}><Play size={15}/> {copy[1]}</button>{output&&<div className="output"><span>EXPERIMENT EVIDENCE</span><code>{output}</code><small>Private keys are non-extractable and exist only for this browser experiment.</small></div>}</section><ConceptCard title={`Why ${active} matters`} text={copy[2]} items={active==='AES-256-GCM'?['Confidentiality','Integrity','Fresh 96-bit IV']:active==='ECDSA'?['Authenticity','Integrity','Tamper rejection']:['Integrity checks','Digital signature input','Content addressing']}/></div>
     <AlgorithmStrip active={active} items={algorithms} onSelect={select}/>
+    <ExperimentRuntime message={message}/>
   </LabShell>;
 }
