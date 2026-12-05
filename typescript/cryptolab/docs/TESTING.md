@@ -7,7 +7,7 @@ CryptoLab uses Vitest, Testing Library, and jsdom.
 - Domain unit tests cover encoding, hashing, bounded KEM transitions, policy compatibility, and discovery queries.
 - UI journey tests cover hashing, ML-KEM progression/reset, crypto-policy consequences, and CBOM filtering.
 - `npm run build` supplies strict TypeScript and production-bundle verification.
-- A manual browser smoke test covers responsive layout and visual behavior that jsdom cannot verify.
+- Playwright smoke tests cover deep links, real Web Crypto behavior, mobile navigation, and browser-console errors.
 
 ## Commands
 
@@ -15,6 +15,7 @@ CryptoLab uses Vitest, Testing Library, and jsdom.
 npm test
 npm run test:coverage
 npm run build
+npm run test:e2e
 ```
 
 Coverage thresholds apply to `src/domain`: 90% lines/functions/statements and 80% branches. UI tests intentionally assert user-visible outcomes instead of component internals.
@@ -32,7 +33,7 @@ Run this checklist before merging a change that affects layout or interaction:
 7. At a mobile viewport (approximately 390 × 844), open and close the navigation and confirm the laboratory content remains usable without horizontal page overflow.
 8. Check the browser console for uncaught errors and React warnings.
 
-There is not yet an automated real-browser suite. When browser behavior becomes release-critical, add Playwright and expose it through an `npm run test:e2e` script rather than relying on undocumented local tooling.
+Playwright runs desktop Chromium and an iPhone-sized Chromium context. Install its browser once with `npx playwright install chromium`. GitHub Actions installs the browser and runs all unit, coverage, build, and E2E checks for changes under `typescript/cryptolab`.
 
 ## Adding a feature
 

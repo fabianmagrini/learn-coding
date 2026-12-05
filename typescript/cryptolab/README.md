@@ -23,7 +23,7 @@ Use `npm ci` for a reproducible installation from `package-lock.json`. Use `npm 
 ## Included in this MVP
 
 - Cryptographic estate command center and Crypto Storm scenario
-- Real browser SHA-256 experiment through Web Crypto
+- Real browser SHA-256, AES-256-GCM, and ECDSA experiments through Web Crypto
 - Interactive ML-KEM-768 key encapsulation walkthrough
 - Hybrid crypto and quantum-threat learning flows
 - Signature-size benchmarking visualization
@@ -39,15 +39,19 @@ The browser PQC experiences are conceptual simulations. Real ML-KEM and ML-DSA e
 npm test
 npm run test:coverage
 npm run build
+npm run test:e2e
 ```
 
 ## Project structure
 
 ```text
-src/domain/     Framework-independent rules and provider seams
+src/components/ Shared laboratory presentation components
+src/domain/     Framework-independent cryptographic rules and provider seams
+src/features/   Feature-owned laboratory UI and interaction state
 src/test/       Shared browser-like test setup
-src/App.tsx     Application composition and lab interactions
+src/App.tsx     Routed application shell and remaining MVP labs
 src/data.ts     Typed synthetic catalogue and estate records
+e2e/            Playwright desktop and mobile smoke tests
 docs/           Architecture, testing, and security decisions
 ```
 

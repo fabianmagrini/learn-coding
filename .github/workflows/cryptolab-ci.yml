@@ -1,0 +1,39 @@
+name: CryptoLab CI
+
+on:
+  push:
+    paths: ['typescript/cryptolab/**', '.github/workflows/cryptolab-ci.yml']
+  pull_request:
+    paths: ['typescript/cryptolab/**', '.github/workflows/cryptolab-ci.yml']
+
+defaults:
+  run:
+    working-directory: typescript/cryptolab
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typescript/cryptolab/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:coverage
+      - run: npm run build
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typescript/cryptolab/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

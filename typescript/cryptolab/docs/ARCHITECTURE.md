@@ -9,10 +9,14 @@ CryptoLab is an educational system that makes cryptographic choices observable. 
 ```text
 React application
   ├── App.tsx
-  │    ├── application shell and navigation
-  │    ├── laboratory views
+  │    ├── route-driven application shell and navigation
+  │    ├── remaining MVP laboratory views
   │    ├── reusable presentation helpers
   │    └── local interaction state
+  ├── features/
+  │    └── classical lab and its interaction state
+  ├── components/
+  │    └── shared laboratory presentation primitives
   ├── data.ts
   │    └── static catalogue and synthetic estate data
   └── domain/
@@ -22,9 +26,11 @@ React application
        └── discovery filtering and summaries
 ```
 
-`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is presently the application-composition layer: it owns rendering, local interaction state, lab-specific configuration, and synthetic benchmark generation.
+`src/domain` is framework-independent. It contains deterministic rules, immutable configuration, browser cryptographic operations, and the current digest-provider seam. `src/data.ts` provides synthetic demonstration records. `src/App.tsx` is the route-driven application-composition layer and still owns several MVP labs and synthetic benchmark generation. The classical lab demonstrates the intended feature boundary under `src/features/classical`.
 
-This is intentionally a small MVP, not yet a component-per-lab architecture. Extract a laboratory into its own feature module when it gains independent data loading, complex state, or enough presentation logic that `App.tsx` becomes difficult to navigate. Domain rules must remain independent of React during that evolution.
+This is intentionally an incremental feature architecture, not yet a component-per-lab structure. Extract another laboratory when it gains independent data loading, complex state, or enough presentation logic that `App.tsx` becomes difficult to navigate. Domain rules must remain independent of React during that evolution.
+
+Laboratories have stable routes (`/labs/classical`, `/labs/pqc`, and so on). Browser history, direct navigation, and refresh therefore preserve the selected lab.
 
 ## Provider direction
 
