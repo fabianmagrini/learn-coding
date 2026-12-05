@@ -2,9 +2,19 @@
 
 Sample code in different programming languages to demonstrate concepts.
 
+## Project Index
+
+- [Python](#python)
+- [JavaScript](#javascript)
+- [TypeScript](#typescript)
+- [Node.js](#nodejs)
+- [Rust](#rust)
+
 ## Using This Repository
 
 Each project is self-contained and may use a different runtime, package manager, or set of supporting services. Open a project below and follow its README for prerequisites, setup, testing, and run commands.
+
+There is no repository-wide install, build, or test command. Run commands from within the individual project directory unless its README says otherwise.
 
 ## Repository Structure
 
@@ -71,6 +81,13 @@ Eight independently runnable applications demonstrating governed, collaborative 
 - **Technology Stack**: React, TypeScript, Vite, Vitest, Testing Library, TanStack AI integration seams, AG-UI event contracts, and CopilotKit collaboration adapters.
 - **Architecture**: npm workspace monorepo with independently runnable apps and shared packages for UI, AI clients, collaboration, event contracts, agent runtime and tools, authorization, telemetry, and mock services.
 
+#### [`typescript/cryptolab/`](./typescript/cryptolab/) - Post-Quantum and Crypto-Agility Playground
+Interactive learning environment for exploring classical cryptography, post-quantum algorithms, hybrid migration, cryptographic discovery, and enterprise crypto-agility.
+- **Features**: Eight connected laboratories, a real browser SHA-256 experiment, an ML-KEM-768 walkthrough, signature-size benchmarking, simulated bank policy migration, CBOM-oriented discovery, AI remediation workflows, and an enterprise Crypto Storm scenario.
+- **Technology Stack**: React 19, TypeScript, Vite, Web Crypto, Vitest, Testing Library
+- **Architecture**: Framework-independent domain modules isolate cryptographic operations, KEM state transitions, policies, compatibility rules, and discovery logic from the React interface; documented provider seams support future Node.js 24 and post-quantum execution services.
+- **Quality**: Strict production build, 17 automated tests, enforced domain coverage thresholds, and dedicated architecture, security, and testing documentation.
+
 ### Node.js
 
 #### [`nodejs/argos/`](./nodejs/argos/) - Production-Grade Microservices Application
@@ -110,3 +127,7 @@ The canonical first Rust project — a command-line tool that searches a file fo
 - **Features**: Case-sensitive and case-insensitive line search (via a `-i`/`--ignore-case` flag or the `IGNORE_CASE` env var), input from a file, a directory (searched recursively with `grep -r`-style file-name prefixes and repeatable `--include=GLOB`/`--exclude=GLOB` filters, include defaulting to `*.txt`), or piped via standard input, optional 1-based line numbers (`-n`/`--line-number`), a match-count mode (`-c`/`--count`, per file in a directory), `grep`-style ANSI colourised output (bold-red matches, magenta file names, green line numbers) with a `--color=auto|always|never` override (auto-disabled when piped), auto-generated `--help`/`--version`, friendly error handling with clean exit codes, and a suite of unit tests; designed as a hands-on introduction to Rust's core concepts.
 - **Technology Stack**: Rust, Cargo, clap (derive-based CLI parsing), glob (file-name pattern matching)
 - **Architecture**: Standard Rust CLI layout with a thin binary (`src/main.rs`) over a testable library (`src/lib.rs`), demonstrating ownership and borrowing (lifetime-annotated string slices), `Result`/`?` error propagation, a `clap::Parser`-derived config struct, `Option`/`match` for file-vs-stdin input, recursive directory traversal with `fs::read_dir` and `Path`, glob-based file filtering, iterators and closures (`enumerate` for line numbers), tuple destructuring, a `ValueEnum` for `--color`, TTY-aware ANSI colour output via `IsTerminal`, and built-in `#[cfg(test)]` unit testing.
+
+## License
+
+This repository is available under the terms in [LICENSE](./LICENSE).
