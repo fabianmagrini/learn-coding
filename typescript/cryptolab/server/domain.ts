@@ -44,6 +44,7 @@ export interface KemProvider {
     ciphertext: Uint8Array;
     sharedSecretBytes: number;
     secretsMatch: boolean;
+    tamperedSecretsDiffer: boolean;
   }>;
 }
 export interface ExperimentRepository {

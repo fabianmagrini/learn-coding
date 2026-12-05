@@ -26,8 +26,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 ## Current focus
 
 **Active milestone:** M1 — Gold-standard ML-KEM-768 lesson  
-**Immediate sprint:** M1.1 through M1.6  
+**Immediate sprint:** Human content/security review and milestone acceptance
 **Outcome:** A learner can understand the KEM flow, predict outcomes, execute real ML-KEM-768, and inspect safe evidence.  
+**Implementation status:** All M1 items are implemented and automatically verified; the required human review gate remains before milestone closure.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
 
 ## Shared lesson model
@@ -52,38 +53,38 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 **Estimate:** 2–3 weeks.  
 **Milestone done when:** A learner completes the lesson, executes real ML-KEM-768, inspects public evidence, explores safe failures, explains the authentication boundary, passes the knowledge check, and resumes after refresh.
 
-- [ ] **M1.1 · P0 — Reusable lesson shell**
+- [x] **M1.1 · P0 — Reusable lesson shell** — Evidence: [lesson shell](../src/components/LessonShell.tsx) and [progress contract](../src/learning/progress.ts)
   - Direct lesson URL, section progress, previous/next navigation, resume/reset, estimated time, prerequisites, objectives, and optional depth.
   - Acceptance: keyboard-complete, refresh-safe, reusable without ML-KEM-specific logic.
-- [ ] **M1.2 · P0 — Objectives and prerequisite check** · Depends on M1.1
+- [x] **M1.2 · P0 — Objectives and prerequisite check** · Depends on M1.1 — Evidence: [ML-KEM lesson](../src/features/pqc/PqcLab.tsx)
   - Cover public/private keys, shared secrets, symmetric encryption, and untrusted channels.
   - Acceptance: skippable; incorrect answers link to refreshers; no certification claim.
-- [ ] **M1.3 · P0 — Interactive KEM sequence** · Depends on M1.1
+- [x] **M1.3 · P0 — Interactive KEM sequence** · Depends on M1.1 — Evidence: [interactive lesson](../src/features/pqc/PqcLab.tsx) and [KEM domain model](../src/domain/kem.ts)
   - Key generation, public-key transfer, encapsulation, ciphertext transfer, and decapsulation.
   - Acceptance: forward/back/reset; synchronized participants and artifacts; secrets never shown on the channel.
-- [ ] **M1.4 · P0 — Prediction prompts** · Depends on M1.3
+- [x] **M1.4 · P0 — Prediction prompts** · Depends on M1.3 — Evidence: [prediction activity](../src/features/pqc/PqcLab.tsx)
   - Predict public artifacts, transmitted values, tampering behavior, and authentication properties.
   - Acceptance: predictions precede results and misconceptions receive explanations.
-- [ ] **M1.5 · P0 — Real ML-KEM execution** · Uses existing experiment runtime
+- [x] **M1.5 · P0 — Real ML-KEM execution** · Uses existing experiment runtime — Evidence: [provider](../server/providers/nobleKemProvider.ts), [orchestration](../server/experimentService.ts), and [lesson run](../src/features/pqc/PqcLab.tsx)
   - Execute key generation, encapsulation, decapsulation, secret comparison, measurement, and evidence persistence.
   - Acceptance: opaque private key; redacted shared secret; exact sizes; claim provenance; educational failure state.
-- [ ] **M1.6 · P0 — Artifact inspector** · Depends on M1.5
+- [x] **M1.6 · P0 — Artifact inspector** · Depends on M1.5 — Evidence: [artifact inspector](../src/features/pqc/PqcLab.tsx)
   - Explain public key, key handle, ciphertext, shared-secret length, provider, duration, and assertions.
   - Acceptance: diagram synchronization, protected-material guidance, size and provenance always visible.
-- [ ] **M1.7 · P0 — Safe failure challenges** · Depends on M1.5
+- [x] **M1.7 · P0 — Safe failure challenges** · Depends on M1.5 — Evidence: [challenge activities](../src/features/pqc/PqcLab.tsx) and [real tamper assertion](../server/providers/nobleKemProvider.ts)
   - Modified ciphertext, wrong private key, random ciphertext, ciphertext/application-data confusion, and false authentication assumptions.
   - Acceptance: synthetic-only; mathematical/protocol/policy classification; resettable; implicit rejection explained.
-- [ ] **M1.8 · P1 — Module-LWE intuition** · Depends on M1.3
+- [x] **M1.8 · P1 — Module-LWE intuition** · Depends on M1.3 — Evidence: [optional mathematical depth](../src/features/pqc/PqcLab.tsx)
   - Vectors, matrices, modular arithmetic, structured lattices, small errors, and simplified adjustable-noise visualization.
   - Acceptance: simplifications clearly labelled and mathematical depth is optional.
-- [ ] **M1.9 · P1 — Engineering and enterprise implications** · Depends on M1.6
+- [x] **M1.9 · P1 — Engineering and enterprise implications** · Depends on M1.6 — Evidence: [lesson guide](learning/ML-KEM-768.md)
   - Sizes, TLS implications, authentication, hybrid deployment, lifecycle, interoperability, versioning, downgrade resistance, migration sequencing.
-- [ ] **M1.10 · P1 — Knowledge check** · Depends on M1.2–M1.9
+- [x] **M1.10 · P1 — Knowledge check** · Depends on M1.2–M1.9 — Evidence: [explained assessment](../src/features/pqc/PqcLab.tsx)
   - Five to eight explained, retryable questions with local completion tracking.
-- [ ] **M1.11 · P0 — Primary references and provenance**
+- [x] **M1.11 · P0 — Primary references and provenance** — Evidence: [validated lesson content](../src/learning/mlKemLesson.ts) and [learning guide](learning/ML-KEM-768.md)
   - NIST FIPS 203, NIST SP 800-227, provider documentation, and relevant protocol sources.
   - Acceptance: security and size claims cite primary sources and use standard-defined/measured/illustrative/hypothetical/derived labels.
-- [ ] **M1.12 · P0 — Accessibility and journey tests** · Depends on all M1 work
+- [x] **M1.12 · P0 — Accessibility and journey tests** · Depends on all M1 work — Evidence: [complete journey](../e2e/ml-kem-lesson.spec.ts) and [accessibility suite](../e2e/accessibility.spec.ts)
   - Navigation, persistence, prediction, execution, failures, quiz feedback, mobile, keyboard, reduced motion, labels, and console cleanliness.
 
 ---

@@ -27,7 +27,7 @@ test("opens mobile navigation and enters the PQC lab", async ({
   await page.getByRole("button", { name: /Post-Quantum.*Lab 02/i }).click();
   await expect(page).toHaveURL(/\/labs\/pqc$/);
   await expect(
-    page.getByRole("heading", { name: "Post-quantum cryptography" }),
+    page.getByRole("heading", { name: /ML-KEM-768: establish/i }),
   ).toBeVisible();
 });
 

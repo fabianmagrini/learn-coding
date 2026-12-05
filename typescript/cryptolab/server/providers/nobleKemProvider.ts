@@ -9,12 +9,16 @@ export class NobleMlKemProvider implements KemProvider {
     const { publicKey, secretKey } = ml_kem768.keygen();
     const { cipherText, sharedSecret } = ml_kem768.encapsulate(publicKey);
     const recovered = ml_kem768.decapsulate(cipherText, secretKey);
+    const tamperedCiphertext = cipherText.slice();
+    tamperedCiphertext[0] ^= 1;
+    const tamperedSecret = ml_kem768.decapsulate(tamperedCiphertext, secretKey);
     return {
       keyHandle: this.vault.store(secretKey),
       publicKey,
       ciphertext: cipherText,
       sharedSecretBytes: sharedSecret.length,
       secretsMatch: equalBytes(sharedSecret, recovered),
+      tamperedSecretsDiffer: !equalBytes(sharedSecret, tamperedSecret),
     };
   }
 }

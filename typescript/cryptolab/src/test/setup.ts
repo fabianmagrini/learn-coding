@@ -5,7 +5,10 @@ import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
-  if (typeof window !== "undefined") window.history.replaceState({}, "", "/");
+  if (typeof window !== "undefined") {
+    window.history.replaceState({}, "", "/");
+    window.localStorage.clear();
+  }
 });
 
 Object.defineProperty(globalThis, "crypto", {

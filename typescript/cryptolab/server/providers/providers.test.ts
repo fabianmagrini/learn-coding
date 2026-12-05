@@ -25,6 +25,7 @@ describe("cryptographic provider contracts", () => {
     expect(r.sharedSecretBytes).toBe(32);
     expect(r.publicKey).toHaveLength(1184);
     expect(r.ciphertext).toHaveLength(1088);
+    expect(r.tamperedSecretsDiffer).toBe(true);
     expect(r).not.toHaveProperty("sharedSecret");
   });
 });

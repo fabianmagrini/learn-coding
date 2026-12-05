@@ -71,3 +71,5 @@ Read [Architecture](docs/ARCHITECTURE.md), [Engineering Standards](docs/ENGINEER
 The API and evidence model are documented in [Experiment Runtime](docs/EXPERIMENT-RUNTIME.md).
 
 Educational work is planned and tracked in the [Learning Backlog](docs/LEARNING-BACKLOG.md). The active milestone is the gold-standard ML-KEM-768 lesson. Before contributing learning content, read the [lesson authoring guide](docs/CONTRIBUTING-LESSONS.md) and the [agent instructions](AGENTS.md).
+
+The first complete guided journey is the [ML-KEM-768 lesson](docs/learning/ML-KEM-768.md), available interactively at `/labs/pqc`.

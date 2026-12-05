@@ -78,7 +78,13 @@ export class ExperimentService {
         a("Ciphertext", hex(r.ciphertext), r.ciphertext.length),
         a("Shared secret", "redacted", r.sharedSecretBytes),
       ],
-      [{ label: "Shared secrets match", passed: r.secretsMatch }],
+      [
+        { label: "Shared secrets match", passed: r.secretsMatch },
+        {
+          label: "Modified ciphertext yields different key material",
+          passed: r.tamperedSecretsDiffer,
+        },
+      ],
     );
   }
   private record(

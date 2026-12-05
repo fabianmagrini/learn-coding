@@ -14,3 +14,7 @@ Each guide includes, in order:
 8. the recommended next guide.
 
 Use uppercase kebab-case filenames named in the backlog. Follow the [lesson authoring guide](../CONTRIBUTING-LESSONS.md) for provenance, accessibility, citations, and review. Do not duplicate behavior that is already documented in the architecture, runtime, testing, or security guides; link to it.
+
+## Available guides
+
+- [ML-KEM-768 lesson guide](ML-KEM-768.md)

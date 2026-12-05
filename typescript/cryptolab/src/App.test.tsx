@@ -34,6 +34,11 @@ describe("CryptoLab user journeys", () => {
         name: /post-quantum.*quantum resistance.*lab 02/i,
       }),
     );
+    await user.click(
+      within(
+        screen.getByRole("navigation", { name: /lesson sections/i }),
+      ).getByRole("button", { name: /run/i }),
+    );
 
     const next = screen.getByRole("button", { name: /generate keys/i });
     await user.click(next);
@@ -42,10 +47,10 @@ describe("CryptoLab user journeys", () => {
     await user.click(screen.getByRole("button", { name: /next step/i }));
     await user.click(screen.getByRole("button", { name: /next step/i }));
     expect(screen.getByText("Secret match ✓")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /complete/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^next step$/i })).toBeDisabled();
 
-    await user.click(screen.getByRole("button", { name: /reset/i }));
-    expect(screen.getByText("Step 0 of 4")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /reset progress/i }));
+    expect(screen.getByRole("heading", { name: "Learn" })).toBeInTheDocument();
   });
 
   it("surfaces the compatibility consequence of the PQC policy", async () => {
