@@ -1,15 +1,18 @@
 import { Check, Clock, Play, Server, ShieldAlert } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LessonShell } from "../../components/LessonShell";
 import { Pill } from "../../components/LabUi";
 import { getKemStep, ML_KEM_768_STEP_COUNT } from "../../domain/kem";
 import { mlKemLesson } from "../../learning/mlKemLesson";
+import { useLessonProgress } from "../../components/useLessonProgress";
 import {
-  createLessonProgress,
-  LESSON_PROGRESS_KEY,
-  readLessonProgress,
-  serializeLessonProgress,
-} from "../../learning/progress";
+  ChallengeFeedback,
+  ChoiceActivity,
+  KnowledgeCheck,
+  NextLesson,
+  ProvenanceLabel,
+  GlossaryTerm,
+} from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
 
 type Result = Readonly<{
@@ -126,13 +129,13 @@ const questions = [
 ] as const;
 
 export function PqcLab() {
-  const [progress, setProgress] = useState<LessonProgress>(
-    () =>
-      readLessonProgress(
-        localStorage.getItem(LESSON_PROGRESS_KEY),
-        mlKemLesson.id,
-      ) ?? createLessonProgress(mlKemLesson.id, mlKemLesson.sections[0].id),
-  );
+  const {
+    progress,
+    update: updateProgress,
+    reset: resetProgress,
+    storageAvailable,
+    progressJson,
+  } = useLessonProgress(mlKemLesson);
   const [depth, setDepth] = useState<
     "quick" | "engineering" | "mathematical" | "enterprise"
   >("quick");
@@ -153,29 +156,16 @@ export function PqcLab() {
     ),
   );
 
-  useEffect(
-    () =>
-      localStorage.setItem(
-        LESSON_PROGRESS_KEY,
-        serializeLessonProgress(progress),
-      ),
-    [progress],
-  );
-
-  function updateProgress(update: Partial<LessonProgress>) {
-    setProgress((current) => ({
-      ...current,
-      ...update,
-      updatedAt: new Date().toISOString(),
-    }));
-  }
-
   function navigate(index: number) {
     const target = mlKemLesson.sections[index];
     if (!target) return;
+    updateProgress({ currentSectionId: target.id });
+  }
+
+  function completeSection() {
     const currentId = mlKemLesson.sections[sectionIndex].id;
     updateProgress({
-      currentSectionId: target.id,
+      currentSectionId: mlKemLesson.sections[sectionIndex + 1]?.id ?? currentId,
       completedActivityIds: [
         ...new Set([...progress.completedActivityIds, currentId]),
       ],
@@ -183,10 +173,7 @@ export function PqcLab() {
   }
 
   function reset() {
-    localStorage.removeItem(LESSON_PROGRESS_KEY);
-    setProgress(
-      createLessonProgress(mlKemLesson.id, mlKemLesson.sections[0].id),
-    );
+    resetProgress();
     setKemStep(0);
     setResult(undefined);
     setPrediction("");
@@ -235,6 +222,7 @@ export function PqcLab() {
       depth={depth}
       onDepthChange={setDepth}
       onNavigate={navigate}
+      onComplete={completeSection}
       onReset={reset}
     >
       {sectionIndex === 0 && (
@@ -283,6 +271,23 @@ export function PqcLab() {
         <CheckSection progress={progress} onAnswer={answer} />
       )}
       {sectionIndex === 6 && <ContinueSection progress={progress} />}
+      {sectionIndex === 6 && (
+        <section className="references" aria-label="Local lesson data">
+          <p>Reset progress to delete this lesson’s saved browser data.</p>
+          <a
+            download={`${mlKemLesson.id}-progress.json`}
+            href={`data:application/json;charset=utf-8,${encodeURIComponent(progressJson)}`}
+          >
+            Export lesson progress
+          </a>
+        </section>
+      )}
+      {!storageAvailable && (
+        <p role="status">
+          Browser storage is unavailable. Your progress may not survive a
+          reload.
+        </p>
+      )}
     </LessonShell>
   );
 }
@@ -345,9 +350,10 @@ function LearnSection({
           </p>
         </div>
       </div>
+      <GlossaryTerm term="KEM">Key encapsulation mechanism.</GlossaryTerm>
       {(depth === "mathematical" || depth === "engineering") && (
         <section className="depth-panel">
-          <Pill tone="blue">Illustrative model</Pill>
+          <ProvenanceLabel kind="illustrative" />
           <h3>Module-LWE intuition</h3>
           <p>
             Structured modular equations include small errors that make recovery
@@ -406,27 +412,16 @@ function PredictionSection({
       <p className="lesson-lead">
         Commit to a prediction before the result is revealed.
       </p>
-      <fieldset className="choice-group">
-        <legend>Which value can cross the untrusted channel?</legend>
-        <label>
-          <input
-            type="radio"
-            name="prediction"
-            checked={choice === "ciphertext"}
-            onChange={() => onChoose("ciphertext")}
-          />{" "}
-          ML-KEM ciphertext
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="prediction"
-            checked={choice === "private-key"}
-            onChange={() => onChoose("private-key")}
-          />{" "}
-          Private decapsulation key
-        </label>
-      </fieldset>
+      <ChoiceActivity
+        name="prediction"
+        prompt="Which value can cross the untrusted channel?"
+        choices={[
+          ["ciphertext", "ML-KEM ciphertext"],
+          ["private-key", "Private decapsulation key"],
+        ]}
+        selected={choice}
+        onSelect={onChoose}
+      />
       {choice && (
         <div
           className={`feedback ${choice === "ciphertext" ? "correct" : "incorrect"}`}
@@ -681,14 +676,11 @@ function ChallengeSection({
         <Play size={15} /> Run safe challenge
       </button>
       {ran && (
-        <div className="feedback correct" role="status">
-          <strong>{challenge.kind.toUpperCase()} FAILURE</strong>
-          <p>{challenge.result}</p>
-          <p>
-            <b>Reset:</b> return to the original synthetic ciphertext and
-            authenticated protocol state.
-          </p>
-        </div>
+        <ChallengeFeedback
+          kind={challenge.kind}
+          result={challenge.result}
+          reset="Return to the original synthetic ciphertext and authenticated protocol state."
+        />
       )}
       <div className="boundary">
         <ShieldAlert />
@@ -713,48 +705,12 @@ function CheckSection({
   progress: LessonProgress;
   onAnswer: (question: string, choice: string, answer: string) => void;
 }) {
-  const correct = questions.filter(
-    (question) => progress.knowledgeChecks[question.id]?.correct,
-  ).length;
   return (
-    <div className="lesson-stack">
-      <p className="lesson-lead">
-        Answer all five questions. Explanations remain visible and retries are
-        encouraged.
-      </p>
-      <p>
-        <Pill tone={correct === questions.length ? "green" : "blue"}>
-          {correct} / {questions.length} correct
-        </Pill>
-      </p>
-      {questions.map((question, index) => {
-        const response = progress.knowledgeChecks[question.id];
-        return (
-          <fieldset className="knowledge-check" key={question.id}>
-            <legend>
-              {index + 1}. {question.prompt}
-            </legend>
-            {question.choices.map(([id, label]) => (
-              <label key={id}>
-                <input
-                  type="radio"
-                  name={question.id}
-                  checked={response?.choiceId === id}
-                  onChange={() => onAnswer(question.id, id, question.answer)}
-                />{" "}
-                {label}
-              </label>
-            ))}
-            {response && (
-              <p className={response.correct ? "correct" : "incorrect"}>
-                {response.correct ? "Correct. " : "Not yet. "}
-                {question.explanation}
-              </p>
-            )}
-          </fieldset>
-        );
-      })}
-    </div>
+    <KnowledgeCheck
+      questions={questions}
+      progress={progress}
+      onAnswer={onAnswer}
+    />
   );
 }
 
@@ -799,16 +755,10 @@ function ContinueSection({ progress }: { progress: LessonProgress }) {
             </li>
           </ul>
         </section>
-        <section>
-          <h3>Continue</h3>
-          <p>
-            <strong>Next lesson: Hybrid key establishment</strong>
-          </p>
-          <p>
-            Combine classical and post-quantum assumptions, bind the transcript,
-            and preserve authentication during migration.
-          </p>
-        </section>
+        <NextLesson
+          title="Hybrid key establishment"
+          rationale="Explore how classical and post-quantum key establishment fit together."
+        />
       </div>
       <section className="references">
         <h3>Primary references</h3>

@@ -29,6 +29,10 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+Use the shared [lesson shell](../src/components/LessonShell.tsx) for navigation, completion, and depth controls. The [learning UI](../src/components/LearningUi.tsx) provides the common activity presentation. Keep cryptographic experiments and scenario-specific state in the feature that owns the lesson.
+
+The ML-KEM Continue section offers a JSON download of the learner’s progress. Reset progress removes the browser’s saved record. Previously downloaded files remain on the learner’s device.
+
 Lesson definitions must parse with `lessonSchema` in `src/learning/schema.ts`. Use stable kebab-case IDs; IDs become persistence and deep-link contracts, so do not rename them casually. Do not add lesson-only object shapes when a shared activity can represent the behavior.
 
 Every lesson supplies:

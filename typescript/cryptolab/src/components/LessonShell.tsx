@@ -1,19 +1,18 @@
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
-import type { Lesson } from "../learning/schema";
+import { depthLevels, type Lesson } from "../learning/schema";
 
 type LessonShellProps = Readonly<{
   lesson: Lesson;
   sectionIndex: number;
   completedSectionIds: readonly string[];
-  depth: "quick" | "engineering" | "mathematical" | "enterprise";
+  depth: (typeof depthLevels)[number];
   onDepthChange: (depth: LessonShellProps["depth"]) => void;
   onNavigate: (index: number) => void;
+  onComplete: () => void;
   onReset: () => void;
   children: ReactNode;
 }>;
-
-const depths = ["quick", "engineering", "mathematical", "enterprise"] as const;
 
 export function LessonShell({
   lesson,
@@ -22,6 +21,7 @@ export function LessonShell({
   depth,
   onDepthChange,
   onNavigate,
+  onComplete,
   onReset,
   children,
 }: LessonShellProps) {
@@ -70,7 +70,7 @@ export function LessonShell({
       </nav>
       <div className="lesson-depth" aria-label="Explanation depth">
         <span>Depth</span>
-        {depths.map((item) => (
+        {depthLevels.map((item) => (
           <button
             key={item}
             className={depth === item ? "active" : ""}
@@ -101,10 +101,16 @@ export function LessonShell({
         </button>
         <button
           className="primary"
-          disabled={sectionIndex === lesson.sections.length - 1}
-          onClick={() => onNavigate(sectionIndex + 1)}
+          disabled={
+            sectionIndex === lesson.sections.length - 1 &&
+            completedSectionIds.includes(section.id)
+          }
+          onClick={onComplete}
         >
-          Mark complete & continue <ArrowRight size={15} />
+          {sectionIndex === lesson.sections.length - 1
+            ? "Mark lesson section complete"
+            : "Mark complete & continue"}{" "}
+          <ArrowRight size={15} />
         </button>
       </div>
     </section>

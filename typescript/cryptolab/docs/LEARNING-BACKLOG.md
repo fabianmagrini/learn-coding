@@ -29,6 +29,8 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 **Immediate sprint:** Human content/security review and milestone acceptance
 **Outcome:** A learner can understand the KEM flow, predict outcomes, execute real ML-KEM-768, and inspect safe evidence.  
 **Implementation status:** All M1 items are implemented and automatically verified; the required human review gate remains before milestone closure.
+
+**M2 implementation in progress:** [Local progress storage](../src/learning/progress.ts) and [browser journey](../e2e/ml-kem-lesson.spec.ts) cover lesson isolation, legacy migration, explicit completion, and resume/reset. The [shared learning UI](../src/components/LearningUi.tsx) provides choice groups, knowledge checks, challenge feedback, provenance labels, glossary disclosures, and recommendations. ML-KEM uses these components as the first consumer. A second lesson is still needed to demonstrate authoring primarily from typed content.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
 
 ## Shared lesson model

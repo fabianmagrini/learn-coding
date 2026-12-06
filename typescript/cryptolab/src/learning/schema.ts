@@ -232,3 +232,4 @@ export const lessonProgressSchema = z.object({
 export type Lesson = z.infer<typeof lessonSchema>;
 export type LessonActivity = z.infer<typeof activitySchema>;
 export type LessonProgress = z.infer<typeof lessonProgressSchema>;
+export type ProvenanceKind = (typeof provenanceKinds)[number];

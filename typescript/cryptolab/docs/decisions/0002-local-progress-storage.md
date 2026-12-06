@@ -13,6 +13,12 @@ Progress uses the versioned `LessonProgress` contract and will be stored locally
 
 ## Alternatives
 
+### Implemented storage layout
+
+Each lesson uses its own `cryptolab.lesson-progress.v1.<lesson-id>` key. The reader migrates matching records from the previous shared key. Reset removes the saved record and starts a fresh session. The learner can continue in memory if browser storage rejects writes.
+
+Navigation and completion are separate actions. Opening another section changes the resume location. Marking a section complete updates the completion meter, including on the final section.
+
 - Server accounts: adds identity, consent, security, and operational scope.
 - Unversioned local storage: simple initially but unsafe to evolve.
 - No persistence: conflicts with the resume requirement.
