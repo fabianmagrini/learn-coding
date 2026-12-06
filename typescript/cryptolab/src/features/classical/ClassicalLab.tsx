@@ -12,6 +12,7 @@ import {
 } from "../../domain/classicalCrypto";
 import { sha256Text } from "../../domain/hash";
 import { ExperimentRuntime } from "../experiments";
+import { Sha256Lesson } from "./Sha256Lesson";
 
 type SupportedExperiment = "SHA-256" | "AES-256-GCM" | "ECDSA";
 const algorithms = [
@@ -86,6 +87,10 @@ export function ClassicalLab() {
       sub="Build intuition for the primitives that secure today’s systems."
       tag="LIVE WEB CRYPTO"
     >
+      <details className="panel">
+        <summary>Open guided SHA-256 lesson</summary>
+        <Sha256Lesson />
+      </details>
       <div className="experiment-layout">
         <section className="panel experiment">
           <div className="panel-head">

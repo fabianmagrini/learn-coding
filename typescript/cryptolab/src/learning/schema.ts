@@ -76,7 +76,7 @@ export const activitySchema = z.discriminatedUnion("type", [
   }),
   baseActivity.extend({
     type: z.literal("run"),
-    experimentType: z.enum(["aead", "signature", "kem"]),
+    experimentType: z.enum(["aead", "signature", "kem", "sha-256"]),
     instructions: nonEmpty,
   }),
   baseActivity.extend({

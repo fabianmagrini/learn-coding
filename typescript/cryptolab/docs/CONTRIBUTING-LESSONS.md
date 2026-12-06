@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+Open **Classical Crypto → Open guided SHA-256 lesson** for a second example. The [typed SHA-256 definition](../src/learning/sha256Lesson.ts) owns the sequence, prompts, feedback, and citations. The [classical lesson view](../src/features/classical/Sha256Lesson.tsx) runs the experiment and renders its evidence. Only progress survives reload. Digests can be regenerated from the fixed synthetic samples.
+
 Use the shared [lesson shell](../src/components/LessonShell.tsx) for navigation, completion, and depth controls. The [learning UI](../src/components/LearningUi.tsx) provides the common activity presentation. Keep cryptographic experiments and scenario-specific state in the feature that owns the lesson.
 
 The ML-KEM Continue section offers a JSON download of the learner’s progress. Reset progress removes the browser’s saved record. Previously downloaded files remain on the learner’s device.

@@ -30,7 +30,7 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 **Outcome:** A learner can understand the KEM flow, predict outcomes, execute real ML-KEM-768, and inspect safe evidence.  
 **Implementation status:** All M1 items are implemented and automatically verified; the required human review gate remains before milestone closure.
 
-**M2 implementation in progress:** [Local progress storage](../src/learning/progress.ts) and [browser journey](../e2e/ml-kem-lesson.spec.ts) cover lesson isolation, legacy migration, explicit completion, and resume/reset. The [shared learning UI](../src/components/LearningUi.tsx) provides choice groups, knowledge checks, challenge feedback, provenance labels, glossary disclosures, and recommendations. ML-KEM uses these components as the first consumer. A second lesson is still needed to demonstrate authoring primarily from typed content.
+**M2 validation:** [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared lesson shell and isolated progress. [SHA-256 teaching content](../src/learning/sha256Lesson.ts) validates against the shared schema. Human review remains required before closure.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
 
 ## Shared lesson model
@@ -114,7 +114,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Teach the foundations required for post-quantum learning.
 
-- [ ] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption
+- [-] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption. Implementation and [browser acceptance coverage](../e2e/sha-256-lesson.spec.ts) are available for human content review.
 - [ ] **M3.2 · P0** — HMAC: shared-key authentication and MAC versus signature
 - [ ] **M3.3 · P0** — HKDF: extract/expand, salt, context, and domain separation
 - [ ] **M3.4 · P0** — AES-256-GCM: confidentiality, integrity, nonce, tag, associated data, and tampering

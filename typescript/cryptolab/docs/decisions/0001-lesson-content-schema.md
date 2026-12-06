@@ -3,6 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-12-06
 
+The run activity allowlist includes `sha-256` for browser Web Crypto. The experiment identifier describes the lesson capability and does not imply an API route.
+
 ## Context
 
 Multiple lessons and coding agents need compatible navigation, activities, references, progress, and assessment behavior. Lesson-specific component trees would duplicate infrastructure and make content impossible to validate consistently.
