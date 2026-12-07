@@ -15,12 +15,12 @@ export function KemParameterComparison() {
       className="panel lesson-stack hybrid-refresher-links"
       aria-labelledby="kem-comparison"
     >
-      <h3 id="kem-comparison">Compare ML-KEM-512 and ML-KEM-768</h3>
+      <h3 id="kem-comparison">Compare ML-KEM parameter sets</h3>
       <p>
         <ProvenanceLabel kind="standard-defined" /> FIPS 203 specifies artifact
         lengths and describes the security categories each parameter set is
-        designed to meet. Both produce 32-byte shared secrets, but they target
-        different categories.
+        designed to meet. All three produce 32-byte shared secrets, but they
+        target different categories.
       </p>
       <table className="hybrid-compatibility-table">
         <caption>ML-KEM parameter sets and artifact sizes</caption>
@@ -68,6 +68,7 @@ export function KemParameterComparison() {
           <option value={1500}>1500 bytes</option>
           <option value={1800}>1800 bytes</option>
           <option value={2400}>2400 bytes</option>
+          <option value={3200}>3200 bytes</option>
         </select>
       </label>
       <label>
@@ -78,18 +79,19 @@ export function KemParameterComparison() {
         >
           <option value={1}>Category 1</option>
           <option value={3}>Category 3</option>
+          <option value={5}>Category 5</option>
         </select>
       </label>
       <p role="status">
         {matches.length
           ? `Meets both constraints: ${matches.join(", ")}.`
-          : "Neither parameter set meets both constraints."}
+          : "No parameter set meets both constraints."}
       </p>
       <p>
-        Try an 1800-byte budget with a category 3 minimum. ML-KEM-512 fits the
-        byte budget but misses the category, and ML-KEM-768 meets the category
-        but needs more bytes. Equivalent output length does not imply equivalent
-        security. This is a specification comparison, not a provider benchmark.{" "}
+        At category 5, try increasing the budget from 2400 to 3200 bytes.
+        ML-KEM-1024 needs 3136 bytes for the two public artifacts, 864 more than
+        ML-KEM-768. This exercise compares specification values without
+        measuring provider performance.{" "}
         <a href="https://doi.org/10.6028/NIST.FIPS.203">
           FIPS 203 §8 and Table 3
         </a>

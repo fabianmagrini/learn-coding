@@ -16,8 +16,17 @@ it("counts the two public artifacts and keeps the byte budget and category indep
     sharedSecret: 32,
   });
   expect(
-    assessKemBudget(2272, 1).every(
+    assessKemBudget(3136, 1).every(
       ({ fitsBudget, meetsCategory }) => fitsBudget && meetsCategory,
     ),
   ).toBe(true);
+});
+
+it("requires 3136 public bytes for the only category 5 option", () => {
+  const eligible = (budget: number) =>
+    assessKemBudget(budget, 5)
+      .filter(({ fitsBudget, meetsCategory }) => fitsBudget && meetsCategory)
+      .map(({ name }) => name);
+  expect(eligible(3135)).toEqual([]);
+  expect(eligible(3136)).toEqual(["ML-KEM-1024"]);
 });

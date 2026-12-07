@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [ML-KEM comparison](../src/features/pqc/KemParameterComparison.tsx) includes the category 5 ML-KEM-1024 parameter set. Its 3136-byte public subtotal is the encapsulation key plus the ciphertext. The category 5 budget exercise excludes protocol framing and leaves the live ML-KEM-768 provider unchanged.
+
 The ML-KEM lesson’s Continue section contains a [parameter comparison](../src/features/pqc/KemParameterComparison.tsx). Artifact sizes and claimed security categories come from FIPS 203. The local exercise sums only public artifacts and filters them against synthetic constraints. It does not measure runtime performance or change the real ML-KEM-768 provider.
 
 After Second Crypto Storm, the [migration retrospective](../src/features/agility/MigrationRetrospective.tsx) assembles a proposed learning ADR from the recorded decisions. Learners choose a follow-up with an owner and revisit condition. The Markdown download is assembled locally using synthetic content.

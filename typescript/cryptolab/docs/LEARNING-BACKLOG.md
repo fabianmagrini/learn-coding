@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M4.2 — ML-KEM-1024 comparison
+**Next item:** M4.3 — ML-DSA-44 lesson
 
-**Outcome:** A learner can compare all three ML-KEM parameter sets against a public-artifact byte budget and a minimum security category.
+**Outcome:** A learner can explain how ML-DSA-44 signs and verifies messages and distinguish signatures from key encapsulation.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -132,7 +132,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 **Goal:** Extend the M1 lesson pattern across standardized PQC.
 
 - [x] **M4.1 · P1** — ML-KEM-512 comparison. Human content review approved. Evidence: [FIPS 203 comparison and budget exercise](../src/features/pqc/KemParameterComparison.tsx), [domain tests](../src/domain/kemParameters.test.ts), and [browser coverage](../e2e/kem-parameters.spec.ts).
-- [ ] **M4.2 · P1** — ML-KEM-1024 comparison
+- [x] **M4.2 · P1** — ML-KEM-1024 comparison. Human content review approved. Evidence: [three-parameter budget exercise](../src/features/pqc/KemParameterComparison.tsx), [category 5 boundary tests](../src/domain/kemParameters.test.ts), and [browser coverage](../e2e/kem-parameters.spec.ts).
 - [ ] **M4.3 · P0** — ML-DSA-44 lesson
 - [ ] **M4.4 · P0** — ML-DSA-65 lesson
 - [ ] **M4.5 · P1** — ML-DSA-87 lesson

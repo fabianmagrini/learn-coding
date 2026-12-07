@@ -16,6 +16,14 @@ export const mlKemParameters = [
     ciphertext: 1088,
     sharedSecret: 32,
   },
+  {
+    name: "ML-KEM-1024",
+    category: 5,
+    encapsulationKey: 1568,
+    decapsulationKey: 3168,
+    ciphertext: 1568,
+    sharedSecret: 32,
+  },
 ] as const;
 
 export function assessKemBudget(budget: number, minimumCategory: number) {
