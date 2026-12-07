@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M8 — Crypto-agility learning path
 
-**Next item:** M8.7 — Second Crypto Storm exercise
+**Next item:** M8.8 — Architecture decision and migration retrospective
 
-**Outcome:** A learner can respond to a simulated cryptographic disruption while preserving service compatibility, recovery options, and policy guarantees.
+**Outcome:** A learner can document the migration decision, the evidence behind it, and what should improve before the next disruption.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -195,7 +195,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M8.4 · P0** — Downgrade prevention. Human content review approved. Evidence: [offline read-policy exercise](../src/features/agility/RecordDowngrade.tsx), [domain tests](../src/domain/recordReadPolicy.test.ts), and [browser coverage](../e2e/record-downgrade.spec.ts).
 - [x] **M8.5 · P0** — Service compatibility testing. Human content review approved. Evidence: [simulated compatibility gate](../src/features/agility/ServiceCompatibility.tsx), [domain tests](../src/domain/serviceCompatibility.test.ts), and [browser coverage](../e2e/service-compatibility.spec.ts).
 - [x] **M8.6 · P1** — Failed migration recovery. Human content review approved. Evidence: [synthetic recovery scenario](../src/features/agility/MigrationRecovery.tsx), [domain tests](../src/domain/migrationRecovery.test.ts), and [browser coverage](../e2e/migration-recovery.spec.ts).
-- [ ] **M8.7 · P0** — Second Crypto Storm exercise
+- [x] **M8.7 · P0** — Second Crypto Storm exercise. Human content review approved. Evidence: [synthetic advisory capstone](../src/features/agility/CryptoStorm.tsx) and [browser coverage](../e2e/crypto-storm.spec.ts).
 - [ ] **M8.8 · P1** — Architecture decision and migration retrospective
 
 ## M9 — Discovery and CBOM learning path

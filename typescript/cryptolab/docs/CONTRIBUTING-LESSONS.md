@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [Second Crypto Storm capstone](../src/features/agility/CryptoStorm.tsx) models a synthetic advisory after a prior migration. The learner records decisions about service exposure, compliant provider selection, historical-read verification, and a monitored pilot. Progress is session-local and resettable.
+
 The [failed migration recovery exercise](../src/features/agility/MigrationRecovery.tsx) starts after v2-only writes already exist. The learner pauses writes, rules out recovery configurations that strand data or bypass policy, and verifies historical and recent reads before limited resumption. All incident evidence is synthetic.
 
 The [service compatibility exercise](../src/features/agility/ServiceCompatibility.tsx) models a pre-rollout gate using synthetic service contracts. It reports key establishment, signature verification, and historical reads independently. Profile or fixture changes invalidate the previous evidence and require another run.

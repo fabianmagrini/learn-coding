@@ -8,6 +8,7 @@ import { FormatMigration } from "./FormatMigration";
 import { RecordDowngrade } from "./RecordDowngrade";
 import { ServiceCompatibility } from "./ServiceCompatibility";
 import { MigrationRecovery } from "./MigrationRecovery";
+import { CryptoStorm } from "./CryptoStorm";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -96,6 +97,7 @@ export function AgilityLab() {
       <RecordDowngrade />
       <ServiceCompatibility key={policy.id} policy={policy} />
       <MigrationRecovery />
+      <CryptoStorm />
     </LabShell>
   );
 }
