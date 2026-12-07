@@ -24,13 +24,34 @@ test("scopes the advisory, rejects policy exceptions, and records a safe pilot d
   await next.click();
   await decision("Pilot the replacement with the approved recovery option");
   await next.click();
-  await expect(exercise.getByRole("status")).toContainText(
-    "Exercise complete.",
+  await expect(exercise.getByText(/Exercise complete/)).toBeVisible();
+  const decisions = exercise.getByRole("list", { name: "Recorded decisions" });
+  await expect(decisions.getByRole("listitem")).toHaveCount(4);
+  const retrospective = exercise.getByRole("region", {
+    name: "Architecture decision and migration retrospective",
+  });
+  await retrospective
+    .getByLabel("Retrospective follow-up")
+    .selectOption("recovery");
+  await expect(retrospective.getByRole("status")).toContainText(
+    "Owner: Operations",
   );
-  await expect(exercise.getByRole("listitem")).toHaveCount(4);
+  const link = retrospective.getByRole("link", {
+    name: "Download decision record",
+  });
+  await expect(link).toHaveAttribute(
+    "download",
+    "crypto-storm-migration-decision.md",
+  );
+  const href = await link.getAttribute("href");
+  const markdown = decodeURIComponent(href!.split(",")[1]);
+  expect(markdown).toContain("## Evidence");
+  expect(markdown).toContain("historical reads after retesting");
+  expect(markdown).toContain("Owner: Operations");
   await exercise.getByRole("button", { name: "Reset Crypto Storm" }).click();
   await expect(
     exercise.getByRole("heading", { name: "Confirm exposure" }),
   ).toBeVisible();
   await expect(exercise.getByRole("listitem")).toHaveCount(0);
+  await expect(retrospective).toHaveCount(0);
 });

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChoiceActivity, ProvenanceLabel } from "../../components/LearningUi";
+import { MigrationRetrospective } from "./MigrationRetrospective";
 
 const stages = [
   {
@@ -118,6 +119,7 @@ export function CryptoStorm() {
           ))}
         </ol>
       )}
+      {!stage && <MigrationRetrospective evidence={responses} />}
       <div>
         <button
           className="ghost"

@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+After Second Crypto Storm, the [migration retrospective](../src/features/agility/MigrationRetrospective.tsx) assembles a proposed learning ADR from the recorded decisions. Learners choose a follow-up with an owner and revisit condition. The Markdown download is assembled locally using synthetic content.
+
 The [Second Crypto Storm capstone](../src/features/agility/CryptoStorm.tsx) models a synthetic advisory after a prior migration. The learner records decisions about service exposure, compliant provider selection, historical-read verification, and a monitored pilot. Progress is session-local and resettable.
 
 The [failed migration recovery exercise](../src/features/agility/MigrationRecovery.tsx) starts after v2-only writes already exist. The learner pauses writes, rules out recovery configurations that strand data or bypass policy, and verifies historical and recent reads before limited resumption. All incident evidence is synthetic.

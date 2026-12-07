@@ -25,11 +25,11 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M8 — Crypto-agility learning path
+**Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M8.8 — Architecture decision and migration retrospective
+**Next item:** M4.1 — ML-KEM-512 comparison
 
-**Outcome:** A learner can document the migration decision, the evidence behind it, and what should improve before the next disruption.
+**Outcome:** A learner can compare ML-KEM-512 and ML-KEM-768 parameter sizes and explain why size alone does not establish equivalent security.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -185,7 +185,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [ ] **M7.7 · P0** — Measured versus illustrative labels
 - [ ] **M7.8 · P1** — Benchmark interpretation guide
 
-## M8 — Crypto-agility learning path
+## M8 — Crypto-agility learning path (complete)
 
 **Goal:** Demonstrate that algorithm replacement is a lifecycle and architecture problem.
 
@@ -196,7 +196,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M8.5 · P0** — Service compatibility testing. Human content review approved. Evidence: [simulated compatibility gate](../src/features/agility/ServiceCompatibility.tsx), [domain tests](../src/domain/serviceCompatibility.test.ts), and [browser coverage](../e2e/service-compatibility.spec.ts).
 - [x] **M8.6 · P1** — Failed migration recovery. Human content review approved. Evidence: [synthetic recovery scenario](../src/features/agility/MigrationRecovery.tsx), [domain tests](../src/domain/migrationRecovery.test.ts), and [browser coverage](../e2e/migration-recovery.spec.ts).
 - [x] **M8.7 · P0** — Second Crypto Storm exercise. Human content review approved. Evidence: [synthetic advisory capstone](../src/features/agility/CryptoStorm.tsx) and [browser coverage](../e2e/crypto-storm.spec.ts).
-- [ ] **M8.8 · P1** — Architecture decision and migration retrospective
+- [x] **M8.8 · P1** — Architecture decision and migration retrospective. Human content review approved. Evidence: [downloadable decision record](../src/features/agility/MigrationRetrospective.tsx) and [browser coverage](../e2e/crypto-storm.spec.ts).
 
 ## M9 — Discovery and CBOM learning path
 
