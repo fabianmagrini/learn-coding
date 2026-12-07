@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M8 — Crypto-agility learning path
 
-**Next item:** M8.5 — Service compatibility testing
+**Next item:** M8.6 — Failed migration recovery
 
-**Outcome:** A learner can use service compatibility test results to decide whether a policy change is ready to roll out.
+**Outcome:** A learner can choose recovery actions that restore service while preserving access to records and meeting cryptographic policy.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -193,7 +193,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M8.2 · P0** — Key rotation and versioned formats. Human content review approved. Evidence: [synthetic versioned-record exercise](../src/features/agility/KeyRotation.tsx), [domain tests](../src/domain/rotationModel.test.ts), and [browser coverage](../e2e/key-rotation.spec.ts).
 - [x] **M8.3 · P0** — Backward compatibility and dual-read/write migration. Human content review approved. Evidence: [migration matrix](../src/features/agility/FormatMigration.tsx), [domain tests](../src/domain/formatMigration.test.ts), and [browser coverage](../e2e/format-migration.spec.ts).
 - [x] **M8.4 · P0** — Downgrade prevention. Human content review approved. Evidence: [offline read-policy exercise](../src/features/agility/RecordDowngrade.tsx), [domain tests](../src/domain/recordReadPolicy.test.ts), and [browser coverage](../e2e/record-downgrade.spec.ts).
-- [ ] **M8.5 · P0** — Service compatibility testing
+- [x] **M8.5 · P0** — Service compatibility testing. Human content review approved. Evidence: [simulated compatibility gate](../src/features/agility/ServiceCompatibility.tsx), [domain tests](../src/domain/serviceCompatibility.test.ts), and [browser coverage](../e2e/service-compatibility.spec.ts).
 - [ ] **M8.6 · P1** — Failed migration recovery
 - [ ] **M8.7 · P0** — Second Crypto Storm exercise
 - [ ] **M8.8 · P1** — Architecture decision and migration retrospective

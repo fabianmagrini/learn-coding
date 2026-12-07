@@ -6,6 +6,7 @@ import { ProviderTutorial } from "./ProviderTutorial";
 import { KeyRotation } from "./KeyRotation";
 import { FormatMigration } from "./FormatMigration";
 import { RecordDowngrade } from "./RecordDowngrade";
+import { ServiceCompatibility } from "./ServiceCompatibility";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -92,6 +93,7 @@ export function AgilityLab() {
       <KeyRotation />
       <FormatMigration />
       <RecordDowngrade />
+      <ServiceCompatibility key={policy.id} policy={policy} />
     </LabShell>
   );
 }
