@@ -23,6 +23,30 @@ import { aesGcmLesson } from "../../learning/aesGcmLesson";
 import { ecdsaLesson } from "../../learning/ecdsaLesson";
 import { x25519Lesson } from "../../learning/x25519Lesson";
 import { runX25519Example } from "../../domain/x25519";
+import { runRsaExample } from "../../domain/rsa";
+import { rsaLesson } from "../../learning/rsaLesson";
+
+async function inspectRsa() {
+  const run = await runRsaExample();
+  return {
+    artifacts: [
+      `${run.modulusLength} bits`,
+      `${run.ciphertextBytes} bytes`,
+      `${run.signatureBytes} bytes`,
+    ],
+    observations: [
+      run.recovered
+        ? "OAEP: original message recovered."
+        : "OAEP: recovered message differs.",
+      run.verified
+        ? "PSS: original signature verified."
+        : "PSS: original signature rejected.",
+    ],
+    challenge: run.editedRejected
+      ? "PSS: edited message rejected."
+      : "PSS: edited message unexpectedly verified.",
+  };
+}
 
 async function inspectX25519() {
   const result = await runX25519Example();
@@ -305,6 +329,26 @@ export function ClassicalLab() {
               "Use the authenticated protocol’s transcript and KDF rules; the browser run only illustrates local agreement.",
             enterprise:
               "Verify how the protocol authenticates peers and manages ephemeral keys before making forward secrecy claims.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided RSA lesson</summary>
+        <ClassicalLesson
+          lesson={rsaLesson}
+          experiment={inspectRsa}
+          runLabel="Run OAEP and PSS"
+          success="Encryption and signature checks ran."
+          challengeLabel="Verify the edited message"
+          exportLabel="Export RSA progress"
+          nextRoute="/labs/pqc"
+          depthNotes={{
+            engineering:
+              "OAEP limits input length. With RSA-2048 and SHA-256 the limit is 256 − 2 × 32 − 2 = 190 bytes.",
+            mathematical:
+              "Illustrative arithmetic: 3 cubed modulo 10 is 7. Real RSA uses a large modulus and encoded inputs.",
+            enterprise:
+              "Inventory RSA encryption and signing separately. They serve different purposes and can require different migration paths.",
           }}
         />
       </details>

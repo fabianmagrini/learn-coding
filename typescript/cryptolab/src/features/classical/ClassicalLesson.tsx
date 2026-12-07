@@ -105,9 +105,13 @@ export function ClassicalLesson({
                   .map((claim) => (
                     <p key={claim.id}>
                       {claim.text} <ProvenanceLabel kind={claim.provenance} />{" "}
-                      <a href={lesson.references[0].url}>
-                        {lesson.references[0].title}
-                      </a>
+                      {lesson.references
+                        .filter(({ id }) => claim.referenceIds.includes(id))
+                        .map(({ id, title, url }) => (
+                          <span key={id}>
+                            <a href={url}>{title}</a>{" "}
+                          </span>
+                        ))}
                     </p>
                   ))}
                 {depthNotes[depth] && <p>{depthNotes[depth]}</p>}

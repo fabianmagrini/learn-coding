@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [RSA lesson](../src/learning/rsaLesson.ts) uses separate Web Crypto keys for OAEP and PSS. The evidence view exposes lengths and verification outcomes while keeping key material inside the experiment.
+
 The [X25519 lesson](../src/learning/x25519Lesson.ts) demonstrates local key agreement and context-bound HKDF. Evidence is limited to public keys, shared material length, and equality results. The demo does not implement a network handshake. The [RFC 7748 test](../src/domain/x25519.test.ts) also checks a published known answer.
 
 The [ECDSA P-256 lesson](../src/learning/ecdsaLesson.ts) reuses the browser signing experiment. Its evidence includes the signature and verification outcomes for the original and edited messages. The provider retains the private key and manages the per-message signing secret internally.

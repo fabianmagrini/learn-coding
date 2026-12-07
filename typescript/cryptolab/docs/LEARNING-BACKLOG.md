@@ -25,11 +25,11 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M3 — Classical cryptography learning path
+**Active learner milestone:** M5 — Hybrid migration path
 
-**Next item:** M3.7 — RSA encryption and signatures
+**Next item:** M5.1 — X25519 and ML-KEM refreshers
 
-**Outcome:** A learner can distinguish RSA encryption from signing, explain the role of padding and key size, and describe RSA’s exposure to quantum attacks.
+**Outcome:** A learner can recall how X25519 agreement and ML-KEM encapsulation establish shared material before learning how hybrid protocols combine them.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -113,7 +113,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Done when:** A new lesson is primarily typed content and activities, without duplicating navigation, progress, quiz, reference, or persistence logic.
 
-## M3 — Classical cryptography learning path
+## M3 — Classical cryptography learning path (complete)
 
 **Goal:** Teach the foundations required for post-quantum learning.
 
@@ -123,7 +123,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M3.4 · P0** — AES-256-GCM: confidentiality, integrity, nonce, tag, associated data, and tampering. Human content review approved. Evidence: [typed lesson](../src/learning/aesGcmLesson.ts), [Web Crypto behavior tests](../src/domain/classicalCrypto.test.ts), and [browser journey](../e2e/aes-gcm-lesson.spec.ts).
 - [x] **M3.5 · P0** — ECDSA P-256: signing, verification, hashing, nonce safety, and modified-message failure. Human content review approved. Evidence: [typed lesson](../src/learning/ecdsaLesson.ts), [Web Crypto behavior tests](../src/domain/classicalCrypto.test.ts), and [browser journey](../e2e/ecdsa-lesson.spec.ts).
 - [x] **M3.6 · P0** — X25519: agreement, ephemeral keys, forward secrecy, authentication boundary, and KDF requirement. Human content review approved. Evidence: [typed lesson](../src/learning/x25519Lesson.ts), [RFC vector and evidence tests](../src/domain/x25519.test.ts), and [browser journey](../e2e/x25519-lesson.spec.ts).
-- [ ] **M3.7 · P1** — RSA: modular arithmetic, padding, encryption/signature distinction, sizes, and quantum exposure
+- [x] **M3.7 · P1** — RSA: modular arithmetic, padding, encryption/signature distinction, sizes, and quantum exposure. Human content review approved. Evidence: [typed lesson](../src/learning/rsaLesson.ts), [Web Crypto behavior tests](../src/domain/rsa.test.ts), and [browser journey](../e2e/rsa-lesson.spec.ts).
 
 **Done when:** Learners can distinguish hashing, encryption, MACs, signatures, KDFs, and key agreement.
 
