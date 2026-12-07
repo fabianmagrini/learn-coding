@@ -40,6 +40,56 @@ export type SignatureResult = Readonly<{
   tamperedMessageRejected: boolean;
 }>;
 
+/** Compare authenticated decryption with independently modified synthetic inputs. */
+export async function runAesGcmExample() {
+  const subtle = crypto.subtle;
+  const key = await subtle.generateKey(
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"],
+  );
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const additionalData = encoder.encode("demo/v1");
+  const params = { name: "AES-GCM", iv, additionalData, tagLength: 128 };
+  const message = "Synthetic message";
+  const sealed = new Uint8Array(
+    await subtle.encrypt(params, key, encoder.encode(message)),
+  );
+  const opened = await subtle.decrypt(params, key, sealed);
+  async function rejected(
+    data: Uint8Array<ArrayBuffer>,
+    aad: Uint8Array<ArrayBuffer>,
+  ) {
+    try {
+      await subtle.decrypt({ ...params, additionalData: aad }, key, data);
+      return false;
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== "OperationError")
+        throw error;
+      return true;
+    }
+  }
+  const alteredCiphertext = sealed.slice();
+  alteredCiphertext[0] ^= 1;
+  const alteredTag = sealed.slice();
+  alteredTag[alteredTag.length - 1] ^= 1;
+  const [ciphertextRejected, tagRejected, aadRejected] = await Promise.all([
+    rejected(alteredCiphertext, additionalData),
+    rejected(alteredTag, additionalData),
+    rejected(sealed, encoder.encode("demo/v2")),
+  ]);
+  return {
+    nonce: toHex(iv),
+    ciphertext: toHex(sealed.slice(0, -16)),
+    tag: toHex(sealed.slice(-16)),
+    aad: decoder.decode(additionalData),
+    restored: decoder.decode(opened) === message,
+    ciphertextRejected,
+    tagRejected,
+    aadRejected,
+  };
+}
+
 /** Signs with ephemeral P-256 keys, verifies the message, then proves a modified message fails. */
 export async function ecdsaSignAndVerify(
   message: string,

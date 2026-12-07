@@ -9,6 +9,7 @@ import {
 import {
   aesGcmRoundTrip,
   ecdsaSignAndVerify,
+  runAesGcmExample,
 } from "../../domain/classicalCrypto";
 import { sha256Text } from "../../domain/hash";
 import { ExperimentRuntime } from "../experiments";
@@ -18,6 +19,31 @@ import { hmacLesson } from "../../learning/hmacLesson";
 import { runHmacExample } from "../../domain/hmac";
 import { compareHkdfContexts } from "../../domain/hkdf";
 import { hkdfLesson } from "../../learning/hkdfLesson";
+import { aesGcmLesson } from "../../learning/aesGcmLesson";
+
+async function inspectAesGcm() {
+  const {
+    nonce,
+    ciphertext,
+    tag,
+    aad,
+    restored,
+    ciphertextRejected,
+    tagRejected,
+    aadRejected,
+  } = await runAesGcmExample();
+  const outcome = (rejected: boolean) =>
+    rejected ? "rejected" : "unexpectedly accepted";
+  return {
+    artifacts: [nonce, ciphertext, tag, aad],
+    observations: [
+      restored
+        ? "Original message authenticated and recovered."
+        : "Original message did not match.",
+    ],
+    challenge: `Changed ciphertext: ${outcome(ciphertextRejected)}. Changed tag: ${outcome(tagRejected)}. Changed associated data: ${outcome(aadRejected)}.`,
+  };
+}
 
 async function inspectHkdf() {
   const { repeatMatches, saltChangesOutput, infoChangesOutput } =
@@ -190,6 +216,25 @@ export function ClassicalLab() {
               "Expand generates successive output blocks using HMAC, a block counter, and the prior block.",
             enterprise:
               "Document and version purpose labels so protocols agree on the meaning of each derived key.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided AES-256-GCM lesson</summary>
+        <ClassicalLesson
+          lesson={aesGcmLesson}
+          experiment={inspectAesGcm}
+          runLabel="Run authenticated encryption"
+          success="Encryption and verification checks ran."
+          challengeLabel="Compare tampering results"
+          exportLabel="Export AES-256-GCM progress"
+          depthNotes={{
+            engineering:
+              "The receiver must supply the original nonce and exact associated data bytes to decrypt.",
+            mathematical:
+              "GCM combines counter-mode encryption with a polynomial hash over ciphertext and associated data.",
+            enterprise:
+              "Plan nonce allocation across writers, restarts, and key rotations.",
           }}
         />
       </details>
