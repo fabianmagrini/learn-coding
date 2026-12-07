@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M5 — Hybrid migration path
 
-**Next item:** M5.2 — Hybrid shared-secret combination
+**Next item:** M5.3 — KDF and transcript binding
 
-**Outcome:** A learner can explain how a hybrid protocol combines shared material from X25519 and ML-KEM.
+**Outcome:** A learner can explain how a protocol binds derived keys to the handshake transcript.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -149,7 +149,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 **Goal:** Explain transition without a flag-day replacement.
 
 - [x] **M5.1 · P0** — X25519 and ML-KEM refreshers. Human content review approved. Evidence: [refresher view](../src/features/guided/HybridRefreshers.tsx) and [browser journey](../e2e/hybrid-refreshers.spec.ts).
-- [ ] **M5.2 · P0** — Hybrid shared-secret combination
+- [x] **M5.2 · P0** — Hybrid shared-secret combination. Human content review approved. Evidence: [browser Web Crypto exercise](../src/features/guided/HybridCombiner.tsx), [comparison test](../src/domain/hybridCombiner.test.ts), and [browser journey](../e2e/hybrid-combiner.spec.ts).
 - [ ] **M5.3 · P0** — KDF and transcript binding
 - [ ] **M5.4 · P0** — Authentication in hybrid protocols
 - [ ] **M5.5 · P0** — Downgrade attack simulation
