@@ -20,6 +20,21 @@ import { runHmacExample } from "../../domain/hmac";
 import { compareHkdfContexts } from "../../domain/hkdf";
 import { hkdfLesson } from "../../learning/hkdfLesson";
 import { aesGcmLesson } from "../../learning/aesGcmLesson";
+import { ecdsaLesson } from "../../learning/ecdsaLesson";
+
+async function inspectEcdsa() {
+  const { signatureHex, verified, tamperedMessageRejected } =
+    await ecdsaSignAndVerify("Approve sample request");
+  return {
+    artifacts: [signatureHex],
+    observations: [
+      verified ? "Original message: verified." : "Original message: rejected.",
+    ],
+    challenge: tamperedMessageRejected
+      ? "Edited message: rejected."
+      : "Edited message: unexpectedly verified.",
+  };
+}
 
 async function inspectAesGcm() {
   const {
@@ -235,6 +250,25 @@ export function ClassicalLab() {
               "GCM combines counter-mode encryption with a polynomial hash over ciphertext and associated data.",
             enterprise:
               "Plan nonce allocation across writers, restarts, and key rotations.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided ECDSA P-256 lesson</summary>
+        <ClassicalLesson
+          lesson={ecdsaLesson}
+          experiment={inspectEcdsa}
+          runLabel="Sign and verify sample"
+          success="Signature and verification checks ran."
+          challengeLabel="Check the edited message"
+          exportLabel="Export ECDSA progress"
+          depthNotes={{
+            engineering:
+              "Sign and verify the same serialized bytes. Even a trailing newline can change verification.",
+            mathematical:
+              "An ECDSA signature consists of two integers, r and s. Keep the per-message secret used in their computation private.",
+            enterprise:
+              "Use certificates or another trusted distribution process to bind a verification key to a signer.",
           }}
         />
       </details>

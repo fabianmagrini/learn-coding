@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [ECDSA P-256 lesson](../src/learning/ecdsaLesson.ts) reuses the browser signing experiment. Its evidence includes the signature and verification outcomes for the original and edited messages. The provider retains the private key and manages the per-message signing secret internally.
+
 The [AES-256-GCM lesson](../src/learning/aesGcmLesson.ts) uses a fresh browser key for each run. Its inspector separates the public nonce, ciphertext, tag, and associated data. Its challenge independently modifies ciphertext, tag, and associated data and reports each verification outcome.
 
 The [HKDF lesson](../src/learning/hkdfLesson.ts) uses the shared classical renderer to compare deterministic repeat, salt, and context cases. Its evidence includes equality results and the requested output length. Derived bytes stay within the browser experiment module. The [known-answer test](../src/domain/hkdf.test.ts) checks the public RFC 5869 fixture.
