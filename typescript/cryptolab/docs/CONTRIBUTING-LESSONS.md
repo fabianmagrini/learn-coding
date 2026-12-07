@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [key rotation exercise](../src/features/agility/KeyRotation.tsx) treats format version and key ID as independent metadata. It models a reader with both format versions available and lets learners simulate unavailable historical keys. The model uses trusted fixtures. A real encrypted format must validate its header and authenticate metadata as dictated by its protocol.
+
 The [provider selection tutorial](../src/features/agility/ProviderTutorial.tsx) reuses the Crypto-Agility policy profiles with a synthetic registry. The selector checks availability and both capabilities before applying provider preference. It leaves runtime provider configuration untouched.
 
 The [hybrid migration exercise](../src/features/guided/HybridMigration.tsx) uses a synthetic rollout to connect compatibility evidence with piloting, rollback, retest, and cohort expansion. Its scripted failure gate holds the rollout until the learner restores the last approved configuration without weakening existing policy.

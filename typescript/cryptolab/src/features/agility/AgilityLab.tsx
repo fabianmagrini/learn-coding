@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { compatibilityFor, cryptoPolicies } from "../../domain/policies";
 import { ProviderTutorial } from "./ProviderTutorial";
+import { KeyRotation } from "./KeyRotation";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -86,6 +87,7 @@ export function AgilityLab() {
         </section>
       </div>
       <ProviderTutorial policy={policy} />
+      <KeyRotation />
     </LabShell>
   );
 }
