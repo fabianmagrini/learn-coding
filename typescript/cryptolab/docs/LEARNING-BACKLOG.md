@@ -25,12 +25,15 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active milestone:** M1 — Gold-standard ML-KEM-768 lesson  
-**Immediate sprint:** Human content/security review and milestone acceptance
-**Outcome:** A learner can understand the KEM flow, predict outcomes, execute real ML-KEM-768, and inspect safe evidence.  
-**Implementation status:** All M1 items are implemented and automatically verified; the required human review gate remains before milestone closure.
+**Active learner milestone:** M3 — Classical cryptography learning path
 
-**M2 validation:** [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared lesson shell and isolated progress. [SHA-256 teaching content](../src/learning/sha256Lesson.ts) validates against the shared schema. Human review remains required before closure.
+**Next item:** M3.2 — HMAC shared-key authentication and MAC versus signature
+
+**Outcome:** A learner can explain what a matching MAC establishes and why public verification needs a signature.
+
+**Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
+
+**Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
 
 ## Shared lesson model
@@ -97,16 +100,16 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M2.1 · P0** — Typed lesson and section definitions — Evidence: [versioned lesson schema](../src/learning/schema.ts) and [schema tests](../src/learning/schema.test.ts)
 - [x] **M2.2 · P0** — Typed activity schema and content validation — Evidence: [discriminated activity schema](../src/learning/schema.ts) and [authoring rules](CONTRIBUTING-LESSONS.md)
-- [ ] **M2.3 · P0** — Versioned local progress storage
-- [ ] **M2.4 · P0** — Resume, reset, and completion summaries
-- [ ] **M2.5 · P1** — Quick, engineering, mathematical, and enterprise depth levels
-- [ ] **M2.6 · P0** — Reusable prediction activities
-- [ ] **M2.7 · P0** — Reusable challenge activities
-- [ ] **M2.8 · P0** — Reusable knowledge checks with explained answers
-- [ ] **M2.9 · P0** — Claim provenance component
-- [ ] **M2.10 · P1** — Accessible glossary popover
-- [ ] **M2.11 · P1** — Related concepts and next-lesson recommendations
-- [ ] **M2.12 · P1** — Learner progress export and deletion
+- [x] **M2.3 · P0** — Versioned local progress storage — Evidence: [storage tests](../src/learning/progress.test.ts)
+- [x] **M2.4 · P0** — Resume, reset, and completion summaries — Evidence: [lesson shell](../src/components/LessonShell.tsx) and [SHA-256 journey](../e2e/sha-256-lesson.spec.ts)
+- [x] **M2.5 · P1** — Quick, engineering, mathematical, and enterprise depth levels — Evidence: [lesson shell](../src/components/LessonShell.tsx)
+- [x] **M2.6 · P0** — Reusable prediction activities — Evidence: [shared choice activity](../src/components/LearningUi.tsx)
+- [-] **M2.7 · P0** — Reusable challenge activities — Feedback is shared. Challenge controls are lesson-owned.
+- [-] **M2.8 · P0** — Reusable knowledge checks with explained answers — Both lessons use shared choice controls. Assessment state and feedback still differ between lesson views.
+- [x] **M2.9 · P0** — Claim provenance component — Evidence: [shared learning UI](../src/components/LearningUi.tsx)
+- [-] **M2.10 · P1** — Accessible glossary popover — ML-KEM has an inline disclosure.
+- [-] **M2.11 · P1** — Related concepts and next-lesson recommendations — Both lessons offer recommendations. A shared reference and recommendation renderer remains open.
+- [x] **M2.12 · P1** — Learner progress export and deletion — Evidence: [progress hook](../src/components/useLessonProgress.ts) and [ML-KEM journey](../e2e/ml-kem-lesson.spec.ts)
 
 **Done when:** A new lesson is primarily typed content and activities, without duplicating navigation, progress, quiz, reference, or persistence logic.
 
@@ -114,7 +117,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Teach the foundations required for post-quantum learning.
 
-- [-] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption. Implementation and [browser acceptance coverage](../e2e/sha-256-lesson.spec.ts) are available for human content review.
+- [x] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption. Human review approved. Evidence: [typed lesson](../src/learning/sha256Lesson.ts) and [browser acceptance coverage](../e2e/sha-256-lesson.spec.ts).
 - [ ] **M3.2 · P0** — HMAC: shared-key authentication and MAC versus signature
 - [ ] **M3.3 · P0** — HKDF: extract/expand, salt, context, and domain separation
 - [ ] **M3.4 · P0** — AES-256-GCM: confidentiality, integrity, nonce, tag, associated data, and tampering
