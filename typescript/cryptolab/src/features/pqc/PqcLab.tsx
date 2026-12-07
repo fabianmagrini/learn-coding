@@ -14,6 +14,7 @@ import {
   GlossaryTerm,
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
+import { KemParameterComparison } from "./KemParameterComparison";
 
 type Result = Readonly<{
   id: string;
@@ -271,6 +272,7 @@ export function PqcLab() {
         <CheckSection progress={progress} onAnswer={answer} />
       )}
       {sectionIndex === 6 && <ContinueSection progress={progress} />}
+      {sectionIndex === 6 && <KemParameterComparison />}
       {sectionIndex === 6 && (
         <section className="references" aria-label="Local lesson data">
           <p>Reset progress to delete this lesson’s saved browser data.</p>

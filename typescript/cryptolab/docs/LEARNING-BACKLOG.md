@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M4.1 — ML-KEM-512 comparison
+**Next item:** M4.2 — ML-KEM-1024 comparison
 
-**Outcome:** A learner can compare ML-KEM-512 and ML-KEM-768 parameter sizes and explain why size alone does not establish equivalent security.
+**Outcome:** A learner can compare all three ML-KEM parameter sets against a public-artifact byte budget and a minimum security category.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -131,7 +131,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Extend the M1 lesson pattern across standardized PQC.
 
-- [ ] **M4.1 · P1** — ML-KEM-512 comparison
+- [x] **M4.1 · P1** — ML-KEM-512 comparison. Human content review approved. Evidence: [FIPS 203 comparison and budget exercise](../src/features/pqc/KemParameterComparison.tsx), [domain tests](../src/domain/kemParameters.test.ts), and [browser coverage](../e2e/kem-parameters.spec.ts).
 - [ ] **M4.2 · P1** — ML-KEM-1024 comparison
 - [ ] **M4.3 · P0** — ML-DSA-44 lesson
 - [ ] **M4.4 · P0** — ML-DSA-65 lesson

@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The ML-KEM lesson’s Continue section contains a [parameter comparison](../src/features/pqc/KemParameterComparison.tsx). Artifact sizes and claimed security categories come from FIPS 203. The local exercise sums only public artifacts and filters them against synthetic constraints. It does not measure runtime performance or change the real ML-KEM-768 provider.
+
 After Second Crypto Storm, the [migration retrospective](../src/features/agility/MigrationRetrospective.tsx) assembles a proposed learning ADR from the recorded decisions. Learners choose a follow-up with an owner and revisit condition. The Markdown download is assembled locally using synthetic content.
 
 The [Second Crypto Storm capstone](../src/features/agility/CryptoStorm.tsx) models a synthetic advisory after a prior migration. The learner records decisions about service exposure, compliant provider selection, historical-read verification, and a monitored pilot. Progress is session-local and resettable.
