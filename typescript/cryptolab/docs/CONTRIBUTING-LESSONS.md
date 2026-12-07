@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [provider selection tutorial](../src/features/agility/ProviderTutorial.tsx) reuses the Crypto-Agility policy profiles with a synthetic registry. The selector checks availability and both capabilities before applying provider preference. It leaves runtime provider configuration untouched.
+
 The [hybrid migration exercise](../src/features/guided/HybridMigration.tsx) uses a synthetic rollout to connect compatibility evidence with piloting, rollback, retest, and cohort expansion. Its scripted failure gate holds the rollout until the learner restores the last approved configuration without weakening existing policy.
 
 The [handshake payload comparison](../src/features/guided/HandshakeSize.tsx) separates source-defined share sizes from illustrative authentication payloads. Each fixture leaves the certificate and signature sizes equal across both modes so the derived difference isolates key shares. The model excludes wire overhead and makes no packet-count estimates.

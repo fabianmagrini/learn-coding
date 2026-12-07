@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M8 — Crypto-agility learning path
 
-**Next item:** M8.1 — Policy-profile tutorial and provider selection
+**Next item:** M8.2 — Key rotation and versioned formats
 
-**Outcome:** A learner can use a policy profile to explain which cryptographic providers a service can select.
+**Outcome:** A learner can explain how a versioned format identifies the key needed to read existing data after rotation.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -189,7 +189,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Demonstrate that algorithm replacement is a lifecycle and architecture problem.
 
-- [ ] **M8.1 · P0** — Policy-profile tutorial and provider selection
+- [x] **M8.1 · P0** — Policy-profile tutorial and provider selection. Human content review approved. Evidence: [synthetic provider selector](../src/features/agility/ProviderTutorial.tsx), [domain tests](../src/domain/providerSelection.test.ts), and [browser coverage](../e2e/provider-selection.spec.ts).
 - [ ] **M8.2 · P0** — Key rotation and versioned formats
 - [ ] **M8.3 · P0** — Backward compatibility and dual-read/write migration
 - [ ] **M8.4 · P0** — Downgrade prevention

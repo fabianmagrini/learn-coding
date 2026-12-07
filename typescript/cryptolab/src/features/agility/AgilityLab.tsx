@@ -2,6 +2,7 @@ import { ArrowRight, Check, LockKeyhole, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { compatibilityFor, cryptoPolicies } from "../../domain/policies";
+import { ProviderTutorial } from "./ProviderTutorial";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -84,6 +85,7 @@ export function AgilityLab() {
           </button>
         </section>
       </div>
+      <ProviderTutorial policy={policy} />
     </LabShell>
   );
 }
