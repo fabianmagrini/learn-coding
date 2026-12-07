@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [dual-read/write migration exercise](../src/features/agility/FormatMigration.tsx) uses synthetic snapshots to contrast historical records and new writes across baseline, reader upgrade, dual-write bridge, and verified cutover. It assumes intact copies and makes the backfill and legacy-reader retirement requirements visible.
+
 The [key rotation exercise](../src/features/agility/KeyRotation.tsx) treats format version and key ID as independent metadata. It models a reader with both format versions available and lets learners simulate unavailable historical keys. The model uses trusted fixtures. A real encrypted format must validate its header and authenticate metadata as dictated by its protocol.
 
 The [provider selection tutorial](../src/features/agility/ProviderTutorial.tsx) reuses the Crypto-Agility policy profiles with a synthetic registry. The selector checks availability and both capabilities before applying provider preference. It leaves runtime provider configuration untouched.

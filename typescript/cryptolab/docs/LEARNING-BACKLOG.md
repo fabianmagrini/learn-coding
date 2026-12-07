@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M8 — Crypto-agility learning path
 
-**Next item:** M8.3 — Backward compatibility and dual-read/write migration
+**Next item:** M8.4 — Downgrade prevention
 
-**Outcome:** A learner can sequence a format migration so old and new clients can read records during the transition.
+**Outcome:** A learner can distinguish an explicitly allowed legacy read from a fallback that violates policy or overlooks failed authentication.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -191,7 +191,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M8.1 · P0** — Policy-profile tutorial and provider selection. Human content review approved. Evidence: [synthetic provider selector](../src/features/agility/ProviderTutorial.tsx), [domain tests](../src/domain/providerSelection.test.ts), and [browser coverage](../e2e/provider-selection.spec.ts).
 - [x] **M8.2 · P0** — Key rotation and versioned formats. Human content review approved. Evidence: [synthetic versioned-record exercise](../src/features/agility/KeyRotation.tsx), [domain tests](../src/domain/rotationModel.test.ts), and [browser coverage](../e2e/key-rotation.spec.ts).
-- [ ] **M8.3 · P0** — Backward compatibility and dual-read/write migration
+- [x] **M8.3 · P0** — Backward compatibility and dual-read/write migration. Human content review approved. Evidence: [migration matrix](../src/features/agility/FormatMigration.tsx), [domain tests](../src/domain/formatMigration.test.ts), and [browser coverage](../e2e/format-migration.spec.ts).
 - [ ] **M8.4 · P0** — Downgrade prevention
 - [ ] **M8.5 · P0** — Service compatibility testing
 - [ ] **M8.6 · P1** — Failed migration recovery

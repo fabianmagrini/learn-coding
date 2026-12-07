@@ -4,6 +4,7 @@ import { LabShell, Pill } from "../../components/LabUi";
 import { compatibilityFor, cryptoPolicies } from "../../domain/policies";
 import { ProviderTutorial } from "./ProviderTutorial";
 import { KeyRotation } from "./KeyRotation";
+import { FormatMigration } from "./FormatMigration";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -88,6 +89,7 @@ export function AgilityLab() {
       </div>
       <ProviderTutorial policy={policy} />
       <KeyRotation />
+      <FormatMigration />
     </LabShell>
   );
 }
