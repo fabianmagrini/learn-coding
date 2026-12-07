@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M4.9 — Security-category comparison
+**Next item:** M4.10 — Key, ciphertext, and signature-size comparison
 
-**Outcome:** A learner can interpret claimed NIST security categories across post-quantum parameter sets without treating artifact sizes as security estimates.
+**Outcome:** A learner can compare post-quantum artifact lengths and explain their different roles in a protocol byte budget.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -139,7 +139,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M4.6 · P1** — SLH-DSA lesson. Human content and provider review approved. Evidence: [typed lesson](../src/learning/slhDsaLesson.ts), [NIST vector and behavior tests](../src/features/pqc/slhDsaExperiment.test.ts), and [browser coverage](../e2e/slh-dsa.spec.ts).
 - [x] **M4.7 · P1** — Lattice intuition module. Human content review approved. Evidence: [optional lattice and noise exercise](../src/features/pqc/LatticeIntuition.tsx), [domain tests](../src/domain/latticeIntuition.test.ts), and [browser coverage](../e2e/lattice-intuition.spec.ts).
 - [x] **M4.8 · P1** — Hash-based signature intuition. Human content review approved. Evidence: [toy authentication path](../src/features/pqc/HashTreeIntuition.tsx), [domain tests](../src/domain/hashTreeIntuition.test.ts), and [browser coverage](../e2e/hash-tree-intuition.spec.ts).
-- [ ] **M4.9 · P0** — Security-category comparison
+- [x] **M4.9 · P0** — Security-category comparison. Human content review approved. Evidence: [reference table and purpose filter](../src/features/pqc/SecurityCategories.tsx), [domain tests](../src/domain/pqcCategories.test.ts), and [browser coverage](../e2e/pqc-categories.spec.ts).
 - [ ] **M4.10 · P0** — Key, ciphertext, and signature-size comparison
 - [ ] **M4.11 · P1** — Provider interoperability experiments
 - [ ] **M4.12 · P1** — PQC algorithm-selection guide

@@ -15,6 +15,7 @@ import {
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
 import { KemParameterComparison } from "./KemParameterComparison";
+import { SecurityCategories } from "./SecurityCategories";
 import { MlDsaLesson } from "./MlDsaLesson";
 import { SlhDsaLesson } from "./SlhDsaLesson";
 import { LatticeIntuition } from "./LatticeIntuition";
@@ -281,6 +282,7 @@ export function PqcLab() {
         )}
         {sectionIndex === 6 && <ContinueSection progress={progress} />}
         {sectionIndex === 6 && <KemParameterComparison />}
+        {sectionIndex === 6 && <SecurityCategories />}
         {sectionIndex === 6 && (
           <section className="references" aria-label="Local lesson data">
             <p>Reset progress to delete this lesson’s saved browser data.</p>
