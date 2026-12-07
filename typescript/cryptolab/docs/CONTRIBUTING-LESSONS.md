@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [hybrid authentication exercise](../src/features/guided/HybridAuthentication.tsx) uses synthetic check outcomes to distinguish certificate trust and service identity, CertificateVerify, and Finished. It models a certificate-based TLS 1.3 handshake and does not perform a connection or validate real certificates.
+
 The [transcript-binding exercise](../src/features/guided/TranscriptBinding.tsx) holds combined input material fixed and varies only the ordered synthetic transcript. It passes the SHA-256 transcript hash as part of the HKDF context and exposes only equality. The exercise uses a JSON message list and does not implement the TLS 1.3 key schedule.
 
 The [hybrid combiner exercise](../src/features/guided/HybridCombiner.tsx) feeds fixed, public fixtures to the existing HKDF wrapper. It labels the fixtures as illustrative and the equality results as measured. It keeps the derived output internal. The exercise demonstrates sensitivity to each input and to ordering. It leaves the TLS key schedule, authentication, and transcript binding to later items.
