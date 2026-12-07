@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [hybrid TLS walkthrough](../src/features/guided/HybridTlsWalkthrough.tsx) traces a certificate-based full handshake with server authentication. Its stages distinguish on-wire shares from locally derived material and separate CertificateVerify from Finished. It uses an illustrative trace based on RFC 8446 and the pinned IETF hybrid TLS draft.
+
 The [hybrid compatibility matrix](../src/features/guided/HybridCompatibility.tsx) compares synthetic peer capabilities with hybrid-required and fallback-permitted policies. It assumes verification succeeds, prefers hybrid when both peers offer it, and distinguishes no shared group from a policy rejection. It does not track deployed product support.
 
 The [downgrade prevention exercise](../src/features/guided/DowngradePrevention.tsx) compares recorded negotiation outcomes against two client policies. A failed transcript check causes rejection regardless of policy. A verified classical choice still requires explicit compatibility permission. The exercise evaluates offline fixtures.

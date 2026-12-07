@@ -8,6 +8,7 @@ import { TranscriptBinding } from "./TranscriptBinding";
 import { HybridAuthentication } from "./HybridAuthentication";
 import { DowngradePrevention } from "./DowngradePrevention";
 import { HybridCompatibility } from "./HybridCompatibility";
+import { HybridTlsWalkthrough } from "./HybridTlsWalkthrough";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -48,7 +49,7 @@ export function GuidedLab({ id }: { id: string }) {
       sub={lesson[1]}
       tag="INTERACTIVE MODEL"
     >
-      {id === "hybrid" && (
+      {id === "hybrid" ? (
         <>
           <HybridRefreshers />
           <HybridCombiner />
@@ -56,46 +57,48 @@ export function GuidedLab({ id }: { id: string }) {
           <HybridAuthentication />
           <DowngradePrevention />
           <HybridCompatibility />
+          <HybridTlsWalkthrough />
         </>
+      ) : (
+        <div className="generic-grid">
+          <section className="panel">
+            <span className="eyebrow">Guided experiment</span>
+            <h2>{lesson[0]}</h2>
+            <div className="step-list">
+              {lesson[2].map((step, index) => (
+                <button
+                  key={step}
+                  className={index <= active ? "done" : ""}
+                  onClick={() => setActive(index)}
+                >
+                  <span>{index < active ? <Check /> : index + 1}</span>
+                  <div>
+                    <strong>{step}</strong>
+                    <small>
+                      {index <= active ? "Evidence available" : "Waiting"}
+                    </small>
+                  </div>
+                </button>
+              ))}
+            </div>
+            <button
+              className="primary"
+              onClick={() => setActive(Math.min(2, active + 1))}
+            >
+              <Play size={15} /> Run next stage
+            </button>
+          </section>
+          <ConceptCard
+            title="Learning boundary"
+            text="This lab uses synthetic data and deliberately constrained demonstrations. It does not claim production cryptography has been broken."
+            items={[
+              "Reproducible evidence",
+              "Explicit assumptions",
+              "Safe educational scope",
+            ]}
+          />
+        </div>
       )}
-      <div className="generic-grid">
-        <section className="panel">
-          <span className="eyebrow">Guided experiment</span>
-          <h2>{lesson[0]}</h2>
-          <div className="step-list">
-            {lesson[2].map((step, index) => (
-              <button
-                key={step}
-                className={index <= active ? "done" : ""}
-                onClick={() => setActive(index)}
-              >
-                <span>{index < active ? <Check /> : index + 1}</span>
-                <div>
-                  <strong>{step}</strong>
-                  <small>
-                    {index <= active ? "Evidence available" : "Waiting"}
-                  </small>
-                </div>
-              </button>
-            ))}
-          </div>
-          <button
-            className="primary"
-            onClick={() => setActive(Math.min(2, active + 1))}
-          >
-            <Play size={15} /> Run next stage
-          </button>
-        </section>
-        <ConceptCard
-          title="Learning boundary"
-          text="This lab uses synthetic data and deliberately constrained demonstrations. It does not claim production cryptography has been broken."
-          items={[
-            "Reproducible evidence",
-            "Explicit assumptions",
-            "Safe educational scope",
-          ]}
-        />
-      </div>
     </LabShell>
   );
 }

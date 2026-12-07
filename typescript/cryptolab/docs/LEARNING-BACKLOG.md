@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M5 — Hybrid migration path
 
-**Next item:** M5.7 — Hybrid TLS walkthrough
+**Next item:** M5.8 — Certificate and handshake-size impact
 
-**Outcome:** A learner can trace where hybrid negotiation, key establishment, and authentication occur in a TLS handshake.
+**Outcome:** A learner can distinguish the size impact of hybrid key shares from the size impact of certificates and signatures.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -154,7 +154,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M5.4 · P0** — Authentication in hybrid protocols. Human content review approved. Evidence: [certificate-based scenario exercise](../src/features/guided/HybridAuthentication.tsx), [policy tests](../src/domain/hybridAuthentication.test.ts), and [browser coverage](../e2e/hybrid-authentication.spec.ts).
 - [x] **M5.5 · P0** — Downgrade attack simulation. Human content review approved. Evidence: [offline defensive exercise](../src/features/guided/DowngradePrevention.tsx), [policy tests](../src/domain/hybridNegotiation.test.ts), and [browser journey](../e2e/downgrade-prevention.spec.ts).
 - [x] **M5.6 · P1** — Compatibility matrix. Human content review approved. Evidence: [client/server matrix](../src/features/guided/HybridCompatibility.tsx), [policy tests](../src/domain/hybridCompatibility.test.ts), and [browser coverage](../e2e/hybrid-compatibility.spec.ts).
-- [ ] **M5.7 · P1** — Hybrid TLS walkthrough
+- [x] **M5.7 · P1** — Hybrid TLS walkthrough. Human content review approved. Evidence: [step-by-step handshake trace](../src/features/guided/HybridTlsWalkthrough.tsx) and [browser coverage](../e2e/hybrid-tls.spec.ts).
 - [ ] **M5.8 · P1** — Certificate and handshake-size impact
 - [ ] **M5.9 · P0** — Migration sequencing exercise
 
