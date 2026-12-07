@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [failed migration recovery exercise](../src/features/agility/MigrationRecovery.tsx) starts after v2-only writes already exist. The learner pauses writes, rules out recovery configurations that strand data or bypass policy, and verifies historical and recent reads before limited resumption. All incident evidence is synthetic.
+
 The [service compatibility exercise](../src/features/agility/ServiceCompatibility.tsx) models a pre-rollout gate using synthetic service contracts. It reports key establishment, signature verification, and historical reads independently. Profile or fixture changes invalidate the previous evidence and require another run.
 
 The [record downgrade exercise](../src/features/agility/RecordDowngrade.tsx) distinguishes authoritative absence from authentication failure. It models a minimum record version obtained from trusted state and permits a legacy read only when the current copy is absent, policy allows v1, and the legacy copy authenticates.
