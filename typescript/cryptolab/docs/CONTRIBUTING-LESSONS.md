@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [handshake payload comparison](../src/features/guided/HandshakeSize.tsx) separates source-defined share sizes from illustrative authentication payloads. Each fixture leaves the certificate and signature sizes equal across both modes so the derived difference isolates key shares. The model excludes wire overhead and makes no packet-count estimates.
+
 The [hybrid TLS walkthrough](../src/features/guided/HybridTlsWalkthrough.tsx) traces a certificate-based full handshake with server authentication. Its stages distinguish on-wire shares from locally derived material and separate CertificateVerify from Finished. It uses an illustrative trace based on RFC 8446 and the pinned IETF hybrid TLS draft.
 
 The [hybrid compatibility matrix](../src/features/guided/HybridCompatibility.tsx) compares synthetic peer capabilities with hybrid-required and fallback-permitted policies. It assumes verification succeeds, prefers hybrid when both peers offer it, and distinguishes no shared group from a policy rejection. It does not track deployed product support.

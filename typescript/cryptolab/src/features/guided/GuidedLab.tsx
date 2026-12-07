@@ -9,6 +9,7 @@ import { HybridAuthentication } from "./HybridAuthentication";
 import { DowngradePrevention } from "./DowngradePrevention";
 import { HybridCompatibility } from "./HybridCompatibility";
 import { HybridTlsWalkthrough } from "./HybridTlsWalkthrough";
+import { HandshakeSize } from "./HandshakeSize";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -58,6 +59,7 @@ export function GuidedLab({ id }: { id: string }) {
           <DowngradePrevention />
           <HybridCompatibility />
           <HybridTlsWalkthrough />
+          <HandshakeSize />
         </>
       ) : (
         <div className="generic-grid">
