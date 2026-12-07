@@ -16,3 +16,6 @@
 @media(max-width:600px){.lesson-hero,.real-run{flex-direction:column}.lesson-sections{grid-template-columns:repeat(2,1fr)}.lesson-grid,.prediction-cards{grid-template-columns:1fr}.lesson-depth{overflow:auto}.lesson-navigation{gap:8px}.lesson-navigation button{flex:1}.inspector-meta{flex-direction:column}.challenge-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hybrid-refresher-links a{color:var(--mint)}
+.hybrid-compatibility-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(.75rem,1.25vw,1rem);overflow-wrap:anywhere}
+.hybrid-compatibility-table caption,.hybrid-compatibility-table th,.hybrid-compatibility-table td{padding:clamp(.25rem,1vw,.75rem);text-align:left}
+.hybrid-compatibility-table th,.hybrid-compatibility-table td{border:1px solid var(--line);vertical-align:top}

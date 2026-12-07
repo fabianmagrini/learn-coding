@@ -7,6 +7,7 @@ import { HybridCombiner } from "./HybridCombiner";
 import { TranscriptBinding } from "./TranscriptBinding";
 import { HybridAuthentication } from "./HybridAuthentication";
 import { DowngradePrevention } from "./DowngradePrevention";
+import { HybridCompatibility } from "./HybridCompatibility";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -54,6 +55,7 @@ export function GuidedLab({ id }: { id: string }) {
           <TranscriptBinding />
           <HybridAuthentication />
           <DowngradePrevention />
+          <HybridCompatibility />
         </>
       )}
       <div className="generic-grid">

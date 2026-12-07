@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [hybrid compatibility matrix](../src/features/guided/HybridCompatibility.tsx) compares synthetic peer capabilities with hybrid-required and fallback-permitted policies. It assumes verification succeeds, prefers hybrid when both peers offer it, and distinguishes no shared group from a policy rejection. It does not track deployed product support.
+
 The [downgrade prevention exercise](../src/features/guided/DowngradePrevention.tsx) compares recorded negotiation outcomes against two client policies. A failed transcript check causes rejection regardless of policy. A verified classical choice still requires explicit compatibility permission. The exercise evaluates offline fixtures.
 
 The [hybrid authentication exercise](../src/features/guided/HybridAuthentication.tsx) uses synthetic check outcomes to distinguish certificate trust and service identity, CertificateVerify, and Finished. It models a certificate-based TLS 1.3 handshake and does not perform a connection or validate real certificates.
