@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [X25519 lesson](../src/learning/x25519Lesson.ts) demonstrates local key agreement and context-bound HKDF. Evidence is limited to public keys, shared material length, and equality results. The demo does not implement a network handshake. The [RFC 7748 test](../src/domain/x25519.test.ts) also checks a published known answer.
+
 The [ECDSA P-256 lesson](../src/learning/ecdsaLesson.ts) reuses the browser signing experiment. Its evidence includes the signature and verification outcomes for the original and edited messages. The provider retains the private key and manages the per-message signing secret internally.
 
 The [AES-256-GCM lesson](../src/learning/aesGcmLesson.ts) uses a fresh browser key for each run. Its inspector separates the public nonce, ciphertext, tag, and associated data. Its challenge independently modifies ciphertext, tag, and associated data and reports each verification outcome.

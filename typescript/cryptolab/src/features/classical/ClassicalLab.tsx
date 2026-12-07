@@ -21,6 +21,24 @@ import { compareHkdfContexts } from "../../domain/hkdf";
 import { hkdfLesson } from "../../learning/hkdfLesson";
 import { aesGcmLesson } from "../../learning/aesGcmLesson";
 import { ecdsaLesson } from "../../learning/ecdsaLesson";
+import { x25519Lesson } from "../../learning/x25519Lesson";
+import { runX25519Example } from "../../domain/x25519";
+
+async function inspectX25519() {
+  const result = await runX25519Example();
+  return {
+    artifacts: [
+      result.alicePublicHex,
+      result.bobPublicHex,
+      `${result.sharedBytes} bytes`,
+    ],
+    observations: [
+      `Shared material: ${result.sharedMatches ? "matches" : "differs"}.`,
+      `HKDF outputs: ${result.derivedMatches ? "match" : "differ"}.`,
+    ],
+    challenge: `Fresh Alice key: shared material ${result.freshMaterialDiffers ? "differs" : "matches"}.`,
+  };
+}
 
 async function inspectEcdsa() {
   const { signatureHex, verified, tamperedMessageRejected } =
@@ -269,6 +287,24 @@ export function ClassicalLab() {
               "An ECDSA signature consists of two integers, r and s. Keep the per-message secret used in their computation private.",
             enterprise:
               "Use certificates or another trusted distribution process to bind a verification key to a signer.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided X25519 lesson</summary>
+        <ClassicalLesson
+          lesson={x25519Lesson}
+          experiment={inspectX25519}
+          runLabel="Run X25519 agreement"
+          success="Agreement and derivation checks ran."
+          challengeLabel="Compare a fresh key"
+          exportLabel="Export X25519 progress"
+          nextRoute="/labs/pqc"
+          depthNotes={{
+            engineering:
+              "Use the authenticated protocol’s transcript and KDF rules; the browser run only illustrates local agreement.",
+            enterprise:
+              "Verify how the protocol authenticates peers and manages ephemeral keys before making forward secrecy claims.",
           }}
         />
       </details>

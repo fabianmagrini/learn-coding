@@ -83,6 +83,7 @@ export const activitySchema = z.discriminatedUnion("type", [
       "sha-256",
       "hmac",
       "hkdf",
+      "x25519",
     ]),
     instructions: nonEmpty,
   }),
