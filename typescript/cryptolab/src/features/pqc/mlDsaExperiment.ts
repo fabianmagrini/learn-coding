@@ -1,6 +1,8 @@
-export async function runMlDsa(parameter: "44" | "65") {
-  const { ml_dsa44, ml_dsa65 } = await import("@noble/post-quantum/ml-dsa.js");
-  const provider = parameter === "44" ? ml_dsa44 : ml_dsa65;
+export type MlDsaParameter = "44" | "65" | "87";
+
+export async function runMlDsa(parameter: MlDsaParameter) {
+  const providers = await import("@noble/post-quantum/ml-dsa.js");
+  const provider = providers[`ml_dsa${parameter}`];
   const { publicKey, secretKey } = provider.keygen();
   const encoder = new TextEncoder();
   const message = encoder.encode("Approve sample request");

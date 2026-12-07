@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { ExperimentLesson } from "../../components/ExperimentLesson";
-import { mlDsa44Lesson, mlDsa65Lesson } from "../../learning/mlDsa44Lesson";
-import { runMlDsa } from "./mlDsaExperiment";
+import {
+  mlDsa44Lesson,
+  mlDsa65Lesson,
+  mlDsa87Lesson,
+} from "../../learning/mlDsa44Lesson";
+import { runMlDsa, type MlDsaParameter } from "./mlDsaExperiment";
 
-async function inspectSignature(parameter: "44" | "65") {
+const lessons = {
+  "44": mlDsa44Lesson,
+  "65": mlDsa65Lesson,
+  "87": mlDsa87Lesson,
+};
+
+async function inspectSignature(parameter: MlDsaParameter) {
   const result = await runMlDsa(parameter);
   return {
     artifacts: [
@@ -21,9 +31,9 @@ async function inspectSignature(parameter: "44" | "65") {
   };
 }
 
-export function MlDsaLesson({ parameter }: { parameter: "44" | "65" }) {
+export function MlDsaLesson({ parameter }: { parameter: MlDsaParameter }) {
   const [open, setOpen] = useState(false);
-  const lesson = parameter === "44" ? mlDsa44Lesson : mlDsa65Lesson;
+  const lesson = lessons[parameter];
   const name = `ML-DSA-${parameter}`;
   return (
     <details

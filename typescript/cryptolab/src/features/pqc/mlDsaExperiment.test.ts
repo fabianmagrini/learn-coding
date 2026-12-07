@@ -1,7 +1,30 @@
 import { expect, it } from "vitest";
-import { ml_dsa44, ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
+import { ml_dsa44, ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { createHash } from "node:crypto";
 import { runMlDsa } from "./mlDsaExperiment";
+
+it("matches the public key from NIST ACVP-Server v1.1.0.38 ML-DSA-87 keyGen tcId 51", () => {
+  const seed = Uint8Array.from(
+    Buffer.from(
+      "5AC4D695186486C11D21F0300DBDA6F38B8D1FA07A254549B64422D44B1AAC42",
+      "hex",
+    ),
+  );
+  const { publicKey, secretKey } = ml_dsa87.keygen(seed);
+  secretKey.fill(0);
+  expect(createHash("sha256").update(publicKey).digest("hex")).toBe(
+    "f3181985231f1541993e4a5e676636e76ca97a2d551bff73d832e9ed80217b31",
+  );
+});
+
+it("runs ML-DSA-87 and returns public lengths and verification outcomes", async () => {
+  expect(await runMlDsa("87")).toEqual({
+    publicKeyBytes: 2592,
+    signatureBytes: 4627,
+    verified: true,
+    editedRejected: true,
+  });
+});
 
 it("matches the public key from NIST ACVP-Server v1.1.0.38 ML-DSA-44 keyGen tcId 1", () => {
   const seed = Uint8Array.from(

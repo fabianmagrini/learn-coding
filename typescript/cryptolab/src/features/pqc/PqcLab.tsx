@@ -220,6 +220,7 @@ export function PqcLab() {
     <>
       <MlDsaLesson parameter="44" />
       <MlDsaLesson parameter="65" />
+      <MlDsaLesson parameter="87" />
       <LessonShell
         lesson={mlKemLesson}
         sectionIndex={sectionIndex}

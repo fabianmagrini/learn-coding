@@ -254,3 +254,71 @@ export const mlDsa65Lesson = lessonSchema.parse({
     return section;
   }),
 });
+
+export const mlDsa87Lesson = lessonSchema.parse({
+  ...mlDsa65Lesson,
+  id: "ml-dsa-87",
+  title: "ML-DSA-87 digital signatures",
+  summary:
+    "Try ML-DSA-87 and compare the size cost of meeting a category 5 requirement.",
+  prerequisites: [
+    {
+      id: "ml-dsa",
+      label: "ML-DSA-65 digital signatures",
+      refresherLessonId: "ml-dsa-65",
+    },
+  ],
+  claims: [
+    {
+      id: "parameters",
+      text: "ML-DSA-87 targets category 5 with a 2592-byte public key and 4627-byte signature. ML-DSA-65 targets category 3 (1952 and 3309 bytes), and ML-DSA-44 targets category 2 (1312 and 2420 bytes).",
+      provenance: "standard-defined",
+      referenceIds: ["fips-204"],
+    },
+  ],
+  sections: mlDsa65Lesson.sections.map((section) => {
+    if (section.id === "check")
+      return {
+        ...section,
+        activities: [
+          {
+            id: "category-and-size",
+            title: "Balance category and size",
+            type: "check",
+            prompt:
+              "A policy requires category 5 and permits at most 4000 signature bytes. Which ML-DSA set meets both?",
+            correctChoiceId: "none",
+            choices: [
+              {
+                id: "none",
+                label: "None of the three parameter sets",
+                explanation:
+                  "ML-DSA-87 meets category 5, but its 4627-byte signature exceeds the budget.",
+              },
+              {
+                id: "dsa65",
+                label: "ML-DSA-65",
+                explanation:
+                  "Its 3309-byte signature fits, but it targets category 3.",
+              },
+            ],
+          },
+        ],
+      };
+    if (section.id === "continue")
+      return {
+        ...section,
+        activities: [
+          {
+            id: "next",
+            title: "SLH-DSA",
+            type: "continue",
+            nextLessonId: "slh-dsa",
+            rationale:
+              "Next, compare lattice-based signatures with a stateless hash-based scheme.",
+          },
+        ],
+      };
+    return section;
+  }),
+});
