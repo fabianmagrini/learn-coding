@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { LessonShell } from "../../components/LessonShell";
-import { ChoiceActivity, ProvenanceLabel } from "../../components/LearningUi";
-import { useLessonProgress } from "../../components/useLessonProgress";
-import { depthLevels, type Lesson } from "../../learning/schema";
+import { LessonShell } from "./LessonShell";
+import { ChoiceActivity, ProvenanceLabel } from "./LearningUi";
+import { useLessonProgress } from "./useLessonProgress";
+import { depthLevels, type Lesson } from "../learning/schema";
 
 export type ExperimentEvidence = {
   artifacts: readonly string[];
@@ -11,7 +11,7 @@ export type ExperimentEvidence = {
   challenge: string;
 };
 
-export function ClassicalLesson({
+export function ExperimentLesson({
   lesson,
   experiment,
   runLabel,
@@ -20,6 +20,7 @@ export function ClassicalLesson({
   depthNotes,
   nextRoute,
   exportLabel,
+  providerLabel = "Browser Web Crypto on this device",
 }: {
   lesson: Lesson;
   experiment: () => Promise<ExperimentEvidence>;
@@ -29,6 +30,7 @@ export function ClassicalLesson({
   depthNotes: Partial<Record<(typeof depthLevels)[number], string>>;
   nextRoute?: string;
   exportLabel: string;
+  providerLabel?: string;
 }) {
   const { progress, update, reset, progressJson, storageAvailable } =
     useLessonProgress(lesson);
@@ -179,7 +181,7 @@ export function ClassicalLesson({
                   {result
                     ? success
                     : status === "failed"
-                      ? "Web Crypto failed. Try again."
+                      ? "The experiment failed. Try again."
                       : status === "running"
                         ? "Running…"
                         : ""}
@@ -192,8 +194,7 @@ export function ClassicalLesson({
                 <p>{activity.guidance}</p>
                 {result ? (
                   <>
-                    <ProvenanceLabel kind="measured" />{" "}
-                    <p>Browser Web Crypto on this device</p>
+                    <ProvenanceLabel kind="measured" /> <p>{providerLabel}</p>
                     <dl style={{ overflowWrap: "anywhere" }}>
                       {result.artifacts.map((value, index) => (
                         <div key={activity.artifactLabels[index]}>

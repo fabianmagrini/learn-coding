@@ -14,7 +14,7 @@ import {
 } from "../../domain/classicalCrypto";
 import { sha256Text } from "../../domain/hash";
 import { ExperimentRuntime } from "../experiments";
-import { ClassicalLesson } from "./ClassicalLesson";
+import { ExperimentLesson } from "../../components/ExperimentLesson";
 import { sha256Lesson } from "../../learning/sha256Lesson";
 import { hmacLesson } from "../../learning/hmacLesson";
 import { runHmacExample } from "../../domain/hmac";
@@ -222,7 +222,7 @@ export function ClassicalLab() {
     >
       <details className="panel">
         <summary>Open guided SHA-256 lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={sha256Lesson}
           experiment={compareDigests}
           runLabel="Run SHA-256 comparison"
@@ -242,7 +242,7 @@ export function ClassicalLab() {
       </details>
       <details className="panel">
         <summary>Open guided HMAC lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={hmacLesson}
           experiment={inspectHmac}
           runLabel="Generate and verify HMAC"
@@ -261,7 +261,7 @@ export function ClassicalLab() {
       </details>
       <details className="panel">
         <summary>Open guided HKDF lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={hkdfLesson}
           experiment={inspectHkdf}
           runLabel="Run HKDF comparison"
@@ -280,7 +280,7 @@ export function ClassicalLab() {
       </details>
       <details className="panel">
         <summary>Open guided AES-256-GCM lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={aesGcmLesson}
           experiment={inspectAesGcm}
           runLabel="Run authenticated encryption"
@@ -299,7 +299,7 @@ export function ClassicalLab() {
       </details>
       <details className="panel">
         <summary>Open guided ECDSA P-256 lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={ecdsaLesson}
           experiment={inspectEcdsa}
           runLabel="Sign and verify sample"
@@ -322,7 +322,7 @@ export function ClassicalLab() {
         open={hash === "#x25519" || undefined}
       >
         <summary>Open guided X25519 lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={x25519Lesson}
           experiment={inspectX25519}
           runLabel="Run X25519 agreement"
@@ -340,7 +340,7 @@ export function ClassicalLab() {
       </details>
       <details className="panel">
         <summary>Open guided RSA lesson</summary>
-        <ClassicalLesson
+        <ExperimentLesson
           lesson={rsaLesson}
           experiment={inspectRsa}
           runLabel="Run OAEP and PSS"

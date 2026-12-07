@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [ML-DSA-44 lesson](../src/learning/mlDsa44Lesson.ts) uses the shared experiment renderer. The browser loads Noble on demand and exposes only public lengths and verification outcomes. The exercise clears its private key buffer after each run. The provider does not claim constant-time execution. The [provider test](../src/features/pqc/mlDsaExperiment.test.ts) checks the public-key digest for a published [NIST ACVP vector](https://github.com/usnistgov/ACVP-Server/blob/v1.1.0.38/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json).
+
 The [ML-KEM comparison](../src/features/pqc/KemParameterComparison.tsx) includes the category 5 ML-KEM-1024 parameter set. Its 3136-byte public subtotal is the encapsulation key plus the ciphertext. The category 5 budget exercise excludes protocol framing and leaves the live ML-KEM-768 provider unchanged.
 
 The ML-KEM lesson’s Continue section contains a [parameter comparison](../src/features/pqc/KemParameterComparison.tsx). Artifact sizes and claimed security categories come from FIPS 203. The local exercise sums only public artifacts and filters them against synthetic constraints. It does not measure runtime performance or change the real ML-KEM-768 provider.
@@ -77,7 +79,7 @@ The [AES-256-GCM lesson](../src/learning/aesGcmLesson.ts) uses a fresh browser k
 
 The [HKDF lesson](../src/learning/hkdfLesson.ts) uses the shared classical renderer to compare deterministic repeat, salt, and context cases. Its evidence includes equality results and the requested output length. Derived bytes stay within the browser experiment module. The [known-answer test](../src/domain/hkdf.test.ts) checks the public RFC 5869 fixture.
 
-Open **Classical Crypto** and expand either guided lesson. The [SHA-256 definition](../src/learning/sha256Lesson.ts) and [HMAC definition](../src/learning/hmacLesson.ts) own the sequence, prompts, feedback, and citations. The [shared classical lesson view](../src/features/classical/ClassicalLesson.tsx) renders the activities and experiment evidence. Only progress survives reload. HMAC uses public RFC 4231 fixtures and Web Crypto verification for the original payload, an edit, and a different key.
+Open **Classical Crypto** and expand either guided lesson. The [SHA-256 definition](../src/learning/sha256Lesson.ts) and [HMAC definition](../src/learning/hmacLesson.ts) own the sequence, prompts, feedback, and citations. The [shared classical lesson view](../src/components/ExperimentLesson.tsx) renders the activities and experiment evidence. Only progress survives reload. HMAC uses public RFC 4231 fixtures and Web Crypto verification for the original payload, an edit, and a different key.
 
 Use the shared [lesson shell](../src/components/LessonShell.tsx) for navigation, completion, and depth controls. The [learning UI](../src/components/LearningUi.tsx) provides the common activity presentation. Keep cryptographic experiments and scenario-specific state in the feature that owns the lesson.
 

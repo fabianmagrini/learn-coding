@@ -15,6 +15,7 @@ import {
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
 import { KemParameterComparison } from "./KemParameterComparison";
+import { MlDsa44Lesson } from "./MlDsa44Lesson";
 
 type Result = Readonly<{
   id: string;
@@ -216,81 +217,84 @@ export function PqcLab() {
   }
 
   return (
-    <LessonShell
-      lesson={mlKemLesson}
-      sectionIndex={sectionIndex}
-      completedSectionIds={progress.completedActivityIds}
-      depth={depth}
-      onDepthChange={setDepth}
-      onNavigate={navigate}
-      onComplete={completeSection}
-      onReset={reset}
-    >
-      {sectionIndex === 0 && (
-        <LearnSection
-          prerequisites={prerequisites}
-          onToggle={(id) =>
-            setPrerequisites((current) =>
-              current.includes(id)
-                ? current.filter((item) => item !== id)
-                : [...current, id],
-            )
-          }
-          depth={depth}
-          noise={noise}
-          onNoise={setNoise}
-        />
-      )}
-      {sectionIndex === 1 && (
-        <PredictionSection
-          choice={prediction || progress.predictions["predict-channel"] || ""}
-          onChoose={choosePrediction}
-        />
-      )}
-      {sectionIndex === 2 && (
-        <RunSection
-          step={kemStep}
-          onStep={setKemStep}
-          status={runStatus}
-          onRun={runKem}
-          result={result}
-        />
-      )}
-      {sectionIndex === 3 && <InspectSection result={result} />}
-      {sectionIndex === 4 && (
-        <ChallengeSection
-          selected={challengeId}
-          onSelect={(id) => {
-            setChallengeId(id as typeof challengeId);
-            setChallengeRun(false);
-          }}
-          ran={challengeRun}
-          onRun={() => setChallengeRun(true)}
-        />
-      )}
-      {sectionIndex === 5 && (
-        <CheckSection progress={progress} onAnswer={answer} />
-      )}
-      {sectionIndex === 6 && <ContinueSection progress={progress} />}
-      {sectionIndex === 6 && <KemParameterComparison />}
-      {sectionIndex === 6 && (
-        <section className="references" aria-label="Local lesson data">
-          <p>Reset progress to delete this lesson’s saved browser data.</p>
-          <a
-            download={`${mlKemLesson.id}-progress.json`}
-            href={`data:application/json;charset=utf-8,${encodeURIComponent(progressJson)}`}
-          >
-            Export lesson progress
-          </a>
-        </section>
-      )}
-      {!storageAvailable && (
-        <p role="status">
-          Browser storage is unavailable. Your progress may not survive a
-          reload.
-        </p>
-      )}
-    </LessonShell>
+    <>
+      <MlDsa44Lesson />
+      <LessonShell
+        lesson={mlKemLesson}
+        sectionIndex={sectionIndex}
+        completedSectionIds={progress.completedActivityIds}
+        depth={depth}
+        onDepthChange={setDepth}
+        onNavigate={navigate}
+        onComplete={completeSection}
+        onReset={reset}
+      >
+        {sectionIndex === 0 && (
+          <LearnSection
+            prerequisites={prerequisites}
+            onToggle={(id) =>
+              setPrerequisites((current) =>
+                current.includes(id)
+                  ? current.filter((item) => item !== id)
+                  : [...current, id],
+              )
+            }
+            depth={depth}
+            noise={noise}
+            onNoise={setNoise}
+          />
+        )}
+        {sectionIndex === 1 && (
+          <PredictionSection
+            choice={prediction || progress.predictions["predict-channel"] || ""}
+            onChoose={choosePrediction}
+          />
+        )}
+        {sectionIndex === 2 && (
+          <RunSection
+            step={kemStep}
+            onStep={setKemStep}
+            status={runStatus}
+            onRun={runKem}
+            result={result}
+          />
+        )}
+        {sectionIndex === 3 && <InspectSection result={result} />}
+        {sectionIndex === 4 && (
+          <ChallengeSection
+            selected={challengeId}
+            onSelect={(id) => {
+              setChallengeId(id as typeof challengeId);
+              setChallengeRun(false);
+            }}
+            ran={challengeRun}
+            onRun={() => setChallengeRun(true)}
+          />
+        )}
+        {sectionIndex === 5 && (
+          <CheckSection progress={progress} onAnswer={answer} />
+        )}
+        {sectionIndex === 6 && <ContinueSection progress={progress} />}
+        {sectionIndex === 6 && <KemParameterComparison />}
+        {sectionIndex === 6 && (
+          <section className="references" aria-label="Local lesson data">
+            <p>Reset progress to delete this lesson’s saved browser data.</p>
+            <a
+              download={`${mlKemLesson.id}-progress.json`}
+              href={`data:application/json;charset=utf-8,${encodeURIComponent(progressJson)}`}
+            >
+              Export lesson progress
+            </a>
+          </section>
+        )}
+        {!storageAvailable && (
+          <p role="status">
+            Browser storage is unavailable. Your progress may not survive a
+            reload.
+          </p>
+        )}
+      </LessonShell>
+    </>
   );
 }
 
