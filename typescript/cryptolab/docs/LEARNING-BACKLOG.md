@@ -25,11 +25,11 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M5 — Hybrid migration path
+**Active learner milestone:** M8 — Crypto-agility learning path
 
-**Next item:** M5.9 — Migration sequencing exercise
+**Next item:** M8.1 — Policy-profile tutorial and provider selection
 
-**Outcome:** A learner can sequence a hybrid migration using compatibility evidence, deployment gates, and rollback decisions.
+**Outcome:** A learner can use a policy profile to explain which cryptographic providers a service can select.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -144,7 +144,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [ ] **M4.11 · P1** — Provider interoperability experiments
 - [ ] **M4.12 · P1** — PQC algorithm-selection guide
 
-## M5 — Hybrid migration path
+## M5 — Hybrid migration path (complete)
 
 **Goal:** Explain transition without a flag-day replacement.
 
@@ -156,7 +156,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M5.6 · P1** — Compatibility matrix. Human content review approved. Evidence: [client/server matrix](../src/features/guided/HybridCompatibility.tsx), [policy tests](../src/domain/hybridCompatibility.test.ts), and [browser coverage](../e2e/hybrid-compatibility.spec.ts).
 - [x] **M5.7 · P1** — Hybrid TLS walkthrough. Human content review approved. Evidence: [step-by-step handshake trace](../src/features/guided/HybridTlsWalkthrough.tsx) and [browser coverage](../e2e/hybrid-tls.spec.ts).
 - [x] **M5.8 · P1** — Certificate and handshake-size impact. Human content review approved. Evidence: [interactive payload comparison](../src/features/guided/HandshakeSize.tsx), [byte accounting tests](../src/domain/handshakeSize.test.ts), and [browser coverage](../e2e/handshake-size.spec.ts).
-- [ ] **M5.9 · P0** — Migration sequencing exercise
+- [x] **M5.9 · P0** — Migration sequencing exercise. Human content review approved. Evidence: [staged rollout exercise](../src/features/guided/HybridMigration.tsx), [domain tests](../src/domain/hybridRollout.test.ts), and [browser coverage](../e2e/hybrid-migration.spec.ts).
 
 ## M6 — Quantum threat learning path
 
