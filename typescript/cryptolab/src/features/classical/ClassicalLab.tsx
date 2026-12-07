@@ -1,5 +1,6 @@
 import { Play } from "lucide-react";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   AlgorithmStrip,
   ConceptCard,
@@ -157,6 +158,7 @@ const algorithms = [
 ];
 
 export function ClassicalLab() {
+  const { hash } = useLocation();
   const [message, setMessage] = useState("Transfer $250.00 to account ••8842");
   const [active, setActive] = useState<SupportedExperiment>("SHA-256");
   const [output, setOutput] = useState("");
@@ -314,7 +316,11 @@ export function ClassicalLab() {
           }}
         />
       </details>
-      <details className="panel">
+      <details
+        className="panel"
+        id="x25519"
+        open={hash === "#x25519" || undefined}
+      >
         <summary>Open guided X25519 lesson</summary>
         <ClassicalLesson
           lesson={x25519Lesson}

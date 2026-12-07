@@ -2,6 +2,7 @@ import { Check, Play } from "lucide-react";
 import { useState } from "react";
 import { ConceptCard, LabShell } from "../../components/LabUi";
 import { labs } from "../../data";
+import { HybridRefreshers } from "./HybridRefreshers";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -42,6 +43,7 @@ export function GuidedLab({ id }: { id: string }) {
       sub={lesson[1]}
       tag="INTERACTIVE MODEL"
     >
+      {id === "hybrid" && <HybridRefreshers />}
       <div className="generic-grid">
         <section className="panel">
           <span className="eyebrow">Guided experiment</span>

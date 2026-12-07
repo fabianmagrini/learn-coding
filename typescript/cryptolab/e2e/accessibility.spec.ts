@@ -7,6 +7,7 @@ const routes = [
   "/labs/pqc",
   "/labs/agility",
   "/labs/discovery",
+  "/labs/hybrid",
 ];
 
 for (const route of routes) {

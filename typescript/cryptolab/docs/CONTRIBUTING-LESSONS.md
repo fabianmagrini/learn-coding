@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The Hybrid Crypto lab includes [short X25519 and ML-KEM refreshers](../src/features/guided/HybridRefreshers.tsx). They supplement the full lessons with a public-artifact check and link to existing experiments. The refresher itself does not combine or derive keys.
+
 The [RSA lesson](../src/learning/rsaLesson.ts) uses separate Web Crypto keys for OAEP and PSS. The evidence view exposes lengths and verification outcomes while keeping key material inside the experiment.
 
 The [X25519 lesson](../src/learning/x25519Lesson.ts) demonstrates local key agreement and context-bound HKDF. Evidence is limited to public keys, shared material length, and equality results. The demo does not implement a network handshake. The [RFC 7748 test](../src/domain/x25519.test.ts) also checks a published known answer.
