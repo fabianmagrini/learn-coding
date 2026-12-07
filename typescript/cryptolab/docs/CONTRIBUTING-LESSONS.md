@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [downgrade prevention exercise](../src/features/guided/DowngradePrevention.tsx) compares recorded negotiation outcomes against two client policies. A failed transcript check causes rejection regardless of policy. A verified classical choice still requires explicit compatibility permission. The exercise evaluates offline fixtures.
+
 The [hybrid authentication exercise](../src/features/guided/HybridAuthentication.tsx) uses synthetic check outcomes to distinguish certificate trust and service identity, CertificateVerify, and Finished. It models a certificate-based TLS 1.3 handshake and does not perform a connection or validate real certificates.
 
 The [transcript-binding exercise](../src/features/guided/TranscriptBinding.tsx) holds combined input material fixed and varies only the ordered synthetic transcript. It passes the SHA-256 transcript hash as part of the HKDF context and exposes only equality. The exercise uses a JSON message list and does not implement the TLS 1.3 key schedule.

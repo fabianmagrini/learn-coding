@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M5 — Hybrid migration path
 
-**Next item:** M5.5 — Downgrade attack simulation
+**Next item:** M5.6 — Hybrid compatibility matrix
 
-**Outcome:** A learner can explain how authenticated negotiation and policy checks prevent unintended fallback.
+**Outcome:** A learner can predict which peer capabilities and client policies allow hybrid negotiation, permit classical fallback, or block the connection.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -152,7 +152,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M5.2 · P0** — Hybrid shared-secret combination. Human content review approved. Evidence: [browser Web Crypto exercise](../src/features/guided/HybridCombiner.tsx), [comparison test](../src/domain/hybridCombiner.test.ts), and [browser journey](../e2e/hybrid-combiner.spec.ts).
 - [x] **M5.3 · P0** — KDF and transcript binding. Human content review approved. Evidence: [transcript comparison](../src/features/guided/TranscriptBinding.tsx), [domain tests](../src/domain/transcriptBinding.test.ts), and [browser journey](../e2e/transcript-binding.spec.ts).
 - [x] **M5.4 · P0** — Authentication in hybrid protocols. Human content review approved. Evidence: [certificate-based scenario exercise](../src/features/guided/HybridAuthentication.tsx), [policy tests](../src/domain/hybridAuthentication.test.ts), and [browser coverage](../e2e/hybrid-authentication.spec.ts).
-- [ ] **M5.5 · P0** — Downgrade attack simulation
+- [x] **M5.5 · P0** — Downgrade attack simulation. Human content review approved. Evidence: [offline defensive exercise](../src/features/guided/DowngradePrevention.tsx), [policy tests](../src/domain/hybridNegotiation.test.ts), and [browser journey](../e2e/downgrade-prevention.spec.ts).
 - [ ] **M5.6 · P1** — Compatibility matrix
 - [ ] **M5.7 · P1** — Hybrid TLS walkthrough
 - [ ] **M5.8 · P1** — Certificate and handshake-size impact
