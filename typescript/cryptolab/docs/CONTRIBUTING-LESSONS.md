@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [hash-tree intuition exercise](../src/features/pqc/HashTreeIntuition.tsx) uses public labels and browser SHA-256 to reconstruct a four-leaf tree root. It distinguishes authenticating a path against a trusted root from verifying a signature. The toy tree omits signing keys, address-aware hashing, and the SLH-DSA hypertree.
+
 The [lattice intuition exercise](../src/features/pqc/LatticeIntuition.tsx) uses editable integer basis weights and a separate toy modular system. The examples expose their complete arithmetic and identify which real Module-LWE properties they omit.
 
 The [SLH-DSA lesson](../src/learning/slhDsaLesson.ts) compares hash-based signatures with ML-DSA. It loads the educational Noble provider on demand and exposes only artifact lengths and verification outcomes. The [provider tests](../src/features/pqc/slhDsaExperiment.test.ts) check a published [NIST ACVP key-generation case](https://github.com/usnistgov/ACVP-Server/blob/v1.1.0.38/gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json).

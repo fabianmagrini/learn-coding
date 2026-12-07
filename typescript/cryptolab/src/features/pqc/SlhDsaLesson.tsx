@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ExperimentLesson } from "../../components/ExperimentLesson";
 import { slhDsaLesson } from "../../learning/slhDsaLesson";
 import { runSlhDsa } from "./slhDsaExperiment";
+import { HashTreeIntuition } from "./HashTreeIntuition";
 
 async function inspect() {
   const result = await runSlhDsa();
@@ -43,6 +44,7 @@ export function SlhDsaLesson() {
               "FIPS 205 uses s for smaller signatures and f for relatively faster signing. The exercise measures lengths only.",
           }}
         />
+        <HashTreeIntuition />
       </div>
     </details>
   );
