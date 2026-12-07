@@ -5,6 +5,7 @@ import { compatibilityFor, cryptoPolicies } from "../../domain/policies";
 import { ProviderTutorial } from "./ProviderTutorial";
 import { KeyRotation } from "./KeyRotation";
 import { FormatMigration } from "./FormatMigration";
+import { RecordDowngrade } from "./RecordDowngrade";
 
 const services = ["Customer API", "Payment Gateway", "Document Service"];
 
@@ -90,6 +91,7 @@ export function AgilityLab() {
       <ProviderTutorial policy={policy} />
       <KeyRotation />
       <FormatMigration />
+      <RecordDowngrade />
     </LabShell>
   );
 }

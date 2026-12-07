@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [record downgrade exercise](../src/features/agility/RecordDowngrade.tsx) distinguishes authoritative absence from authentication failure. It models a minimum record version obtained from trusted state and permits a legacy read only when the current copy is absent, policy allows v1, and the legacy copy authenticates.
+
 The [dual-read/write migration exercise](../src/features/agility/FormatMigration.tsx) uses synthetic snapshots to contrast historical records and new writes across baseline, reader upgrade, dual-write bridge, and verified cutover. It assumes intact copies and makes the backfill and legacy-reader retirement requirements visible.
 
 The [key rotation exercise](../src/features/agility/KeyRotation.tsx) treats format version and key ID as independent metadata. It models a reader with both format versions available and lets learners simulate unavailable historical keys. The model uses trusted fixtures. A real encrypted format must validate its header and authenticate metadata as dictated by its protocol.
