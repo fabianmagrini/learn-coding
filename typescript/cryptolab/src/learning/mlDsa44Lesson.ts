@@ -176,3 +176,81 @@ export const mlDsa44Lesson = lessonSchema.parse({
     },
   ],
 });
+
+export const mlDsa65Lesson = lessonSchema.parse({
+  ...mlDsa44Lesson,
+  id: "ml-dsa-65",
+  title: "ML-DSA-65 digital signatures",
+  summary:
+    "Sign and verify with ML-DSA-65 and compare its public artifact costs with ML-DSA-44.",
+  prerequisites: [
+    {
+      id: "ml-dsa",
+      label: "ML-DSA-44 digital signatures",
+      refresherLessonId: "ml-dsa-44",
+    },
+  ],
+  objectives: [
+    {
+      id: "verify",
+      text: "Verify the original message and reject edited bytes.",
+    },
+    {
+      id: "compare",
+      text: "Compare claimed security categories separately from byte lengths.",
+    },
+  ],
+  claims: [
+    {
+      id: "parameters",
+      text: "ML-DSA-65 targets category 3 with a 1952-byte public key and 3309-byte signature. ML-DSA-44 targets category 2 with a 1312-byte public key and 2420-byte signature.",
+      provenance: "standard-defined",
+      referenceIds: ["fips-204"],
+    },
+  ],
+  sections: mlDsa44Lesson.sections.map((section) => {
+    if (section.id === "check")
+      return {
+        ...section,
+        activities: [
+          {
+            id: "category-and-size",
+            title: "Separate policy from size",
+            type: "check",
+            prompt:
+              "Which of these two parameter sets meets a category 3 minimum?",
+            correctChoiceId: "dsa65",
+            choices: [
+              {
+                id: "dsa65",
+                label: "ML-DSA-65",
+                explanation:
+                  "FIPS 204 lists it in category 3. Its larger key and signature are separate size costs.",
+              },
+              {
+                id: "dsa44",
+                label: "ML-DSA-44",
+                explanation:
+                  "Its smaller artifacts may help a byte budget, but it targets category 2.",
+              },
+            ],
+          },
+        ],
+      };
+    if (section.id === "continue")
+      return {
+        ...section,
+        activities: [
+          {
+            id: "next",
+            title: "ML-DSA-87",
+            type: "continue",
+            nextLessonId: "ml-dsa-87",
+            rationale:
+              "Next, compare the category 5 parameter set and its artifact sizes.",
+          },
+        ],
+      };
+    return section;
+  }),
+});

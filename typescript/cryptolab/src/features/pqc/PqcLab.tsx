@@ -15,7 +15,7 @@ import {
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
 import { KemParameterComparison } from "./KemParameterComparison";
-import { MlDsa44Lesson } from "./MlDsa44Lesson";
+import { MlDsaLesson } from "./MlDsaLesson";
 
 type Result = Readonly<{
   id: string;
@@ -218,7 +218,8 @@ export function PqcLab() {
 
   return (
     <>
-      <MlDsa44Lesson />
+      <MlDsaLesson parameter="44" />
+      <MlDsaLesson parameter="65" />
       <LessonShell
         lesson={mlKemLesson}
         sectionIndex={sectionIndex}

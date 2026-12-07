@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The ML-DSA-65 lesson uses the same on-demand Noble experiment and renderer as ML-DSA-44. It compares claimed categories and public artifact lengths, and saves progress independently. The [provider tests](../src/features/pqc/mlDsaExperiment.test.ts) cover both parameters using published ACVP key-generation cases.
+
 The [ML-DSA-44 lesson](../src/learning/mlDsa44Lesson.ts) uses the shared experiment renderer. The browser loads Noble on demand and exposes only public lengths and verification outcomes. The exercise clears its private key buffer after each run. The provider does not claim constant-time execution. The [provider test](../src/features/pqc/mlDsaExperiment.test.ts) checks the public-key digest for a published [NIST ACVP vector](https://github.com/usnistgov/ACVP-Server/blob/v1.1.0.38/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json).
 
 The [ML-KEM comparison](../src/features/pqc/KemParameterComparison.tsx) includes the category 5 ML-KEM-1024 parameter set. Its 3136-byte public subtotal is the encapsulation key plus the ciphertext. The category 5 budget exercise excludes protocol framing and leaves the live ML-KEM-768 provider unchanged.

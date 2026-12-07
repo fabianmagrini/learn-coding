@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ExperimentLesson } from "../../components/ExperimentLesson";
-import { mlDsa44Lesson } from "../../learning/mlDsa44Lesson";
-import { runMlDsa44 } from "./mlDsaExperiment";
+import { mlDsa44Lesson, mlDsa65Lesson } from "../../learning/mlDsa44Lesson";
+import { runMlDsa } from "./mlDsaExperiment";
 
-async function inspectSignature() {
-  const result = await runMlDsa44();
+async function inspectSignature(parameter: "44" | "65") {
+  const result = await runMlDsa(parameter);
   return {
     artifacts: [
       `${result.publicKeyBytes} bytes`,
@@ -21,22 +21,24 @@ async function inspectSignature() {
   };
 }
 
-export function MlDsa44Lesson() {
+export function MlDsaLesson({ parameter }: { parameter: "44" | "65" }) {
   const [open, setOpen] = useState(false);
+  const lesson = parameter === "44" ? mlDsa44Lesson : mlDsa65Lesson;
+  const name = `ML-DSA-${parameter}`;
   return (
     <details
       className="panel"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary>Open guided ML-DSA-44 lesson</summary>
+      <summary>Open guided {name} lesson</summary>
       <div hidden={!open}>
         <ExperimentLesson
-          lesson={mlDsa44Lesson}
-          experiment={inspectSignature}
-          runLabel="Sign and verify with ML-DSA-44"
+          lesson={lesson}
+          experiment={() => inspectSignature(parameter)}
+          runLabel={`Sign and verify with ${name}`}
           success="Signature checks completed."
           challengeLabel="Check the edited message"
-          exportLabel="Export ML-DSA-44 progress"
+          exportLabel={`Export ${name} progress`}
           providerLabel="Noble Post-Quantum in this browser"
           depthNotes={{
             engineering:

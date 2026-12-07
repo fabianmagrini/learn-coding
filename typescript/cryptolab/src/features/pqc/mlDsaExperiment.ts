@@ -1,15 +1,16 @@
-export async function runMlDsa44() {
-  const { ml_dsa44 } = await import("@noble/post-quantum/ml-dsa.js");
-  const { publicKey, secretKey } = ml_dsa44.keygen();
+export async function runMlDsa(parameter: "44" | "65") {
+  const { ml_dsa44, ml_dsa65 } = await import("@noble/post-quantum/ml-dsa.js");
+  const provider = parameter === "44" ? ml_dsa44 : ml_dsa65;
+  const { publicKey, secretKey } = provider.keygen();
   const encoder = new TextEncoder();
   const message = encoder.encode("Approve sample request");
   try {
-    const signature = ml_dsa44.sign(message, secretKey);
+    const signature = provider.sign(message, secretKey);
     return {
       publicKeyBytes: publicKey.byteLength,
       signatureBytes: signature.byteLength,
-      verified: ml_dsa44.verify(signature, message, publicKey),
-      editedRejected: !ml_dsa44.verify(
+      verified: provider.verify(signature, message, publicKey),
+      editedRejected: !provider.verify(
         signature,
         encoder.encode("Approve sample request!"),
         publicKey,
