@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [HKDF lesson](../src/learning/hkdfLesson.ts) uses the shared classical renderer to compare deterministic repeat, salt, and context cases. Its evidence includes equality results and the requested output length. Derived bytes stay within the browser experiment module. The [known-answer test](../src/domain/hkdf.test.ts) checks the public RFC 5869 fixture.
+
 Open **Classical Crypto** and expand either guided lesson. The [SHA-256 definition](../src/learning/sha256Lesson.ts) and [HMAC definition](../src/learning/hmacLesson.ts) own the sequence, prompts, feedback, and citations. The [shared classical lesson view](../src/features/classical/ClassicalLesson.tsx) renders the activities and experiment evidence. Only progress survives reload. HMAC uses public RFC 4231 fixtures and Web Crypto verification for the original payload, an edit, and a different key.
 
 Use the shared [lesson shell](../src/components/LessonShell.tsx) for navigation, completion, and depth controls. The [learning UI](../src/components/LearningUi.tsx) provides the common activity presentation. Keep cryptographic experiments and scenario-specific state in the feature that owns the lesson.

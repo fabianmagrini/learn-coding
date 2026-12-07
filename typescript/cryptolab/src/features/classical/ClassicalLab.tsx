@@ -16,6 +16,20 @@ import { ClassicalLesson } from "./ClassicalLesson";
 import { sha256Lesson } from "../../learning/sha256Lesson";
 import { hmacLesson } from "../../learning/hmacLesson";
 import { runHmacExample } from "../../domain/hmac";
+import { compareHkdfContexts } from "../../domain/hkdf";
+import { hkdfLesson } from "../../learning/hkdfLesson";
+
+async function inspectHkdf() {
+  const { repeatMatches, saltChangesOutput, infoChangesOutput } =
+    await compareHkdfContexts();
+  return {
+    artifacts: ["256 bits"],
+    observations: [
+      `Identical inputs: outputs ${repeatMatches ? "match" : "differ"}.`,
+    ],
+    challenge: `Salt changed: outputs ${saltChangesOutput ? "differ" : "match"}. Info changed: outputs ${infoChangesOutput ? "differ" : "match"}.`,
+  };
+}
 
 async function compareDigests() {
   const [original, repeated, edited] = await Promise.all(
@@ -157,6 +171,25 @@ export function ClassicalLab() {
               "HMAC applies the hash in two stages using different key-derived pads.",
             enterprise:
               "Use digital signatures when verifiers must be independent of the signer’s private key.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided HKDF lesson</summary>
+        <ClassicalLesson
+          lesson={hkdfLesson}
+          experiment={inspectHkdf}
+          runLabel="Run HKDF comparison"
+          success="Four derivations compared."
+          challengeLabel="Compare salt and info changes"
+          exportLabel="Export HKDF progress"
+          depthNotes={{
+            engineering:
+              "Encode context labels consistently on every peer that needs to derive the same key.",
+            mathematical:
+              "Expand generates successive output blocks using HMAC, a block counter, and the prior block.",
+            enterprise:
+              "Document and version purpose labels so protocols agree on the meaning of each derived key.",
           }}
         />
       </details>
