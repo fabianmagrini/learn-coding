@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M4.7 — Lattice intuition module
+**Next item:** M4.8 — Hash-based signature intuition
 
-**Outcome:** A learner can build intuition for lattices and noisy equations through an explicitly simplified model.
+**Outcome:** A learner can explain how one-time signing keys and hash trees contribute to a hash-based signature scheme.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -137,7 +137,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M4.4 · P0** — ML-DSA-65 lesson. Human content review approved. Evidence: [shared ML-DSA lessons](../src/learning/mlDsa44Lesson.ts), [NIST vector and behavior tests](../src/features/pqc/mlDsaExperiment.test.ts), and [browser coverage](../e2e/ml-dsa-65.spec.ts).
 - [x] **M4.5 · P1** — ML-DSA-87 lesson. Human content review approved. Evidence: [typed content](../src/learning/mlDsa44Lesson.ts), [NIST vector and behavior tests](../src/features/pqc/mlDsaExperiment.test.ts), and [browser coverage](../e2e/ml-dsa-87.spec.ts).
 - [x] **M4.6 · P1** — SLH-DSA lesson. Human content and provider review approved. Evidence: [typed lesson](../src/learning/slhDsaLesson.ts), [NIST vector and behavior tests](../src/features/pqc/slhDsaExperiment.test.ts), and [browser coverage](../e2e/slh-dsa.spec.ts).
-- [ ] **M4.7 · P1** — Lattice intuition module
+- [x] **M4.7 · P1** — Lattice intuition module. Human content review approved. Evidence: [optional lattice and noise exercise](../src/features/pqc/LatticeIntuition.tsx), [domain tests](../src/domain/latticeIntuition.test.ts), and [browser coverage](../e2e/lattice-intuition.spec.ts).
 - [ ] **M4.8 · P1** — Hash-based signature intuition
 - [ ] **M4.9 · P0** — Security-category comparison
 - [ ] **M4.10 · P0** — Key, ciphertext, and signature-size comparison

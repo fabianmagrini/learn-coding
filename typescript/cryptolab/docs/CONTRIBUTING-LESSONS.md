@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [lattice intuition exercise](../src/features/pqc/LatticeIntuition.tsx) uses editable integer basis weights and a separate toy modular system. The examples expose their complete arithmetic and identify which real Module-LWE properties they omit.
+
 The [SLH-DSA lesson](../src/learning/slhDsaLesson.ts) compares hash-based signatures with ML-DSA. It loads the educational Noble provider on demand and exposes only artifact lengths and verification outcomes. The [provider tests](../src/features/pqc/slhDsaExperiment.test.ts) check a published [NIST ACVP key-generation case](https://github.com/usnistgov/ACVP-Server/blob/v1.1.0.38/gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json).
 
 ML-DSA-87 shares the signing and verification workflow used by ML-DSA-44 and ML-DSA-65. Its category 5 exercise compares a synthetic signature budget with FIPS 204 artifact lengths. The provider tests include a published ACVP key-generation case for each of the three sets.

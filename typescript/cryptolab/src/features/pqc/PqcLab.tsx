@@ -17,6 +17,7 @@ import type { LessonProgress } from "../../learning/schema";
 import { KemParameterComparison } from "./KemParameterComparison";
 import { MlDsaLesson } from "./MlDsaLesson";
 import { SlhDsaLesson } from "./SlhDsaLesson";
+import { LatticeIntuition } from "./LatticeIntuition";
 
 type Result = Readonly<{
   id: string;
@@ -151,7 +152,7 @@ export function PqcLab() {
   );
   const [challengeId, setChallengeId] = useState(challenges[0].id);
   const [challengeRun, setChallengeRun] = useState(false);
-  const [noise, setNoise] = useState(3);
+  const [noise, setNoise] = useState(0);
   const sectionIndex = Math.max(
     0,
     mlKemLesson.sections.findIndex(
@@ -362,39 +363,7 @@ function LearnSection({
       </div>
       <GlossaryTerm term="KEM">Key encapsulation mechanism.</GlossaryTerm>
       {(depth === "mathematical" || depth === "engineering") && (
-        <section className="depth-panel">
-          <ProvenanceLabel kind="illustrative" />
-          <h3>Module-LWE intuition</h3>
-          <p>
-            Structured modular equations include small errors that make recovery
-            difficult without the secret structure. This visualization omits
-            compression, transforms, rejection rules, and security reductions.
-          </p>
-          <label>
-            Illustrative noise: {noise}
-            <input
-              aria-label="Illustrative noise"
-              type="range"
-              min="1"
-              max="8"
-              value={noise}
-              onChange={(event) => onNoise(Number(event.target.value))}
-            />
-          </label>
-          <div
-            className="noise-line"
-            aria-label={`Illustrative noisy vector with level ${noise}`}
-          >
-            {[2, 5, 1, 7, 3].map((value, index) => (
-              <span
-                key={index}
-                style={{
-                  transform: `translateY(${((value * noise) % 9) - 4}px)`,
-                }}
-              />
-            ))}
-          </div>
-        </section>
+        <LatticeIntuition noise={noise} onNoise={onNoise} />
       )}
       {depth === "enterprise" && (
         <section className="depth-panel">
