@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M5 — Hybrid migration path
 
-**Next item:** M5.3 — KDF and transcript binding
+**Next item:** M5.4 — Authentication in hybrid protocols
 
-**Outcome:** A learner can explain how a protocol binds derived keys to the handshake transcript.
+**Outcome:** A learner can distinguish agreement on shared material from verifying a peer’s identity in a hybrid handshake.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -150,7 +150,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M5.1 · P0** — X25519 and ML-KEM refreshers. Human content review approved. Evidence: [refresher view](../src/features/guided/HybridRefreshers.tsx) and [browser journey](../e2e/hybrid-refreshers.spec.ts).
 - [x] **M5.2 · P0** — Hybrid shared-secret combination. Human content review approved. Evidence: [browser Web Crypto exercise](../src/features/guided/HybridCombiner.tsx), [comparison test](../src/domain/hybridCombiner.test.ts), and [browser journey](../e2e/hybrid-combiner.spec.ts).
-- [ ] **M5.3 · P0** — KDF and transcript binding
+- [x] **M5.3 · P0** — KDF and transcript binding. Human content review approved. Evidence: [transcript comparison](../src/features/guided/TranscriptBinding.tsx), [domain tests](../src/domain/transcriptBinding.test.ts), and [browser journey](../e2e/transcript-binding.spec.ts).
 - [ ] **M5.4 · P0** — Authentication in hybrid protocols
 - [ ] **M5.5 · P0** — Downgrade attack simulation
 - [ ] **M5.6 · P1** — Compatibility matrix

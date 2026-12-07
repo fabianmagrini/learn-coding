@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [transcript-binding exercise](../src/features/guided/TranscriptBinding.tsx) holds combined input material fixed and varies only the ordered synthetic transcript. It passes the SHA-256 transcript hash as part of the HKDF context and exposes only equality. The exercise uses a JSON message list and does not implement the TLS 1.3 key schedule.
+
 The [hybrid combiner exercise](../src/features/guided/HybridCombiner.tsx) feeds fixed, public fixtures to the existing HKDF wrapper. It labels the fixtures as illustrative and the equality results as measured. It keeps the derived output internal. The exercise demonstrates sensitivity to each input and to ordering. It leaves the TLS key schedule, authentication, and transcript binding to later items.
 
 The Hybrid Crypto lab includes [short X25519 and ML-KEM refreshers](../src/features/guided/HybridRefreshers.tsx). They supplement the full lessons with a public-artifact check and link to existing experiments. The refresher itself does not combine or derive keys.

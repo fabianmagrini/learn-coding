@@ -4,6 +4,7 @@ import { ConceptCard, LabShell } from "../../components/LabUi";
 import { labs } from "../../data";
 import { HybridRefreshers } from "./HybridRefreshers";
 import { HybridCombiner } from "./HybridCombiner";
+import { TranscriptBinding } from "./TranscriptBinding";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -48,6 +49,7 @@ export function GuidedLab({ id }: { id: string }) {
         <>
           <HybridRefreshers />
           <HybridCombiner />
+          <TranscriptBinding />
         </>
       )}
       <div className="generic-grid">
