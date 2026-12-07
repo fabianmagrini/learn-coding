@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M3 — Classical cryptography learning path
 
-**Next item:** M3.2 — HMAC shared-key authentication and MAC versus signature
+**Next item:** M3.3 — HKDF extract, expand, salt, context, and domain separation
 
-**Outcome:** A learner can explain what a matching MAC establishes and why public verification needs a signature.
+**Outcome:** A learner can explain how HKDF derives separate keys for different purposes from the same input key material.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -118,7 +118,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 **Goal:** Teach the foundations required for post-quantum learning.
 
 - [x] **M3.1 · P0** — SHA-256: determinism, avalanche effect, preimage resistance, and hashing versus encryption. Human review approved. Evidence: [typed lesson](../src/learning/sha256Lesson.ts) and [browser acceptance coverage](../e2e/sha-256-lesson.spec.ts).
-- [ ] **M3.2 · P0** — HMAC: shared-key authentication and MAC versus signature
+- [x] **M3.2 · P0** — HMAC: shared-key authentication and MAC versus signature. Human content review approved. Evidence: [typed lesson](../src/learning/hmacLesson.ts), [published-vector test](../src/domain/hmac.test.ts), and [browser journey](../e2e/hmac-lesson.spec.ts).
 - [ ] **M3.3 · P0** — HKDF: extract/expand, salt, context, and domain separation
 - [ ] **M3.4 · P0** — AES-256-GCM: confidentiality, integrity, nonce, tag, associated data, and tampering
 - [ ] **M3.5 · P0** — ECDSA P-256: signing, verification, hashing, nonce safety, and modified-message failure

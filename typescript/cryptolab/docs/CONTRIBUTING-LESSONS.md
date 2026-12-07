@@ -29,7 +29,7 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
-Open **Classical Crypto → Open guided SHA-256 lesson** for a second example. The [typed SHA-256 definition](../src/learning/sha256Lesson.ts) owns the sequence, prompts, feedback, and citations. The [classical lesson view](../src/features/classical/Sha256Lesson.tsx) runs the experiment and renders its evidence. Only progress survives reload. Digests can be regenerated from the fixed synthetic samples.
+Open **Classical Crypto** and expand either guided lesson. The [SHA-256 definition](../src/learning/sha256Lesson.ts) and [HMAC definition](../src/learning/hmacLesson.ts) own the sequence, prompts, feedback, and citations. The [shared classical lesson view](../src/features/classical/ClassicalLesson.tsx) renders the activities and experiment evidence. Only progress survives reload. HMAC uses public RFC 4231 fixtures and Web Crypto verification for the original payload, an edit, and a different key.
 
 Use the shared [lesson shell](../src/components/LessonShell.tsx) for navigation, completion, and depth controls. The [learning UI](../src/components/LearningUi.tsx) provides the common activity presentation. Keep cryptographic experiments and scenario-specific state in the feature that owns the lesson.
 

@@ -12,7 +12,41 @@ import {
 } from "../../domain/classicalCrypto";
 import { sha256Text } from "../../domain/hash";
 import { ExperimentRuntime } from "../experiments";
-import { Sha256Lesson } from "./Sha256Lesson";
+import { ClassicalLesson } from "./ClassicalLesson";
+import { sha256Lesson } from "../../learning/sha256Lesson";
+import { hmacLesson } from "../../learning/hmacLesson";
+import { runHmacExample } from "../../domain/hmac";
+
+async function compareDigests() {
+  const [original, repeated, edited] = await Promise.all(
+    ["abc", "abc", "abd"].map((message) => sha256Text(message)),
+  );
+  const changedBits = Array.from(original).reduce((count, digit, index) => {
+    const xor = parseInt(digit, 16) ^ parseInt(edited[index], 16);
+    return count + xor.toString(2).replaceAll("0", "").length;
+  }, 0);
+  return {
+    artifacts: [original, edited],
+    observations: [
+      original === repeated
+        ? "Repeated input produced the same digest."
+        : "Repeated input produced a different digest.",
+      `${changedBits} of 256 bits changed.`,
+    ],
+    challenge: `This edit changed ${changedBits} bits. An edit can change more or fewer than half the bits.`,
+  };
+}
+
+async function inspectHmac() {
+  const { tag, original, edited, wrongKey } = await runHmacExample();
+  return {
+    artifacts: [tag],
+    observations: [
+      `Original message and key: ${original ? "verified" : "rejected"}.`,
+    ],
+    challenge: `Edited message: ${edited ? "verified" : "rejected"}. Different key: ${wrongKey ? "verified" : "rejected"}.`,
+  };
+}
 
 type SupportedExperiment = "SHA-256" | "AES-256-GCM" | "ECDSA";
 const algorithms = [
@@ -89,7 +123,42 @@ export function ClassicalLab() {
     >
       <details className="panel">
         <summary>Open guided SHA-256 lesson</summary>
-        <Sha256Lesson />
+        <ClassicalLesson
+          lesson={sha256Lesson}
+          experiment={compareDigests}
+          runLabel="Run SHA-256 comparison"
+          success="Three digests generated."
+          challengeLabel="Check the changed-bit count"
+          exportLabel="Export SHA-256 progress"
+          nextRoute="/labs/pqc"
+          depthNotes={{
+            engineering:
+              "Matching digests require matching input bytes. These samples are encoded as UTF-8.",
+            mathematical:
+              "A 256-bit output has 2 to the power of 256 possible values. Multiple inputs can map to the same digest.",
+            enterprise:
+              "When verifying a download, obtain the expected digest through a trusted channel.",
+          }}
+        />
+      </details>
+      <details className="panel">
+        <summary>Open guided HMAC lesson</summary>
+        <ClassicalLesson
+          lesson={hmacLesson}
+          experiment={inspectHmac}
+          runLabel="Generate and verify HMAC"
+          success="Tag generated and verification checks run."
+          challengeLabel="Check message and key changes"
+          exportLabel="Export HMAC progress"
+          depthNotes={{
+            engineering:
+              "Verify the exact bytes sent by the producer, including any encoding and line endings.",
+            mathematical:
+              "HMAC applies the hash in two stages using different key-derived pads.",
+            enterprise:
+              "Use digital signatures when verifiers must be independent of the signer’s private key.",
+          }}
+        />
       </details>
       <div className="experiment-layout">
         <section className="panel experiment">

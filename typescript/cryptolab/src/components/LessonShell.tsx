@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { depthLevels, type Lesson } from "../learning/schema";
 
 type LessonShellProps = Readonly<{
@@ -26,18 +26,20 @@ export function LessonShell({
   children,
 }: LessonShellProps) {
   const section = lesson.sections[sectionIndex];
+  const titleId = useId();
+  const sectionTitleId = useId();
   const percent = Math.round(
     (completedSectionIds.length / lesson.sections.length) * 100,
   );
 
   return (
-    <section className="lesson" aria-labelledby="lesson-title">
+    <section className="lesson" aria-labelledby={titleId}>
       <header className="lesson-hero">
         <div>
           <span className="eyebrow">
             GUIDED LESSON · {lesson.estimatedMinutes} MIN
           </span>
-          <h2 id="lesson-title">{lesson.title}</h2>
+          <h2 id={titleId}>{lesson.title}</h2>
           <p>{lesson.summary}</p>
         </div>
         <button className="ghost" onClick={onReset}>
@@ -83,12 +85,12 @@ export function LessonShell({
       </div>
       <article
         className="lesson-content panel"
-        aria-labelledby="lesson-section-title"
+        aria-labelledby={sectionTitleId}
       >
         <span className="eyebrow">
           SECTION {sectionIndex + 1} OF {lesson.sections.length}
         </span>
-        <h2 id="lesson-section-title">{section.title}</h2>
+        <h2 id={sectionTitleId}>{section.title}</h2>
         {children}
       </article>
       <div className="lesson-navigation">

@@ -3,27 +3,37 @@ import { Link } from "react-router-dom";
 import { LessonShell } from "../../components/LessonShell";
 import { ChoiceActivity, ProvenanceLabel } from "../../components/LearningUi";
 import { useLessonProgress } from "../../components/useLessonProgress";
-import { sha256Text } from "../../domain/hash";
-import { sha256Lesson as lesson } from "../../learning/sha256Lesson";
-import { depthLevels } from "../../learning/schema";
+import { depthLevels, type Lesson } from "../../learning/schema";
 
-async function compareDigests() {
-  const [original, repeated, edited] = await Promise.all(
-    ["abc", "abc", "abd"].map((message) => sha256Text(message)),
-  );
-  const changedBits = Array.from(original).reduce((count, digit, index) => {
-    const xor = parseInt(digit, 16) ^ parseInt(edited[index], 16);
-    return count + xor.toString(2).replaceAll("0", "").length;
-  }, 0);
-  return { original, edited, matches: original === repeated, changedBits };
-}
+export type ExperimentEvidence = {
+  artifacts: readonly string[];
+  observations: readonly string[];
+  challenge: string;
+};
 
-export function Sha256Lesson() {
+export function ClassicalLesson({
+  lesson,
+  experiment,
+  runLabel,
+  success,
+  challengeLabel,
+  depthNotes,
+  nextRoute,
+  exportLabel,
+}: {
+  lesson: Lesson;
+  experiment: () => Promise<ExperimentEvidence>;
+  runLabel: string;
+  success: string;
+  challengeLabel: string;
+  depthNotes: Partial<Record<(typeof depthLevels)[number], string>>;
+  nextRoute?: string;
+  exportLabel: string;
+}) {
   const { progress, update, reset, progressJson, storageAvailable } =
     useLessonProgress(lesson);
   const [depth, setDepth] = useState<(typeof depthLevels)[number]>("quick");
-  const [result, setResult] =
-    useState<Awaited<ReturnType<typeof compareDigests>>>();
+  const [result, setResult] = useState<ExperimentEvidence>();
   const [status, setStatus] = useState<"ready" | "running" | "failed">("ready");
   const [challenged, setChallenged] = useState(false);
   const index = Math.max(
@@ -36,7 +46,7 @@ export function Sha256Lesson() {
     setResult(undefined);
     setChallenged(false);
     try {
-      setResult(await compareDigests());
+      setResult(await experiment());
       setStatus("ready");
     } catch {
       setStatus("failed");
@@ -100,24 +110,7 @@ export function Sha256Lesson() {
                       </a>
                     </p>
                   ))}
-                {depth === "engineering" && (
-                  <p>
-                    Matching digests require matching input bytes. These samples
-                    are encoded as UTF-8.
-                  </p>
-                )}
-                {depth === "mathematical" && (
-                  <p>
-                    A 256-bit output has 2 to the power of 256 possible values.
-                    Multiple inputs can map to the same digest.
-                  </p>
-                )}
-                {depth === "enterprise" && (
-                  <p>
-                    When verifying a download, obtain the expected digest
-                    through a trusted channel.
-                  </p>
-                )}
+                {depthNotes[depth] && <p>{depthNotes[depth]}</p>}
               </div>
             );
           case "predict":
@@ -176,11 +169,11 @@ export function Sha256Lesson() {
                   disabled={status === "running"}
                   onClick={run}
                 >
-                  Run SHA-256 comparison
+                  {runLabel}
                 </button>
                 <p role="status">
                   {result
-                    ? "Three digests generated."
+                    ? success
                     : status === "failed"
                       ? "Web Crypto failed. Try again."
                       : status === "running"
@@ -198,21 +191,18 @@ export function Sha256Lesson() {
                     <ProvenanceLabel kind="measured" />{" "}
                     <p>Browser Web Crypto on this device</p>
                     <dl style={{ overflowWrap: "anywhere" }}>
-                      <dt>{activity.artifactLabels[0]}</dt>
-                      <dd>
-                        <code>{result.original}</code>
-                      </dd>
-                      <dt>{activity.artifactLabels[1]}</dt>
-                      <dd>
-                        <code>{result.edited}</code>
-                      </dd>
+                      {result.artifacts.map((value, index) => (
+                        <div key={activity.artifactLabels[index]}>
+                          <dt>{activity.artifactLabels[index]}</dt>
+                          <dd>
+                            <code>{value}</code>
+                          </dd>
+                        </div>
+                      ))}
                     </dl>
-                    <p>
-                      {result.matches
-                        ? "Repeated input produced the same digest."
-                        : "Repeated input produced a different digest."}
-                    </p>
-                    <p>{result.changedBits} of 256 bits changed.</p>
+                    {result.observations.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
                   </>
                 ) : (
                   <p>Run the experiment to generate results in this session.</p>
@@ -228,14 +218,11 @@ export function Sha256Lesson() {
                   disabled={!result}
                   onClick={() => setChallenged(true)}
                 >
-                  Check the changed-bit count
+                  {challengeLabel}
                 </button>
                 {!result && <p>Run the experiment first.</p>}
                 {challenged && result && (
-                  <p role="status">
-                    This edit changed {result.changedBits} bits. An edit can
-                    change more or fewer than half the bits.
-                  </p>
+                  <p role="status">{result.challenge}</p>
                 )}
                 <p>{activity.resetGuidance}</p>
               </div>
@@ -245,13 +232,17 @@ export function Sha256Lesson() {
               <div key={activity.id}>
                 <p>{activity.rationale}</p>
                 <p>
-                  <Link to="/labs/pqc">{activity.title}</Link>
+                  {nextRoute ? (
+                    <Link to={nextRoute}>{activity.title}</Link>
+                  ) : (
+                    activity.title
+                  )}
                 </p>
                 <a
-                  download="sha-256-progress.json"
+                  download={`${lesson.id}-progress.json`}
                   href={`data:application/json;charset=utf-8,${encodeURIComponent(progressJson)}`}
                 >
-                  Export SHA-256 progress
+                  {exportLabel}
                 </a>
               </div>
             );
