@@ -30,6 +30,8 @@ AEAD and signature requests accept `{ "message": "synthetic text" }`. KEM accept
 
 ### Browser benchmarking
 
+The protocol budget comparison separates a TLS artifact subtotal from a signed JWT’s encoding and HTTP Authorization value. Certificate sizes, signatures, and HTTP limits are sample inputs. Use actual certificate chains, token profiles, and deployment limits when sizing a rollout.
+
 The workload size comparison uses FIPS artifact lengths and synthetic counts. It scales public keys and ciphertext by exchange count and signatures by both exchange count and signatures per exchange. Its subtotals cover raw artifacts and omit certificate and protocol overhead.
 
 Each successful run displays its provider, algorithm, timer, UTC start timestamp, browser-reported user agent and logical processor count, and page visibility at the start and end. Browser-reported values may be reduced. Visibility samples describe the endpoints of the run. Results and metadata stay in page memory and clear on reload.

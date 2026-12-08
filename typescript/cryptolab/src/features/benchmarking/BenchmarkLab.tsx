@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { signatureData } from "../../data";
 import { ArtifactWorkload } from "./ArtifactWorkload";
+import { ProtocolBudget } from "./ProtocolBudget";
 import {
   digestMethod,
   runDigestBenchmark,
@@ -204,6 +205,7 @@ export function BenchmarkLab() {
         </div>
       </div>
       <ArtifactWorkload />
+      <ProtocolBudget />
     </LabShell>
   );
 }
