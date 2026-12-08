@@ -40,4 +40,4 @@ The fixture treats the minimum version as trusted state. Real readers must valid
 
 ## Continue
 
-Reference checked and human review approved December 9, 2026. The [written guide backlog](../LEARNING-BACKLOG.md#m12--written-learning-guides) continues with discovery and CBOMs so you can identify where these changes apply.
+Reference checked and human review approved December 9, 2026. Continue with the [CBOM and discovery guide](CBOM-AND-DISCOVERY.md) to identify where these changes apply.

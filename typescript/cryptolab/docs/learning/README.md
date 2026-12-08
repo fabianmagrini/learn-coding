@@ -23,6 +23,7 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [ML-KEM-768 lesson guide](ML-KEM-768.md)
 - [Hybrid migration guide](HYBRID-MIGRATION.md)
 - [Crypto-agility guide](CRYPTO-AGILITY.md)
+- [CBOM and discovery guide](CBOM-AND-DISCOVERY.md)
 - [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)
 - [Quantum computing primer](QUANTUM-COMPUTING-PRIMER.md)
 - [Shor order-finding demonstration](SHOR-ORDER-FINDING.md)
