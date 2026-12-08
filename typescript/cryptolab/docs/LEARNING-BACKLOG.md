@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M10 — AI-assisted remediation path
 
-**Next item:** M10.1 — Verified result versus hypothesis
+**Next item:** M10.2 — Deterministic tool use
 
-**Outcome:** A learner can check a simulated AI draft against structured evidence and preserve the scope of a verified result.
+**Outcome:** A learner can rerun a read-only evidence tool with the same input and distinguish an exact match from a missing record.
 
 **Prior milestone:** M9 — Discovery and CBOM learning path is complete and approved.
 
@@ -215,7 +215,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Teach governed AI use in cryptographic engineering.
 
-- [ ] **M10.1 · P0** — Verified result versus hypothesis
+- [x] **M10.1 · P0** — Verified result versus hypothesis. Human review approved. Evidence: [AI draft exercise](../src/features/guided/DraftEvidenceReview.tsx), [learner guide](learning/VERIFY-AI-DRAFT-CLAIMS.md), and [browser coverage](../e2e/draft-evidence-review.spec.ts).
 - [ ] **M10.2 · P0** — Deterministic tool use
 - [ ] **M10.3 · P1** — Educational weakened-cipher investigation
 - [ ] **M10.4 · P0** — CBOM risk explanation and migration recommendations

@@ -36,3 +36,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Generate and inspect a CycloneDX CBOM](GENERATE-AND-INSPECT-CBOM.md)
 - [Cryptographic dependency graph](CRYPTOGRAPHIC-DEPENDENCY-GRAPH.md)
 - [Prioritize a cryptographic migration backlog](PRIORITIZE-CRYPTOGRAPHIC-MIGRATION.md)
+- [Verify AI draft claims](VERIFY-AI-DRAFT-CLAIMS.md)

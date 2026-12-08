@@ -19,4 +19,4 @@ Open **Discovery & CBOM → Prioritize a migration backlog**. The exercise uses 
 
 ## Next step
 
-Human review approved December 8, 2026. The [AI-assisted remediation path](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) starts by distinguishing verified results from hypotheses.
+Human review approved December 8, 2026. Continue with the [AI draft review](VERIFY-AI-DRAFT-CLAIMS.md) to distinguish verified results from hypotheses.
