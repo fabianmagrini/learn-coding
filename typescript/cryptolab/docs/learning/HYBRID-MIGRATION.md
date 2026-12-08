@@ -40,4 +40,4 @@ Fallback describes a connection’s negotiation outcome. Rollback changes the de
 
 ## Continue
 
-References checked and human review approved December 9, 2026. The [next written guide](../LEARNING-BACKLOG.md#m12--written-learning-guides) covers the crypto-agility practices that keep future migrations manageable.
+References checked and human review approved December 9, 2026. Continue with the [crypto-agility guide](CRYPTO-AGILITY.md) to practice provider changes, record evolution, and recovery.
