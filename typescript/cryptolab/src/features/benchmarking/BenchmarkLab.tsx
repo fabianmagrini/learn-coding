@@ -2,17 +2,30 @@ import { CircleDot, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { signatureData } from "../../data";
+import { digestMethod, runDigestBenchmark } from "../../domain/benchmark";
 
 export function BenchmarkLab() {
   const [running, setRunning] = useState(false);
-  const [factor, setFactor] = useState(1);
+  const [samples, setSamples] = useState<number[]>([]);
+  const [failed, setFailed] = useState(false);
 
-  function run() {
+  async function run() {
     setRunning(true);
-    setTimeout(() => {
-      setFactor(0.92 + Math.random() * 0.16);
+    setSamples([]);
+    setFailed(false);
+    try {
+      const input = new Uint8Array(digestMethod.bytes);
+      setSamples(
+        await runDigestBenchmark(
+          () => crypto.subtle.digest("SHA-256", input),
+          () => performance.now(),
+        ),
+      );
+    } catch {
+      setFailed(true);
+    } finally {
       setRunning(false);
-    }, 700);
+    }
   }
 
   return (
@@ -20,18 +33,55 @@ export function BenchmarkLab() {
       no="05"
       title="Cryptographic benchmarking"
       sub="Measure the resource costs hidden behind an algorithm choice."
-      tag="SYNTHETIC RUNTIME"
+      tag="LOCAL BENCHMARK"
     >
+      <section
+        className="panel lesson-stack"
+        aria-labelledby="digest-benchmark"
+      >
+        <h2 id="digest-benchmark">Repeat a SHA-256 benchmark</h2>
+        <p>
+          Browser Web Crypto hashes the same {digestMethod.bytes / 1024} KiB
+          zero-filled buffer. Each run performs {digestMethod.warmupOperations}{" "}
+          untimed warm-up operations, then measures {digestMethod.samples}{" "}
+          batches of {digestMethod.operationsPerSample} sequential operations.
+        </p>
+        <p>
+          Input allocation stays outside the timed batches. Each sample includes
+          browser API and promise overhead. Timings vary with the device, timer
+          resolution, and competing work.
+        </p>
+        <div>
+          <button className="primary" disabled={running} onClick={run}>
+            <RefreshCw size={15} className={running ? "spin" : ""} />
+            {running ? "Running…" : "Run benchmark"}
+          </button>
+        </div>
+        <p role="status">
+          {running
+            ? "Warming up and measuring…"
+            : failed
+              ? "The benchmark failed. Try again."
+              : samples.length
+                ? `${samples.length} measured batches complete.`
+                : "Ready to measure."}
+        </p>
+        {samples.length > 0 && (
+          <ol aria-label="Measured batch durations">
+            {samples.map((duration, index) => (
+              <li key={index}>
+                Batch {index + 1} · {duration.toFixed(2)} ms
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
       <div className="benchmark-head">
         <div>
           <Pill tone="amber">Size comparison</Pill>
           <h2>Digital signature payload</h2>
           <p>Raw signature bytes, excluding protocol and encoding overhead.</p>
         </div>
-        <button className="primary" onClick={run}>
-          <RefreshCw size={15} className={running ? "spin" : ""} />
-          {running ? "Running…" : "Run benchmark"}
-        </button>
       </div>
       <section className="panel chart">
         {signatureData.map((item) => (
@@ -40,14 +90,12 @@ export function BenchmarkLab() {
             <div>
               <i
                 style={{
-                  width: `${Math.max(2, (item.bytes / 7856) * 100 * factor)}%`,
+                  width: `${(item.bytes / 7856) * 100}%`,
                 }}
                 className={item.family === "PQC" ? "pqc-bar" : ""}
               />
             </div>
-            <strong>
-              {Math.round(item.bytes * factor).toLocaleString()} B
-            </strong>
+            <strong>{item.bytes.toLocaleString()} B</strong>
           </div>
         ))}
       </section>

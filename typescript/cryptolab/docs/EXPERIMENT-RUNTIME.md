@@ -28,6 +28,10 @@ AEAD and signature requests accept `{ "message": "synthetic text" }`. KEM accept
 
 ## Evidence and key lifecycle
 
+### Browser benchmarking
+
+In **Benchmarking → Repeat a SHA-256 benchmark**, run the same fixed workload twice. Each run hashes a 256 KiB zero-filled buffer, discards three untimed warm-up operations, and records eight batch durations. Each batch awaits eight Web Crypto calls sequentially. Input allocation stays outside the timed interval. Compare local samples under similar conditions. Browser scheduling and timer resolution affect elapsed time. The signature chart contains fixed artifact sizes and stays independent of timing runs.
+
 ### ML-KEM-768 interoperability exercise
 
 From the CryptoLab directory on macOS or Linux, run `npm run test:interop` with OpenSSL 3.5 or newer on your PATH. OpenSSL generates the receiving key pair. The script checks the public key container before extracting its raw payload. Noble encapsulates to that public key and OpenSSL decapsulates the resulting ciphertext. The check compares the shared material internally and reports only provider names, byte lengths, and the match result.
