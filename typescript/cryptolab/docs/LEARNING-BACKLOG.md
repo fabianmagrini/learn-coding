@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M12.5 — Hybrid migration guide
+**Next item:** M12.6 — Crypto-agility guide
 
-**Outcome:** A learner can explain hybrid key establishment and plan a migration with authenticated negotiation, compatibility checks, and rollout gates.
+**Outcome:** A learner can plan a provider, key, or format change and verify that policy and authorized access remain intact.
 
 **Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
@@ -246,7 +246,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M12.2 · P0** — `CRYPTOGRAPHY-FUNDAMENTALS.md`. Human review approved. Evidence: [fundamentals guide](learning/CRYPTOGRAPHY-FUNDAMENTALS.md), [HMAC known-answer test](../src/domain/hmac.test.ts), and [guide index](learning/README.md).
 - [x] **M12.3 · P0** — `POST-QUANTUM-PRIMER.md`. Human review approved. Evidence: [post-quantum primer](learning/POST-QUANTUM-PRIMER.md), [standards and worked scenario](learning/POST-QUANTUM-PRIMER.md#match-the-standard-to-the-role), and [guide index](learning/README.md).
 - [x] **M12.4 · P0** — `ML-KEM-WALKTHROUGH.md`. Human review approved. Evidence: [walkthrough](learning/ML-KEM-WALKTHROUGH.md), [actual browser journey](../e2e/ml-kem-lesson.spec.ts), and [provider evidence](../server/experimentService.ts).
-- [ ] **M12.5 · P1** — `HYBRID-MIGRATION.md`
+- [x] **M12.5 · P1** — `HYBRID-MIGRATION.md`. Human review approved. Evidence: [hybrid migration guide](learning/HYBRID-MIGRATION.md), [compatibility journey](../e2e/hybrid-compatibility.spec.ts), and [rollout journey](../e2e/hybrid-migration.spec.ts).
 - [ ] **M12.6 · P1** — `CRYPTO-AGILITY.md`
 - [ ] **M12.7 · P1** — `CBOM-AND-DISCOVERY.md`
 - [ ] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`

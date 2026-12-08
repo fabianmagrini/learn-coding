@@ -44,4 +44,4 @@ A correctly sized modified ciphertext can yield pseudorandom key material throug
 
 ## Continue
 
-References checked and human review approved December 9, 2026. Continue with the [post-quantum migration path](POST-QUANTUM-MIGRATION-PATH.md) to place ML-KEM inside a hybrid protocol and evaluate rollout and recovery decisions.
+References checked and human review approved December 9, 2026. Continue with the [hybrid migration guide](HYBRID-MIGRATION.md) to place ML-KEM inside a hybrid protocol and evaluate rollout and recovery decisions.
