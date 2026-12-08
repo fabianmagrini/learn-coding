@@ -27,3 +27,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Mosca inequality calculator](MOSCA-INEQUALITY.md)
 - [Data-lifetime risk exercise](DATA-LIFETIME-RISK.md)
 - [Quantum simulation limits](QUANTUM-SIMULATION-LIMITS.md)
+- [Unexpected algorithm advisory scenario](ALGORITHM-ADVISORY-SCENARIO.md)

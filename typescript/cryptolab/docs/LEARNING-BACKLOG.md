@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M6 — Quantum threat learning path
+**Active learner milestone:** M9 — Discovery and CBOM learning path
 
-**Next item:** M6.9 — Unexpected algorithm advisory scenario
+**Next item:** M9.1 — Cryptographic asset taxonomy
 
-**Outcome:** A learner can use a fictional advisory to distinguish evidence from speculation and revise an affected migration decision.
+**Outcome:** A learner can classify cryptographic assets and identify the evidence needed to inventory each type.
 
-**Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
+**Prior milestone:** M6 — Quantum threat learning path is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -158,7 +158,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M5.8 · P1** — Certificate and handshake-size impact. Human content review approved. Evidence: [interactive payload comparison](../src/features/guided/HandshakeSize.tsx), [byte accounting tests](../src/domain/handshakeSize.test.ts), and [browser coverage](../e2e/handshake-size.spec.ts).
 - [x] **M5.9 · P0** — Migration sequencing exercise. Human content review approved. Evidence: [staged rollout exercise](../src/features/guided/HybridMigration.tsx), [domain tests](../src/domain/hybridRollout.test.ts), and [browser coverage](../e2e/hybrid-migration.spec.ts).
 
-## M6 — Quantum threat learning path
+## M6 — Quantum threat learning path (complete)
 
 **Goal:** Explain the threat accurately without overstating current capabilities.
 
@@ -170,7 +170,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M6.6 · P0** — Mosca inequality calculator. Human review approved. Evidence: [calculator](../src/features/guided/MoscaCalculator.tsx), [arithmetic and input tests](../src/domain/moscaTiming.test.ts), [learner guide](learning/MOSCA-INEQUALITY.md), and [browser coverage](../e2e/mosca-calculator.spec.ts).
 - [x] **M6.7 · P0** — Data-lifetime risk exercise. Human review approved. Evidence: [prioritization exercise](../src/features/guided/DataLifetimeRisk.tsx), [learner guide](learning/DATA-LIFETIME-RISK.md), and [browser coverage](../e2e/data-lifetime-risk.spec.ts).
 - [x] **M6.8 · P0** — “What this simulation does not prove” module. Human review approved. Evidence: [evidence check](../src/features/guided/SimulationLimits.tsx), [learner guide](learning/QUANTUM-SIMULATION-LIMITS.md), and [browser coverage](../e2e/simulation-limits.spec.ts).
-- [ ] **M6.9 · P1** — Unexpected algorithm advisory scenario
+- [x] **M6.9 · P1** — Unexpected algorithm advisory scenario. Human review approved. Evidence: [advisory exercise](../src/features/guided/AlgorithmAdvisory.tsx), [learner guide](learning/ALGORITHM-ADVISORY-SCENARIO.md), and [browser coverage](../e2e/algorithm-advisory.spec.ts).
 
 ## M7 — Benchmarking and protocol impact (complete)
 

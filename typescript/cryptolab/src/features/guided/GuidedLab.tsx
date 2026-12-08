@@ -19,6 +19,7 @@ import { HarvestTimeline } from "./HarvestTimeline";
 import { MoscaCalculator } from "./MoscaCalculator";
 import { DataLifetimeRisk } from "./DataLifetimeRisk";
 import { SimulationLimits } from "./SimulationLimits";
+import { AlgorithmAdvisory } from "./AlgorithmAdvisory";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -77,6 +78,7 @@ export function GuidedLab({ id }: { id: string }) {
           <MoscaCalculator />
           <DataLifetimeRisk />
           <SimulationLimits />
+          <AlgorithmAdvisory />
         </>
       ) : (
         <div className="generic-grid">

@@ -24,4 +24,4 @@ The source papers and standards references are linked from each exercise guide. 
 
 ## Next step
 
-Human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) applies evidence triage to an unexpected algorithm advisory.
+Human review approved December 8, 2026. The [unexpected algorithm advisory scenario](ALGORITHM-ADVISORY-SCENARIO.md) applies evidence triage to a migration decision.
