@@ -40,6 +40,10 @@ The timing summary reports the median, P75, and P95 in milliseconds per batch. T
 
 In **Benchmarking → Repeat a SHA-256 benchmark**, run the same fixed workload twice. Each run hashes a 256 KiB zero-filled buffer, discards three untimed warm-up operations, and records eight batch durations. Each batch awaits eight Web Crypto calls sequentially. Input allocation stays outside the timed interval. Compare local samples under similar conditions. Browser scheduling and timer resolution affect elapsed time. The signature chart contains fixed artifact sizes and stays independent of timing runs.
 
+In **Benchmarking → Compare digest throughput**, predict which scheduling mode will finish faster. Each mode warms up with three untimed calls and measures 64 local SHA-256 digests of the same 256 KiB zero-filled input. The sequential run comes first. The concurrent run submits groups of four and waits for each group to finish before submitting the next. Both time the full workload, including API and scheduling overhead. The page prevents overlap with its other timing benchmark.
+
+Throughput divides the completed count by the timed duration in seconds. If the clock does not advance, the rate is unavailable. The result captures the browser-reported user agent and stays in page memory. In-flight requests show what the page submitted. The browser controls actual parallel execution. Repeat under similar conditions and consider run order and device load when comparing rates. Per-request latency requires separate timing for each request.
+
 ### ML-KEM-768 interoperability exercise
 
 From the CryptoLab directory on macOS or Linux, run `npm run test:interop` with OpenSSL 3.5 or newer on your PATH. OpenSSL generates the receiving key pair. The script checks the public key container before extracting its raw payload. Noble encapsulates to that public key and OpenSSL decapsulates the resulting ciphertext. The check compares the shared material internally and reports only provider names, byte lengths, and the match result.

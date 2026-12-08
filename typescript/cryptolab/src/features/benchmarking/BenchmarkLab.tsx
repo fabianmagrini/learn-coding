@@ -4,6 +4,7 @@ import { LabShell, Pill } from "../../components/LabUi";
 import { signatureData } from "../../data";
 import { ArtifactWorkload } from "./ArtifactWorkload";
 import { ProtocolBudget } from "./ProtocolBudget";
+import { ThroughputExperiment } from "./ThroughputExperiment";
 import {
   digestMethod,
   runDigestBenchmark,
@@ -21,6 +22,7 @@ type BenchmarkRun = {
 
 export function BenchmarkLab() {
   const [running, setRunning] = useState(false);
+  const [throughputRunning, setThroughputRunning] = useState(false);
   const [result, setResult] = useState<BenchmarkRun>();
   const [failed, setFailed] = useState(false);
   const samples = result?.samples ?? [];
@@ -79,7 +81,11 @@ export function BenchmarkLab() {
           resolution, and competing work.
         </p>
         <div>
-          <button className="primary" disabled={running} onClick={run}>
+          <button
+            className="primary"
+            disabled={running || throughputRunning}
+            onClick={run}
+          >
             <RefreshCw size={15} className={running ? "spin" : ""} />
             {running ? "Running…" : "Run benchmark"}
           </button>
@@ -171,6 +177,11 @@ export function BenchmarkLab() {
           </ol>
         )}
       </section>
+      <ThroughputExperiment
+        running={throughputRunning}
+        blocked={running}
+        onRunningChange={setThroughputRunning}
+      />
       <div className="benchmark-head">
         <div>
           <Pill tone="amber">Size comparison</Pill>
