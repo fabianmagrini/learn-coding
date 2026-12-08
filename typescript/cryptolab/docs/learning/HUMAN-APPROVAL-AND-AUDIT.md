@@ -18,4 +18,4 @@ The audit trail lives in the page session and illustrates decision ordering. Rea
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) examines instructions embedded in untrusted evidence.
+Human review approved December 9, 2026. Continue with the [untrusted-source exercise](REVIEW-UNTRUSTED-SOURCES.md) to review observations alongside requests that lack authorization.

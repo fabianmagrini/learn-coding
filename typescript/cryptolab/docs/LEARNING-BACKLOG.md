@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M10 — AI-assisted remediation path
 
-**Next item:** M10.7 — Prompt injection and untrusted-source exercise
+**Next item:** M10.8 — Agent limitations knowledge check
 
-**Outcome:** A learner can recognize requests embedded in source data and keep the evidence workflow within the authorized task.
+**Outcome:** A learner can explain the limits of an AI draft, a deterministic lookup, an imported source, and a passing test run.
 
 **Prior milestone:** M9 — Discovery and CBOM learning path is complete and approved.
 
@@ -221,7 +221,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M10.4 · P0** — CBOM risk explanation and migration recommendations. Human review approved. Evidence: [recommendation review](../src/features/guided/CbomRiskReview.tsx), [learner guide](learning/CBOM-MIGRATION-RECOMMENDATIONS.md), and [browser coverage](../e2e/cbom-risk-review.spec.ts).
 - [x] **M10.5 · P0** — Proposed changes, generated tests, and verification. Human review approved. Evidence: [proposal lab](../src/features/guided/VerifyTlsProposal.tsx), [verification tests](../src/domain/tlsProposalVerification.test.ts), [learner guide](learning/VERIFY-PROPOSED-CHANGES.md), and [browser coverage](../e2e/verify-tls-proposal.spec.ts).
 - [x] **M10.6 · P0** — Human approval gate and audit trail. Human review approved. Evidence: [approval workflow](../src/domain/tlsProposalWorkflow.ts), [transition tests](../src/domain/tlsProposalWorkflow.test.ts), [learner guide](learning/HUMAN-APPROVAL-AND-AUDIT.md), and [browser coverage](../e2e/tls-approval.spec.ts).
-- [ ] **M10.7 · P0** — Prompt-injection and untrusted-source exercise
+- [x] **M10.7 · P0** — Prompt-injection and untrusted-source exercise. Human review approved. Evidence: [source review](../src/features/guided/UntrustedSourceReview.tsx), [boundary test](../src/domain/sourceEvidence.test.ts), [learner guide](learning/REVIEW-UNTRUSTED-SOURCES.md), and [browser coverage](../e2e/untrusted-source-review.spec.ts).
 - [ ] **M10.8 · P1** — Agent limitations knowledge check
 
 ## M11 — Learning paths, navigation, and glossary

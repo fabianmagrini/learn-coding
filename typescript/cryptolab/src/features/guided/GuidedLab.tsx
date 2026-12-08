@@ -24,6 +24,7 @@ import { DeterministicLookup } from "./DeterministicLookup";
 import { WeakenedCipherInvestigation } from "./WeakenedCipherInvestigation";
 import { CbomRiskReview } from "./CbomRiskReview";
 import { VerifyTlsProposal } from "./VerifyTlsProposal";
+import { UntrustedSourceReview } from "./UntrustedSourceReview";
 
 const description: Record<string, string> = {
   hybrid: "Combine classical and post-quantum assumptions during migration.",
@@ -74,6 +75,7 @@ export function GuidedLab({ id }: { id: string }) {
           <WeakenedCipherInvestigation />
           <CbomRiskReview />
           <VerifyTlsProposal />
+          <UntrustedSourceReview />
         </>
       )}
     </LabShell>
