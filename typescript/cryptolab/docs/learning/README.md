@@ -26,3 +26,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Harvest-now-decrypt-later timeline](HARVEST-NOW-DECRYPT-LATER.md)
 - [Mosca inequality calculator](MOSCA-INEQUALITY.md)
 - [Data-lifetime risk exercise](DATA-LIFETIME-RISK.md)
+- [Quantum simulation limits](QUANTUM-SIMULATION-LIMITS.md)

@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M6.8 — What this simulation does not prove
+**Next item:** M6.9 — Unexpected algorithm advisory scenario
 
-**Outcome:** A learner can distinguish toy results and planning assumptions from claims that require external evidence.
+**Outcome:** A learner can use a fictional advisory to distinguish evidence from speculation and revise an affected migration decision.
 
 **Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
@@ -169,7 +169,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M6.5 · P0** — Harvest-now-decrypt-later timeline. Human review approved. Evidence: [interactive timeline](../src/features/guided/HarvestTimeline.tsx), [boundary tests](../src/domain/confidentialityTimeline.test.ts), [learner guide](learning/HARVEST-NOW-DECRYPT-LATER.md), and [browser coverage](../e2e/harvest-timeline.spec.ts).
 - [x] **M6.6 · P0** — Mosca inequality calculator. Human review approved. Evidence: [calculator](../src/features/guided/MoscaCalculator.tsx), [arithmetic and input tests](../src/domain/moscaTiming.test.ts), [learner guide](learning/MOSCA-INEQUALITY.md), and [browser coverage](../e2e/mosca-calculator.spec.ts).
 - [x] **M6.7 · P0** — Data-lifetime risk exercise. Human review approved. Evidence: [prioritization exercise](../src/features/guided/DataLifetimeRisk.tsx), [learner guide](learning/DATA-LIFETIME-RISK.md), and [browser coverage](../e2e/data-lifetime-risk.spec.ts).
-- [ ] **M6.8 · P0** — “What this simulation does not prove” module
+- [x] **M6.8 · P0** — “What this simulation does not prove” module. Human review approved. Evidence: [evidence check](../src/features/guided/SimulationLimits.tsx), [learner guide](learning/QUANTUM-SIMULATION-LIMITS.md), and [browser coverage](../e2e/simulation-limits.spec.ts).
 - [ ] **M6.9 · P1** — Unexpected algorithm advisory scenario
 
 ## M7 — Benchmarking and protocol impact (complete)

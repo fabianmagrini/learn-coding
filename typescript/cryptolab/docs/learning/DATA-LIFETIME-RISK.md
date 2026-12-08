@@ -26,4 +26,4 @@ Margin equals the threat horizon minus the sum of lifetime and migration lead ti
 
 ## Next step
 
-Source checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) examines what the simulations can and cannot establish.
+Source checked and human review approved December 8, 2026. Continue with the [quantum simulation limits exercise](QUANTUM-SIMULATION-LIMITS.md) to match conclusions to the evidence available in each model.
