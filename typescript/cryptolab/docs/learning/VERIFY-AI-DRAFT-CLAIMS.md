@@ -22,4 +22,4 @@ Choose a classification for each statement. Before accepting the first one, find
 
 ## Next step
 
-Human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) explores how a deterministic tool can produce repeatable evidence from known inputs.
+Human review approved December 8, 2026. Continue with the [deterministic evidence tool](DETERMINISTIC-EVIDENCE-TOOLS.md) to reproduce a structured result from known inputs.

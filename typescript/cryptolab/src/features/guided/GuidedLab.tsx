@@ -20,6 +20,7 @@ import { SimulationLimits } from "./SimulationLimits";
 import { AlgorithmAdvisory } from "./AlgorithmAdvisory";
 
 import { DraftEvidenceReview } from "./DraftEvidenceReview";
+import { DeterministicLookup } from "./DeterministicLookup";
 
 const description: Record<string, string> = {
   hybrid: "Combine classical and post-quantum assumptions during migration.",
@@ -64,7 +65,10 @@ export function GuidedLab({ id }: { id: string }) {
           <AlgorithmAdvisory />
         </>
       ) : (
-        <DraftEvidenceReview />
+        <>
+          <DraftEvidenceReview />
+          <DeterministicLookup />
+        </>
       )}
     </LabShell>
   );
