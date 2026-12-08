@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ProvenanceLabel } from "../../components/LearningUi";
 import {
   digestMethod,
   runDigestThroughput,
@@ -47,8 +48,9 @@ export function ThroughputExperiment({
     <section className="panel lesson-stack" aria-labelledby="digest-throughput">
       <h2 id="digest-throughput">Compare digest throughput</h2>
       <p>
-        Browser Web Crypto hashes the same {digestMethod.bytes / 1024} KiB
-        zero-filled buffer {throughputMethod.operations} times per run. After{" "}
+        <ProvenanceLabel kind="measured" /> Browser Web Crypto hashes the same{" "}
+        {digestMethod.bytes / 1024} KiB zero-filled buffer{" "}
+        {throughputMethod.operations} times per run. After{" "}
         {digestMethod.warmupOperations} untimed warm-up calls per run, the
         sequential run awaits one digest at a time. The concurrent run submits
         groups of {throughputMethod.concurrentLimit} and waits for each group to
@@ -99,10 +101,10 @@ export function ThroughputExperiment({
             {result.environment}
           </p>
           <p>
-            Digests per second divide the completed count by elapsed wall time.
-            These rates describe the whole run. To measure how long an
-            individual request takes under concurrent load, time each request
-            separately.
+            <ProvenanceLabel kind="derived" /> Digests per second divide the
+            completed count by elapsed wall time. These rates describe the whole
+            run. To measure how long an individual request takes under
+            concurrent load, time each request separately.
           </p>
         </>
       )}

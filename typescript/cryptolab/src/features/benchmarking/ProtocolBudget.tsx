@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ProvenanceLabel } from "../../components/LearningUi";
 import { compareHandshakePayloads } from "../../domain/handshakeSize";
 import { compactTokenBudget } from "../../domain/protocolBudget";
 
@@ -14,6 +15,14 @@ export function ProtocolBudget() {
       aria-labelledby="protocol-budget"
     >
       <h2 id="protocol-budget">Compare protocol byte budgets</h2>
+      <p>
+        <ProvenanceLabel kind="illustrative" /> Certificate-chain sizes, sample
+        token dimensions, and HTTP field limits are teaching inputs.
+      </p>
+      <p>
+        <ProvenanceLabel kind="derived" /> The byte totals use those inputs
+        together with the linked share lengths and encoding rules.
+      </p>
       <section aria-labelledby="tls-budget">
         <h3 id="tls-budget">TLS shares and certificate chain</h3>
         <label>

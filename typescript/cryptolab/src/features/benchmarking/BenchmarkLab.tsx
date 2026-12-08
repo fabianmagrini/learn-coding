@@ -1,6 +1,7 @@
 import { CircleDot, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
+import { ProvenanceLabel } from "../../components/LearningUi";
 import { signatureData } from "../../data";
 import { ArtifactWorkload } from "./ArtifactWorkload";
 import { ProtocolBudget } from "./ProtocolBudget";
@@ -70,10 +71,11 @@ export function BenchmarkLab() {
       >
         <h2 id="digest-benchmark">Repeat a SHA-256 benchmark</h2>
         <p>
-          Browser Web Crypto hashes the same {digestMethod.bytes / 1024} KiB
-          zero-filled buffer. Each run performs {digestMethod.warmupOperations}{" "}
-          untimed warm-up operations, then measures {digestMethod.samples}{" "}
-          batches of {digestMethod.operationsPerSample} sequential operations.
+          <ProvenanceLabel kind="measured" /> Browser Web Crypto hashes the same{" "}
+          {digestMethod.bytes / 1024} KiB zero-filled buffer. Each run performs{" "}
+          {digestMethod.warmupOperations} untimed warm-up operations, then
+          measures {digestMethod.samples} batches of{" "}
+          {digestMethod.operationsPerSample} sequential operations.
         </p>
         <p>
           Input allocation stays outside the timed batches. Each sample includes
@@ -161,9 +163,9 @@ export function BenchmarkLab() {
               </div>
             </dl>
             <p>
-              The median averages the middle two batches. P75 and P95 use
-              nearest rank. With eight observations, P95 is the slowest batch in
-              this run.
+              <ProvenanceLabel kind="derived" /> The median averages the middle
+              two batches. P75 and P95 use nearest rank. With eight
+              observations, P95 is the slowest batch in this run.
             </p>
           </section>
         )}
@@ -185,11 +187,32 @@ export function BenchmarkLab() {
       <div className="benchmark-head">
         <div>
           <Pill tone="amber">Size comparison</Pill>
-          <h2>Digital signature payload</h2>
+          <h2 id="signature-payload">Digital signature payload</h2>
           <p>Raw signature bytes, excluding protocol and encoding overhead.</p>
         </div>
       </div>
-      <section className="panel chart">
+      <section
+        className="panel chart hybrid-refresher-links"
+        aria-labelledby="signature-payload"
+      >
+        <p>
+          <ProvenanceLabel kind="standard-defined" /> Ed25519, ML-DSA, and
+          SLH-DSA lengths come from their specifications.{" "}
+          <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.6">
+            RFC 8032
+          </a>
+          {" · "}
+          <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204 Table 2</a>
+          {" · "}
+          <a href="https://doi.org/10.6028/NIST.FIPS.205">FIPS 205 Table 2</a>
+        </p>
+        <p>
+          <ProvenanceLabel kind="derived" /> RSA-2048 uses a 2048-bit modulus.
+          Dividing by eight gives its 256-byte signature length.{" "}
+          <a href="https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1.1">
+            RFC 8017
+          </a>
+        </p>
         {signatureData.map((item) => (
           <div className="bar-row" key={item.name}>
             <span>{item.name}</span>

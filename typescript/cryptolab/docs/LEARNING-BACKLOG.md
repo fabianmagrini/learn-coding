@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M7 — Benchmarking and protocol impact
 
-**Next item:** M7.7 — Measured versus illustrative labels
+**Next item:** M7.8 — Benchmark interpretation guide
 
-**Outcome:** A learner can distinguish browser measurements, fixed reference values, illustrative inputs, and derived results.
+**Outcome:** A learner can interpret and report a local benchmark comparison with its conditions and limits.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -182,7 +182,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M7.4 · P0** — Key, ciphertext, and signature-size comparisons. Human review approved. Evidence: [workload comparison](../src/features/benchmarking/ArtifactWorkload.tsx), [calculation tests](../src/domain/artifactWorkload.test.ts), and [browser coverage](../e2e/artifact-workload.spec.ts).
 - [x] **M7.5 · P1** — TLS, JWT, HTTP-header, and certificate-chain impact. Human review approved. Evidence: [protocol budget comparison](../src/features/benchmarking/ProtocolBudget.tsx), [encoding tests](../src/domain/protocolBudget.test.ts), and [browser coverage](../e2e/protocol-budget.spec.ts).
 - [x] **M7.6 · P1** — Throughput and concurrency. Human review approved. Evidence: [comparison UI](../src/features/benchmarking/ThroughputExperiment.tsx), [timing and concurrency tests](../src/domain/throughput.test.ts), and [browser coverage](../e2e/digest-throughput.spec.ts).
-- [ ] **M7.7 · P0** — Measured versus illustrative labels
+- [x] **M7.7 · P0** — Measured versus illustrative labels. Human review approved. Evidence: [benchmark provenance](../src/features/benchmarking/BenchmarkLab.tsx), [runtime guide](EXPERIMENT-RUNTIME.md#browser-benchmarking), and [browser coverage](../e2e/benchmark-provenance.spec.ts).
 - [ ] **M7.8 · P1** — Benchmark interpretation guide
 
 ## M8 — Crypto-agility learning path (complete)

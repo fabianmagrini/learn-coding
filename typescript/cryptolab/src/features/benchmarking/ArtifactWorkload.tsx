@@ -12,10 +12,13 @@ export function ArtifactWorkload() {
     >
       <h2 id="artifact-workload">Compare artifact bytes across a workload</h2>
       <p>
-        <ProvenanceLabel kind="derived" /> Each illustrative exchange counts one
+        <ProvenanceLabel kind="illustrative" /> Each exchange counts one
         encapsulation key, one ciphertext, one verification key, and the
-        selected number of signatures. The estimates use raw lengths from the
-        standards.
+        selected number of signatures.
+      </p>
+      <p>
+        <ProvenanceLabel kind="derived" /> Workload totals multiply raw lengths
+        from the standards by the selected counts.
       </p>
       <label>
         Exchange count{" "}
