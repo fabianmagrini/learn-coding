@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M6.1 — Quantum-computing primer
+**Next item:** M6.2 — Small Shor demonstration
 
-**Outcome:** A learner can explain what a qubit measurement reveals and why interference matters to quantum algorithms.
+**Outcome:** A learner can explain how an order can reveal factors of a toy integer and why a trial can fail.
 
 **Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
@@ -162,7 +162,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Explain the threat accurately without overstating current capabilities.
 
-- [ ] **M6.1 · P0** — Quantum-computing primer
+- [x] **M6.1 · P0** — Quantum-computing primer. Human review approved. Evidence: [primer](../src/features/guided/QuantumPrimer.tsx), [learner guide](learning/QUANTUM-COMPUTING-PRIMER.md), and [browser coverage](../e2e/quantum-primer.spec.ts).
 - [ ] **M6.2 · P1** — Small Shor demonstration
 - [ ] **M6.3 · P1** — Small Grover demonstration
 - [ ] **M6.4 · P0** — Symmetric versus asymmetric impact

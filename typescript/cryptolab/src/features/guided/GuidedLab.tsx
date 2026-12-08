@@ -11,6 +11,7 @@ import { HybridCompatibility } from "./HybridCompatibility";
 import { HybridTlsWalkthrough } from "./HybridTlsWalkthrough";
 import { HandshakeSize } from "./HandshakeSize";
 import { HybridMigration } from "./HybridMigration";
+import { QuantumPrimer } from "./QuantumPrimer";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -19,13 +20,9 @@ const content: Record<string, [string, string, string[]]> = {
     ["X25519 ephemeral share", "ML-KEM-768 ciphertext", "HKDF combined secret"],
   ],
   threat: [
-    "Quantum threat simulator",
-    "Model risk without overstating the capabilities of today’s machines.",
-    [
-      "Shor: tiny educational factors",
-      "Grover: reduced search space",
-      "Mosca migration inequality",
-    ],
+    "Quantum computing primer",
+    "Explore how measurement and interference shape quantum algorithms.",
+    [],
   ],
   ai: [
     "AI cryptanalysis & remediation",
@@ -63,6 +60,8 @@ export function GuidedLab({ id }: { id: string }) {
           <HandshakeSize />
           <HybridMigration />
         </>
+      ) : id === "threat" ? (
+        <QuantumPrimer />
       ) : (
         <div className="generic-grid">
           <section className="panel">
