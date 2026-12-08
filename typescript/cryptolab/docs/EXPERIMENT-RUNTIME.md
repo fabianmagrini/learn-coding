@@ -28,6 +28,12 @@ AEAD and signature requests accept `{ "message": "synthetic text" }`. KEM accept
 
 ## Evidence and key lifecycle
 
+### ML-KEM-768 interoperability exercise
+
+From the CryptoLab directory on macOS or Linux, run `npm run test:interop` with OpenSSL 3.5 or newer on your PATH. OpenSSL generates the receiving key pair. The script checks the public key container before extracting its raw payload. Noble encapsulates to that public key and OpenSSL decapsulates the resulting ciphertext. The check compares the shared material internally and reports only provider names, byte lengths, and the match result.
+
+The exercise verifies one direction of exchange with the locally installed implementations. It handles a fresh educational key pair and keeps private and shared bytes in process memory. Only public ciphertext is written to a temporary directory. The command runs separately from the standard suite because OpenSSL support depends on the host. [OpenSSL pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/) · [RFC 9935 public-key encoding](https://www.rfc-editor.org/rfc/rfc9935.html#section-4)
+
 Results contain an identifier, algorithm, provider, status, measured duration, timestamp, public artifacts, and assertions. Key handles are random identifiers for temporary in-process entries. Shared secrets appear only as `redacted` with their byte length.
 
 Large public keys, ciphertexts, and signatures are truncated in JSON while their exact raw byte lengths are retained. The development vault expires keys after five minutes and loses every entry when the process exits. A persisted expired handle cannot recover a key. A production system would replace this vault with a managed KMS or HSM.

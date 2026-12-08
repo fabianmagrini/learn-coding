@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:interop": "node scripts/check-kem-interoperability.mjs",
     "architecture:check": "node scripts/check-architecture.mjs",
     "docs:check": "node scripts/check-doc-links.mjs",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"server/**/*.ts\" \"e2e/**/*.ts\" \"*.{ts,tsx,mjs}\" \"scripts/**/*.mjs\"",

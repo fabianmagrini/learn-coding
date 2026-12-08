@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M4 — Post-quantum algorithm path
 
-**Next item:** M4.11 — Provider interoperability experiments
+**Next item:** M4.12 — PQC algorithm-selection guide
 
-**Outcome:** A learner can inspect evidence that independent implementations agree on a post-quantum operation and explain the scope of that result.
+**Outcome:** A learner can shortlist post-quantum parameter sets using purpose, category, byte budget, and provider evidence.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -141,7 +141,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M4.8 · P1** — Hash-based signature intuition. Human content review approved. Evidence: [toy authentication path](../src/features/pqc/HashTreeIntuition.tsx), [domain tests](../src/domain/hashTreeIntuition.test.ts), and [browser coverage](../e2e/hash-tree-intuition.spec.ts).
 - [x] **M4.9 · P0** — Security-category comparison. Human content review approved. Evidence: [reference table and purpose filter](../src/features/pqc/SecurityCategories.tsx), [domain tests](../src/domain/pqcCategories.test.ts), and [browser coverage](../e2e/pqc-categories.spec.ts).
 - [x] **M4.10 · P0** — Key, ciphertext, and signature-size comparison. Implemented with an [artifact byte-budget exercise](../src/features/pqc/PqcArtifactComparison.tsx), [domain tests](../src/domain/pqcArtifactSizes.test.ts), and [browser coverage](../e2e/pqc-artifacts.spec.ts). Human content review approved.
-- [ ] **M4.11 · P1** — Provider interoperability experiments
+- [x] **M4.11 · P1** — Provider interoperability experiments. Implemented with a [local ML-KEM-768 cross-provider check](../scripts/check-kem-interoperability.mjs) and [learner runbook](EXPERIMENT-RUNTIME.md). Human content and provider review approved.
 - [ ] **M4.12 · P1** — PQC algorithm-selection guide
 
 ## M5 — Hybrid migration path (complete)
