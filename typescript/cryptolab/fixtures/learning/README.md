@@ -11,3 +11,5 @@ The [source-scan fixture](source-scan.js.txt) contrasts literal and configurable
 The [TLS observation fixtures](tls-observations.json) represent a policy match, a version mismatch, and missing handshake evidence. The hosts, timestamps, and leaf certificate summaries are synthetic.
 
 The [dependency snapshot](dependency-paths.json) models direct, transitive, and missing paths to a fictional cryptographic provider. Its package names and versions are synthetic.
+
+The [CBOM inventory](cbom-inventory.ts) uses selected exercise records to map asset metadata and provenance into CycloneDX. The vault record contains key type and size only.

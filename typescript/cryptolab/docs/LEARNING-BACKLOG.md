@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M9 — Discovery and CBOM learning path
 
-**Next item:** M9.6 — CycloneDX CBOM generation and inspector
+**Next item:** M9.7 — Dependency graph
 
-**Outcome:** A learner can generate a CycloneDX CBOM for a synthetic inventory and inspect how evidence maps to exported components.
+**Outcome:** A learner can read directed dependency relationships and identify which services reach a shared cryptographic provider.
 
 **Prior milestone:** M6 — Quantum threat learning path is complete and approved.
 
@@ -207,7 +207,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M9.3 · P1** — Certificate and TLS discovery. Human review approved. Evidence: [walkthrough](../src/features/discovery/TlsDiscoveryWalkthrough.tsx), [policy comparison tests](../src/domain/tlsDiscovery.test.ts), [learner guide](learning/CERTIFICATE-AND-TLS-DISCOVERY.md), and [browser coverage](../e2e/tls-discovery.spec.ts).
 - [x] **M9.4 · P1** — Transitive cryptographic dependencies. Human review approved. Evidence: [walkthrough](../src/features/discovery/DependencyWalkthrough.tsx), [path tests](../src/domain/dependencyPath.test.ts), [learner guide](learning/TRANSITIVE-CRYPTOGRAPHIC-DEPENDENCIES.md), and [browser coverage](../e2e/dependency-walkthrough.spec.ts).
 - [x] **M9.5 · P0** — Evidence confidence and false positives. Human review approved. Evidence: [review exercise](../src/features/discovery/EvidenceConfidence.tsx), [learner guide](learning/DISCOVERY-EVIDENCE-CONFIDENCE.md), and [browser coverage](../e2e/evidence-confidence.spec.ts).
-- [ ] **M9.6 · P0** — CycloneDX CBOM generation and inspector
+- [x] **M9.6 · P0** — CycloneDX CBOM generation and inspector. Human review approved. Evidence: [inspector](../src/features/discovery/CbomInspector.tsx), [mapping tests](../src/domain/cbom.test.ts), [learner guide](learning/GENERATE-AND-INSPECT-CBOM.md), and [download coverage](../e2e/cbom-inspector.spec.ts).
 - [ ] **M9.7 · P1** — Dependency graph
 - [ ] **M9.8 · P0** — Risk prioritization and migration backlog
 

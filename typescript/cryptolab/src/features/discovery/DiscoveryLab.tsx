@@ -1,4 +1,4 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { findings } from "../../data";
@@ -8,6 +8,7 @@ import { SourceScanWalkthrough } from "./SourceScanWalkthrough";
 import { TlsDiscoveryWalkthrough } from "./TlsDiscoveryWalkthrough";
 import { DependencyWalkthrough } from "./DependencyWalkthrough";
 import { EvidenceConfidence } from "./EvidenceConfidence";
+import { CbomInspector } from "./CbomInspector";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -49,9 +50,9 @@ export function DiscoveryLab() {
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
-          <button className="ghost">
-            Export CycloneDX <ChevronDown size={14} />
-          </button>
+          <a className="ghost" href="#cbom-inspector">
+            Inspect CycloneDX
+          </a>
         </div>
         <div className="table-head">
           <span>FINDING</span>
@@ -96,6 +97,7 @@ export function DiscoveryLab() {
       <TlsDiscoveryWalkthrough />
       <DependencyWalkthrough />
       <EvidenceConfidence />
+      <CbomInspector />
     </LabShell>
   );
 }

@@ -22,4 +22,4 @@ The supporting exercises explain how each evidence type was obtained. [Source sc
 
 ## Next step
 
-Human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) generates and inspects a CycloneDX CBOM from synthetic inventory records.
+Human review approved December 8, 2026. Continue with [Generate and inspect a CycloneDX CBOM](GENERATE-AND-INSPECT-CBOM.md) to see how this evidence is recorded in an export.
