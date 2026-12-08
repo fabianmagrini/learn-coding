@@ -23,3 +23,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Shor order-finding demonstration](SHOR-ORDER-FINDING.md)
 - [Grover search demonstration](GROVER-SEARCH.md)
 - [Symmetric and asymmetric quantum impact](QUANTUM-CRYPTOGRAPHIC-IMPACT.md)
+- [Harvest-now-decrypt-later timeline](HARVEST-NOW-DECRYPT-LATER.md)

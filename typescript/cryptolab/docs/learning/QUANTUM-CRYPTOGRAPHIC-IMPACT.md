@@ -26,4 +26,4 @@ Open **Threat Simulator → Compare symmetric and asymmetric impact**. Predict w
 
 ## Next step
 
-Sources checked and human review approved December 8, 2026. Continue with the [harvest-now-decrypt-later timeline](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) to connect the exposure of recorded traffic with confidentiality lifetimes.
+Sources checked and human review approved December 8, 2026. Continue with the [harvest-now-decrypt-later timeline](HARVEST-NOW-DECRYPT-LATER.md) to connect the exposure of recorded traffic with confidentiality lifetimes.

@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M6.5 — Harvest-now-decrypt-later timeline
+**Next item:** M6.6 — Mosca inequality calculator
 
-**Outcome:** A learner can explain why a later migration may leave previously recorded traffic exposed while its contents still require confidentiality.
+**Outcome:** A learner can compare confidentiality lifetime and migration lead time with a hypothetical threat horizon and interpret the planning margin.
 
 **Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
@@ -166,7 +166,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M6.2 · P1** — Small Shor demonstration. Human review approved. Evidence: [toy Shor demonstration](../src/features/guided/ShorDemonstration.tsx), [worked guide](learning/SHOR-ORDER-FINDING.md), and [browser coverage](../e2e/shor-demonstration.spec.ts).
 - [x] **M6.3 · P1** — Small Grover demonstration. Human review approved. Evidence: [toy demonstration](../src/features/guided/GroverDemonstration.tsx), [amplitude tests](../src/domain/groverToy.test.ts), [worked guide](learning/GROVER-SEARCH.md), and [browser coverage](../e2e/grover-demonstration.spec.ts).
 - [x] **M6.4 · P0** — Symmetric versus asymmetric impact. Human review approved. Evidence: [migration check](../src/features/guided/QuantumImpactComparison.tsx), [learner guide](learning/QUANTUM-CRYPTOGRAPHIC-IMPACT.md), and [browser coverage](../e2e/quantum-impact.spec.ts).
-- [ ] **M6.5 · P0** — Harvest-now-decrypt-later timeline
+- [x] **M6.5 · P0** — Harvest-now-decrypt-later timeline. Human review approved. Evidence: [interactive timeline](../src/features/guided/HarvestTimeline.tsx), [boundary tests](../src/domain/confidentialityTimeline.test.ts), [learner guide](learning/HARVEST-NOW-DECRYPT-LATER.md), and [browser coverage](../e2e/harvest-timeline.spec.ts).
 - [ ] **M6.6 · P0** — Mosca inequality calculator
 - [ ] **M6.7 · P0** — Data-lifetime risk exercise
 - [ ] **M6.8 · P0** — “What this simulation does not prove” module
