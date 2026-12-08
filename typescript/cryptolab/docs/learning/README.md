@@ -38,3 +38,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Prioritize a cryptographic migration backlog](PRIORITIZE-CRYPTOGRAPHIC-MIGRATION.md)
 - [Verify AI draft claims](VERIFY-AI-DRAFT-CLAIMS.md)
 - [Deterministic evidence tools](DETERMINISTIC-EVIDENCE-TOOLS.md)
+- [Weakened-cipher investigation](WEAKENED-CIPHER-INVESTIGATION.md)

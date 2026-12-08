@@ -21,6 +21,7 @@ import { AlgorithmAdvisory } from "./AlgorithmAdvisory";
 
 import { DraftEvidenceReview } from "./DraftEvidenceReview";
 import { DeterministicLookup } from "./DeterministicLookup";
+import { WeakenedCipherInvestigation } from "./WeakenedCipherInvestigation";
 
 const description: Record<string, string> = {
   hybrid: "Combine classical and post-quantum assumptions during migration.",
@@ -68,6 +69,7 @@ export function GuidedLab({ id }: { id: string }) {
         <>
           <DraftEvidenceReview />
           <DeterministicLookup />
+          <WeakenedCipherInvestigation />
         </>
       )}
     </LabShell>

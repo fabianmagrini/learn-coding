@@ -21,4 +21,4 @@ The tool validates the reference before looking it up. Results use a status fiel
 
 ## Next step
 
-Human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) applies evidence review to an educational investigation.
+Human review approved December 8, 2026. Continue with the [weakened-cipher investigation](WEAKENED-CIPHER-INVESTIGATION.md) to use a deterministic check when reviewing a remediation proposal.
