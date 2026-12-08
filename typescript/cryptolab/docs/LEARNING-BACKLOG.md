@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M7 — Benchmarking and protocol impact
+**Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M7.8 — Benchmark interpretation guide
+**Next item:** M6.1 — Quantum-computing primer
 
-**Outcome:** A learner can interpret and report a local benchmark comparison with its conditions and limits.
+**Outcome:** A learner can explain what a qubit measurement reveals and why interference matters to quantum algorithms.
 
-**Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
+**Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -172,7 +172,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [ ] **M6.8 · P0** — “What this simulation does not prove” module
 - [ ] **M6.9 · P1** — Unexpected algorithm advisory scenario
 
-## M7 — Benchmarking and protocol impact
+## M7 — Benchmarking and protocol impact (complete)
 
 **Goal:** Teach cryptographic selection as an engineering trade-off.
 
@@ -183,7 +183,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M7.5 · P1** — TLS, JWT, HTTP-header, and certificate-chain impact. Human review approved. Evidence: [protocol budget comparison](../src/features/benchmarking/ProtocolBudget.tsx), [encoding tests](../src/domain/protocolBudget.test.ts), and [browser coverage](../e2e/protocol-budget.spec.ts).
 - [x] **M7.6 · P1** — Throughput and concurrency. Human review approved. Evidence: [comparison UI](../src/features/benchmarking/ThroughputExperiment.tsx), [timing and concurrency tests](../src/domain/throughput.test.ts), and [browser coverage](../e2e/digest-throughput.spec.ts).
 - [x] **M7.7 · P0** — Measured versus illustrative labels. Human review approved. Evidence: [benchmark provenance](../src/features/benchmarking/BenchmarkLab.tsx), [runtime guide](EXPERIMENT-RUNTIME.md#browser-benchmarking), and [browser coverage](../e2e/benchmark-provenance.spec.ts).
-- [ ] **M7.8 · P1** — Benchmark interpretation guide
+- [x] **M7.8 · P1** — Benchmark interpretation guide. Human review approved. Evidence: [learner guide](learning/BENCHMARK-INTERPRETATION.md), [in-lab example](../src/features/benchmarking/BenchmarkInterpretation.tsx), and [browser coverage](../e2e/benchmark-interpretation.spec.ts).
 
 ## M8 — Crypto-agility learning path (complete)
 

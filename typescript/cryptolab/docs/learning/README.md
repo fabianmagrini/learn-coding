@@ -18,3 +18,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 ## Available guides
 
 - [ML-KEM-768 lesson guide](ML-KEM-768.md)
+- [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)

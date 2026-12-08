@@ -4,6 +4,7 @@ import { LabShell, Pill } from "../../components/LabUi";
 import { ProvenanceLabel } from "../../components/LearningUi";
 import { signatureData } from "../../data";
 import { ArtifactWorkload } from "./ArtifactWorkload";
+import { BenchmarkInterpretation } from "./BenchmarkInterpretation";
 import { ProtocolBudget } from "./ProtocolBudget";
 import { ThroughputExperiment } from "./ThroughputExperiment";
 import {
@@ -240,6 +241,7 @@ export function BenchmarkLab() {
       </div>
       <ArtifactWorkload />
       <ProtocolBudget />
+      <BenchmarkInterpretation />
     </LabShell>
   );
 }

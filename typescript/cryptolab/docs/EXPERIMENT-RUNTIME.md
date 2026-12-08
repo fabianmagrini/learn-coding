@@ -30,6 +30,8 @@ AEAD and signature requests accept `{ "message": "synthetic text" }`. KEM accept
 
 ### Browser benchmarking
 
+Use the [benchmark interpretation guide](learning/BENCHMARK-INTERPRETATION.md) to compare runs, practice with a worked example, and report results with their conditions.
+
 Read the evidence labels before comparing numbers. **Measured** identifies elapsed times observed by Browser Web Crypto timing runs. **Derived** identifies calculations, including timing statistics, throughput rates, and byte totals. **Standard-defined** identifies the fixed signature lengths taken from the linked specifications. **Illustrative** identifies workload and protocol inputs chosen for practice. A derived protocol total changes with the assumed inputs. A new timing run produces new elapsed measurements while fixed signature lengths stay the same.
 
 The protocol budget comparison separates a TLS artifact subtotal from a signed JWT’s encoding and HTTP Authorization value. Certificate sizes, signatures, and HTTP limits are sample inputs. Use actual certificate chains, token profiles, and deployment limits when sizing a rollout.
