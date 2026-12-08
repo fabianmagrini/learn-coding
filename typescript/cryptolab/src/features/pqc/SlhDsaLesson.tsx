@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ExperimentLesson } from "../../components/ExperimentLesson";
 import { slhDsaLesson } from "../../learning/slhDsaLesson";
 import { runSlhDsa } from "./slhDsaExperiment";
@@ -23,10 +24,15 @@ async function inspect() {
 }
 
 export function SlhDsaLesson() {
-  const [open, setOpen] = useState(false);
+  const anchor = "slh-dsa-lesson";
+  const { hash } = useLocation();
+  const linked = hash === `#${anchor}`;
+  const [open, setOpen] = useState(linked);
   return (
     <details
       className="panel"
+      id={anchor}
+      open={linked || undefined}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary>Open guided SLH-DSA lesson</summary>

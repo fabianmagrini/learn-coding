@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ExperimentLesson } from "../../components/ExperimentLesson";
 import {
   mlDsa44Lesson,
@@ -32,12 +33,17 @@ async function inspectSignature(parameter: MlDsaParameter) {
 }
 
 export function MlDsaLesson({ parameter }: { parameter: MlDsaParameter }) {
-  const [open, setOpen] = useState(false);
+  const anchor = `ml-dsa-${parameter}`;
+  const { hash } = useLocation();
+  const linked = hash === `#${anchor}`;
+  const [open, setOpen] = useState(linked);
   const lesson = lessons[parameter];
   const name = `ML-DSA-${parameter}`;
   return (
     <details
       className="panel"
+      id={anchor}
+      open={linked || undefined}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary>Open guided {name} lesson</summary>

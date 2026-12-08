@@ -20,4 +20,4 @@ Open **Overview → AI and discovery learning path**. Each exercise uses synthet
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) adds a searchable algorithm catalogue.
+Human review approved December 9, 2026. The [algorithm catalogue](ALGORITHM-CATALOGUE.md) lets you find the lesson for a primitive mentioned in discovery evidence.

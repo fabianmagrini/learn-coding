@@ -244,7 +244,11 @@ export function ClassicalLab() {
           }}
         />
       </details>
-      <details className="panel">
+      <details
+        className="panel"
+        id="hmac-lesson"
+        open={hash === "#hmac-lesson" || undefined}
+      >
         <summary>Open guided HMAC lesson</summary>
         <ExperimentLesson
           lesson={hmacLesson}
@@ -354,7 +358,11 @@ export function ClassicalLab() {
           }}
         />
       </details>
-      <details className="panel">
+      <details
+        className="panel"
+        id="rsa-lesson"
+        open={hash === "#rsa-lesson" || undefined}
+      >
         <summary>Open guided RSA lesson</summary>
         <ExperimentLesson
           lesson={rsaLesson}

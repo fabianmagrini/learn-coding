@@ -229,6 +229,7 @@ export function PqcLab() {
       <SlhDsaLesson />
       <LessonShell
         lesson={mlKemLesson}
+        anchorId="ml-kem-lesson"
         sectionIndex={sectionIndex}
         completedSectionIds={progress.completedActivityIds}
         depth={depth}

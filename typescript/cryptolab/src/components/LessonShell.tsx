@@ -4,6 +4,7 @@ import { depthLevels, type Lesson } from "../learning/schema";
 
 type LessonShellProps = Readonly<{
   lesson: Lesson;
+  anchorId?: string;
   sectionIndex: number;
   completedSectionIds: readonly string[];
   depth: (typeof depthLevels)[number];
@@ -16,6 +17,7 @@ type LessonShellProps = Readonly<{
 
 export function LessonShell({
   lesson,
+  anchorId,
   sectionIndex,
   completedSectionIds,
   depth,
@@ -33,7 +35,7 @@ export function LessonShell({
   );
 
   return (
-    <section className="lesson" aria-labelledby={titleId}>
+    <section className="lesson" id={anchorId} aria-labelledby={titleId}>
       <header className="lesson-hero">
         <div>
           <span className="eyebrow">

@@ -10,6 +10,7 @@ import { useState } from "react";
 import { Pill } from "../../components/LabUi";
 import { labs } from "../../data";
 import { LearningPaths } from "./LearningPaths";
+import { AlgorithmCatalogue } from "./AlgorithmCatalogue";
 
 type OverviewProps = Readonly<{ onNavigate: (id: string) => void }>;
 
@@ -63,6 +64,9 @@ export function Overview({ onNavigate }: OverviewProps) {
               {storm ? "Close scenario" : "Launch crypto storm"}
             </button>
           </div>
+          <p className="hybrid-refresher-links">
+            <a href="#algorithm-catalogue">Browse the algorithm catalogue</a>
+          </p>
         </div>
         <div className="orbit" aria-label="Crypto-agility illustration">
           <div className="orbit-ring ring-a" />
@@ -105,6 +109,7 @@ export function Overview({ onNavigate }: OverviewProps) {
         </section>
       )}
       <LearningPaths />
+      <AlgorithmCatalogue />
       <div className="metrics">
         <Metric label="Algorithms" value="12" delta="7 classical · 5 PQC" />
         <Metric label="Experiments" value="24" delta="3 completed this week" />
