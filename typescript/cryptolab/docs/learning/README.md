@@ -25,3 +25,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Symmetric and asymmetric quantum impact](QUANTUM-CRYPTOGRAPHIC-IMPACT.md)
 - [Harvest-now-decrypt-later timeline](HARVEST-NOW-DECRYPT-LATER.md)
 - [Mosca inequality calculator](MOSCA-INEQUALITY.md)
+- [Data-lifetime risk exercise](DATA-LIFETIME-RISK.md)

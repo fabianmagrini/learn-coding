@@ -30,4 +30,4 @@ Run all three examples. In the third, increase migration lead time from three to
 
 ## Next step
 
-Source checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) compares data classes with different confidentiality lifetimes.
+Source checked and human review approved December 8, 2026. The [data-lifetime risk exercise](DATA-LIFETIME-RISK.md) compares data classes with different confidentiality lifetimes.
