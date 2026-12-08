@@ -26,4 +26,4 @@ For the first iteration, the oracle produces amplitudes 0.5, 0.5, 0.5, and −0.
 
 Source checked and human review approved December 8, 2026. [Lov K. Grover, *A fast quantum mechanical algorithm for database search*](https://arxiv.org/abs/quant-ph/9605043)
 
-The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) compares symmetric and asymmetric impact.
+Continue with the [symmetric and asymmetric impact exercise](QUANTUM-CRYPTOGRAPHIC-IMPACT.md) to apply the search model to a synthetic service.
