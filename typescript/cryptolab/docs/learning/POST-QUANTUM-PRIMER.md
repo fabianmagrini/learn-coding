@@ -38,4 +38,4 @@ If you are reading offline, use the fictional service to write one inventory ent
 
 ## Continue
 
-References checked and human review approved December 9, 2026. Start the [ML-KEM-768 guide](ML-KEM-768.md) to trace public artifacts and protected material through one exchange.
+References checked and human review approved December 9, 2026. Start the [ML-KEM-768 walkthrough](ML-KEM-WALKTHROUGH.md) to trace an exchange and inspect the output of a real run.
