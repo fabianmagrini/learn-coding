@@ -95,6 +95,37 @@ const securitySteps = [
   },
 ] as const;
 
+const architectSteps = [
+  {
+    title: "Turn discovery evidence into a migration backlog",
+    href: "/labs/discovery#discovery-migration-backlog",
+    minutes: 5,
+    outcome:
+      "Rank confirmed work and assign unresolved findings a verification owner.",
+  },
+  {
+    title: "Review protocol byte budgets",
+    href: "/labs/benchmark#protocol-budget",
+    minutes: 10,
+    outcome:
+      "Compare modeled TLS and token costs and identify which deployment limits to verify.",
+  },
+  {
+    title: "Design a staged hybrid rollout",
+    href: "/labs/hybrid#hybrid-migration",
+    minutes: 10,
+    outcome:
+      "Use compatibility and recovery checks to decide when to advance a cohort.",
+  },
+  {
+    title: "Record an architecture decision after a migration incident",
+    href: "/labs/agility#crypto-storm",
+    minutes: 10,
+    outcome:
+      "Complete the advisory scenario and assemble a decision record with a follow-up owner and revisit condition.",
+  },
+] as const;
+
 const paths = [
   {
     id: "beginner-path",
@@ -116,6 +147,13 @@ const paths = [
     description:
       "For security reviewers who want to turn scoped evidence into a defensible remediation decision.",
     steps: securitySteps,
+  },
+  {
+    id: "enterprise-architect-path",
+    title: "Enterprise-architect learning path",
+    description:
+      "For architects planning a migration across services, partners, and deployment constraints.",
+    steps: architectSteps,
   },
 ] as const;
 

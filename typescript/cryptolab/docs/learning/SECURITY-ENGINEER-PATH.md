@@ -19,4 +19,4 @@ Open **Overview → Security-engineer learning path**. Each exercise practices a
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) builds a path for enterprise architects.
+Human review approved December 9, 2026. Continue with the [enterprise-architect path](ENTERPRISE-ARCHITECT-PATH.md) to connect service-level decisions to a migration plan.

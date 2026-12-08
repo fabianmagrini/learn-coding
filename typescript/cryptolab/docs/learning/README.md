@@ -47,3 +47,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Beginner learning path](BEGINNER-PATH.md)
 - [Software-engineer learning path](SOFTWARE-ENGINEER-PATH.md)
 - [Security-engineer learning path](SECURITY-ENGINEER-PATH.md)
+- [Enterprise-architect learning path](ENTERPRISE-ARCHITECT-PATH.md)
