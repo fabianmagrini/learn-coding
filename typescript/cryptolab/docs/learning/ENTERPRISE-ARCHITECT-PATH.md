@@ -19,4 +19,4 @@ Open **Overview → Enterprise-architect learning path**. Work through the four 
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) builds a path focused on post-quantum migration.
+Human review approved December 9, 2026. Continue with the [post-quantum migration path](POST-QUANTUM-MIGRATION-PATH.md) to examine timing, hybrid compatibility, and recovery in more detail.

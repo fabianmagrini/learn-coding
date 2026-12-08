@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M11 — Learning paths, navigation, and glossary
 
-**Next item:** M11.5 — Post-quantum migration path
+**Next item:** M11.6 — AI and discovery path
 
-**Outcome:** A learner can connect quantum threat timing and key establishment to hybrid compatibility and recovery.
+**Outcome:** A learner can trace a finding from source evidence through CBOM inspection and AI-assisted review to a verified, authorized decision.
 
 **Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
 
@@ -232,7 +232,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M11.2 · P1** — Software-engineer path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/SOFTWARE-ENGINEER-PATH.md), and [browser coverage](../e2e/software-engineer-path.spec.ts).
 - [x] **M11.3 · P1** — Security-engineer path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/SECURITY-ENGINEER-PATH.md), and [browser coverage](../e2e/security-engineer-path.spec.ts).
 - [x] **M11.4 · P1** — Enterprise-architect path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/ENTERPRISE-ARCHITECT-PATH.md), and [browser coverage](../e2e/enterprise-architect-path.spec.ts).
-- [ ] **M11.5 · P0** — Post-quantum migration path
+- [x] **M11.5 · P0** — Post-quantum migration path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/POST-QUANTUM-MIGRATION-PATH.md), and [browser coverage](../e2e/post-quantum-migration-path.spec.ts).
 - [ ] **M11.6 · P1** — AI and discovery path
 - [ ] **M11.7 · P0** — Searchable algorithm catalogue
 - [ ] **M11.8 · P0** — Searchable, keyboard-accessible glossary

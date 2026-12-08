@@ -126,6 +126,44 @@ const architectSteps = [
   },
 ] as const;
 
+const migrationSteps = [
+  {
+    title: "Estimate a migration planning margin",
+    href: "/labs/threat#mosca-calculator",
+    minutes: 5,
+    outcome:
+      "Compare data lifetime and migration lead time with a hypothetical threat horizon.",
+  },
+  {
+    title: "Follow an ML-KEM key establishment",
+    href: "/labs/pqc",
+    minutes: mlKemLesson.estimatedMinutes,
+    outcome:
+      "Inspect public artifacts and distinguish shared key material from peer authentication.",
+  },
+  {
+    title: "Trace a hybrid TLS handshake",
+    href: "/labs/hybrid#hybrid-tls",
+    minutes: 10,
+    outcome:
+      "Identify how the hybrid key share, certificate authentication, and handshake checks fit together.",
+  },
+  {
+    title: "Check classical and hybrid peer compatibility",
+    href: "/labs/hybrid#hybrid-compatibility",
+    minutes: 10,
+    outcome:
+      "Compare a hybrid requirement with a policy that permits classical fallback.",
+  },
+  {
+    title: "Recover after a format migration fails",
+    href: "/labs/agility#migration-recovery",
+    minutes: 10,
+    outcome:
+      "Restore authorized reads and retest recent records before resuming writes.",
+  },
+] as const;
+
 const paths = [
   {
     id: "beginner-path",
@@ -154,6 +192,13 @@ const paths = [
     description:
       "For architects planning a migration across services, partners, and deployment constraints.",
     steps: architectSteps,
+  },
+  {
+    id: "post-quantum-migration-path",
+    title: "Post-quantum migration learning path",
+    description:
+      "For learners who know the basics of public and symmetric keys and want to plan a hybrid transition.",
+    steps: migrationSteps,
   },
 ] as const;
 
