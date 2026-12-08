@@ -20,3 +20,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [ML-KEM-768 lesson guide](ML-KEM-768.md)
 - [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)
 - [Quantum computing primer](QUANTUM-COMPUTING-PRIMER.md)
+- [Shor order-finding demonstration](SHOR-ORDER-FINDING.md)

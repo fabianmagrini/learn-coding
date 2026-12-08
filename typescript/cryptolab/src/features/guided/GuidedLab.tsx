@@ -12,6 +12,7 @@ import { HybridTlsWalkthrough } from "./HybridTlsWalkthrough";
 import { HandshakeSize } from "./HandshakeSize";
 import { HybridMigration } from "./HybridMigration";
 import { QuantumPrimer } from "./QuantumPrimer";
+import { ShorDemonstration } from "./ShorDemonstration";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -61,7 +62,10 @@ export function GuidedLab({ id }: { id: string }) {
           <HybridMigration />
         </>
       ) : id === "threat" ? (
-        <QuantumPrimer />
+        <>
+          <QuantumPrimer />
+          <ShorDemonstration />
+        </>
       ) : (
         <div className="generic-grid">
           <section className="panel">

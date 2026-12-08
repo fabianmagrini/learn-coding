@@ -29,4 +29,4 @@ In the third circuit, the second gate receives either the measured state 0 or th
 ## References and next step
 
 - IBM’s course covers amplitudes, computational-basis measurements, and the Hadamard gate. Source checked and human review approved December 8, 2026. [IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information)
-- Next in the [learning backlog](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) is the small Shor demonstration, which will connect quantum interference to a specific computational problem.
+- Continue with the [small Shor demonstration](SHOR-ORDER-FINDING.md) to distinguish the quantum task of finding an order from the classical step that uses it.
