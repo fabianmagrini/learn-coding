@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M9 — Discovery and CBOM learning path
+**Active learner milestone:** M10 — AI-assisted remediation path
 
-**Next item:** M9.8 — Risk prioritization and migration backlog
+**Next item:** M10.1 — Verified result versus hypothesis
 
-**Outcome:** A learner can turn scoped inventory evidence into a prioritized migration backlog and describe what needs verification first.
+**Outcome:** A learner can check a simulated AI draft against structured evidence and preserve the scope of a verified result.
 
-**Prior milestone:** M6 — Quantum threat learning path is complete and approved.
+**Prior milestone:** M9 — Discovery and CBOM learning path is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -198,7 +198,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M8.7 · P0** — Second Crypto Storm exercise. Human content review approved. Evidence: [synthetic advisory capstone](../src/features/agility/CryptoStorm.tsx) and [browser coverage](../e2e/crypto-storm.spec.ts).
 - [x] **M8.8 · P1** — Architecture decision and migration retrospective. Human content review approved. Evidence: [downloadable decision record](../src/features/agility/MigrationRetrospective.tsx) and [browser coverage](../e2e/crypto-storm.spec.ts).
 
-## M9 — Discovery and CBOM learning path
+## M9 — Discovery and CBOM learning path (complete)
 
 **Goal:** Teach how organizations discover and manage their cryptographic estate.
 
@@ -209,7 +209,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M9.5 · P0** — Evidence confidence and false positives. Human review approved. Evidence: [review exercise](../src/features/discovery/EvidenceConfidence.tsx), [learner guide](learning/DISCOVERY-EVIDENCE-CONFIDENCE.md), and [browser coverage](../e2e/evidence-confidence.spec.ts).
 - [x] **M9.6 · P0** — CycloneDX CBOM generation and inspector. Human review approved. Evidence: [inspector](../src/features/discovery/CbomInspector.tsx), [mapping tests](../src/domain/cbom.test.ts), [learner guide](learning/GENERATE-AND-INSPECT-CBOM.md), and [download coverage](../e2e/cbom-inspector.spec.ts).
 - [x] **M9.7 · P1** — Dependency graph. Human review approved. Evidence: [interactive graph](../src/features/discovery/DependencyGraph.tsx), [existing path tests](../src/domain/dependencyPath.test.ts), [learner guide](learning/CRYPTOGRAPHIC-DEPENDENCY-GRAPH.md), and [browser coverage](../e2e/dependency-graph.spec.ts).
-- [ ] **M9.8 · P0** — Risk prioritization and migration backlog
+- [x] **M9.8 · P0** — Risk prioritization and migration backlog. Human review approved. Evidence: [backlog exercise](../src/features/discovery/MigrationBacklog.tsx), [ranking tests](../src/domain/migrationBacklog.test.ts), [learner guide](learning/PRIORITIZE-CRYPTOGRAPHIC-MIGRATION.md), and [browser and export coverage](../e2e/migration-backlog.spec.ts).
 
 ## M10 — AI-assisted remediation path
 

@@ -10,6 +10,7 @@ import { DependencyWalkthrough } from "./DependencyWalkthrough";
 import { EvidenceConfidence } from "./EvidenceConfidence";
 import { CbomInspector } from "./CbomInspector";
 import { DependencyGraph } from "./DependencyGraph";
+import { MigrationBacklog } from "./MigrationBacklog";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -100,6 +101,7 @@ export function DiscoveryLab() {
       <EvidenceConfidence />
       <CbomInspector />
       <DependencyGraph />
+      <MigrationBacklog />
     </LabShell>
   );
 }

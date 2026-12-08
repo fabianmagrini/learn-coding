@@ -19,4 +19,4 @@ The text summary gives the same direct and transitive relationships without requ
 
 ## Next step
 
-Human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) uses dependency and inventory evidence to prioritize migration work.
+Human review approved December 8, 2026. Continue with the [migration backlog exercise](PRIORITIZE-CRYPTOGRAPHIC-MIGRATION.md) to decide what to verify and what to prioritize.
