@@ -2,13 +2,15 @@
 
 An interactive post-quantum cryptography and crypto-agility learning playground.
 
+[Start here](docs/learning/START-HERE.md) to choose a learning path or try a short worked example without running the application.
+
 CryptoLab is also an architecture learning example: it uses deep feature and service modules, explicit trust boundaries, executable dependency rules, and layered tests. See [Engineering Standards](docs/ENGINEERING-STANDARDS.md).
 
 ## Run locally
 
 ### Prerequisites
 
-- Node.js `20.19+` or `22.12+` (Node.js 22 LTS or newer is recommended)
+- Node.js 22.13 or newer on the 22.x line, or a newer LTS line. The API uses built-in `node:sqlite`. [Node.js SQLite documentation](https://nodejs.org/api/sqlite.html)
 - npm 10 or newer
 
 The experiment service uses Node.js Crypto for classical algorithms and Noble Post-Quantum for ML-KEM-768. A future Node-native ML-KEM or ML-DSA provider would require Node.js 24.
@@ -70,6 +72,6 @@ Read [Architecture](docs/ARCHITECTURE.md), [Engineering Standards](docs/ENGINEER
 
 The API and evidence model are documented in [Experiment Runtime](docs/EXPERIMENT-RUNTIME.md).
 
-Educational work is planned and tracked in the [Learning Backlog](docs/LEARNING-BACKLOG.md). The active milestone is the gold-standard ML-KEM-768 lesson. Before contributing learning content, read the [lesson authoring guide](docs/CONTRIBUTING-LESSONS.md) and the [agent instructions](AGENTS.md).
+Educational work is planned and tracked in the [Learning Backlog](docs/LEARNING-BACKLOG.md). See the backlog’s Current focus for the active milestone. Before contributing learning content, read the [lesson authoring guide](docs/CONTRIBUTING-LESSONS.md) and the [agent instructions](AGENTS.md).
 
 The first complete guided journey is the [ML-KEM-768 lesson](docs/learning/ML-KEM-768.md), available interactively at `/labs/pqc`.

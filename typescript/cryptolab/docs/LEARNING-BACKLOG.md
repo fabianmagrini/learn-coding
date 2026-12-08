@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M12.1 — Start here guide
+**Next item:** M12.2 — Cryptography fundamentals
 
-**Outcome:** A first-time reader can choose a path and complete a short orientation with or without running the app.
+**Outcome:** A learner can select a primitive for a security objective and explain what its evidence establishes.
 
 **Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
@@ -242,7 +242,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Keep the learning journey useful without running the application.
 
-- [ ] **M12.1 · P0** — `START-HERE.md`
+- [x] **M12.1 · P0** — `START-HERE.md`. Human review approved. Evidence: [start guide](learning/START-HERE.md), [README entry point](../README.md), and [learning guide index](learning/README.md).
 - [ ] **M12.2 · P0** — `CRYPTOGRAPHY-FUNDAMENTALS.md`
 - [ ] **M12.3 · P0** — `POST-QUANTUM-PRIMER.md`
 - [ ] **M12.4 · P0** — `ML-KEM-WALKTHROUGH.md`

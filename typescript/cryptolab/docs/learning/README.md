@@ -1,6 +1,6 @@
 # CryptoLab learning guides
 
-This directory will hold long-form guides that remain useful without running the application. Their delivery is tracked in milestone M12 of the [learning backlog](../LEARNING-BACKLOG.md).
+These guides remain useful without running the application. [Start here](START-HERE.md) to choose a path or try a first worked example. Written guide delivery is tracked in M12 of the [learning backlog](../LEARNING-BACKLOG.md).
 
 Each guide includes, in order:
 

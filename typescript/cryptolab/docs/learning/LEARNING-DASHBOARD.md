@@ -8,4 +8,4 @@ Open **Overview → Open the learning dashboard** to find bookmarked paths and r
 
 Bookmarks and lesson progress use separate local browser records. The dashboard reads the same saved progress used by the lessons. The one-off exercises with session-only interactions do not contribute to completion counts.
 
-Human review approved December 9, 2026. Continue with the [written guide backlog](../LEARNING-BACKLOG.md#m12--written-learning-guides) for learning material you can use offline.
+Human review approved December 9, 2026. Continue with [Start here](START-HERE.md) for an offline orientation and links to the written guides.
