@@ -47,4 +47,4 @@ References checked and human review approved December 9, 2026.
 - [NIST FIPS 203, ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
 - [RFC 5869, HKDF](https://www.rfc-editor.org/rfc/rfc5869.html)
 
-Continue with the [post-quantum migration path](POST-QUANTUM-MIGRATION-PATH.md) or consult the [written guide backlog](../LEARNING-BACKLOG.md#m12--written-learning-guides) for the upcoming post-quantum primer.
+Continue with the [post-quantum primer](POST-QUANTUM-PRIMER.md) to map public-key roles to post-quantum standards.

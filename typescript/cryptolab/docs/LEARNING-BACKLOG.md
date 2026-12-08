@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M12.3 — Post-quantum primer
+**Next item:** M12.4 — ML-KEM walkthrough
 
-**Outcome:** A learner can identify quantum-vulnerable public-key roles and match them to post-quantum primitives and protocol checks.
+**Outcome:** A learner can trace an ML-KEM exchange, run the provider, and interpret public evidence without drawing conclusions about exposed secrets or peer identity.
 
 **Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
@@ -244,7 +244,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M12.1 · P0** — `START-HERE.md`. Human review approved. Evidence: [start guide](learning/START-HERE.md), [README entry point](../README.md), and [learning guide index](learning/README.md).
 - [x] **M12.2 · P0** — `CRYPTOGRAPHY-FUNDAMENTALS.md`. Human review approved. Evidence: [fundamentals guide](learning/CRYPTOGRAPHY-FUNDAMENTALS.md), [HMAC known-answer test](../src/domain/hmac.test.ts), and [guide index](learning/README.md).
-- [ ] **M12.3 · P0** — `POST-QUANTUM-PRIMER.md`
+- [x] **M12.3 · P0** — `POST-QUANTUM-PRIMER.md`. Human review approved. Evidence: [post-quantum primer](learning/POST-QUANTUM-PRIMER.md), [standards and worked scenario](learning/POST-QUANTUM-PRIMER.md#match-the-standard-to-the-role), and [guide index](learning/README.md).
 - [ ] **M12.4 · P0** — `ML-KEM-WALKTHROUGH.md`
 - [ ] **M12.5 · P1** — `HYBRID-MIGRATION.md`
 - [ ] **M12.6 · P1** — `CRYPTO-AGILITY.md`
