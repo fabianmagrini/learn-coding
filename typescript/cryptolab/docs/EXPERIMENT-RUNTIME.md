@@ -30,6 +30,8 @@ AEAD and signature requests accept `{ "message": "synthetic text" }`. KEM accept
 
 ### Browser benchmarking
 
+Each successful run displays its provider, algorithm, timer, UTC start timestamp, browser-reported user agent and logical processor count, and page visibility at the start and end. Browser-reported values may be reduced. Visibility samples describe the endpoints of the run. Results and metadata stay in page memory and clear on reload.
+
 The timing summary reports the median, P75, and P95 in milliseconds per batch. The median averages the two central values for an even sample count. Each percentile uses the observed value at rank `ceil(p × sample count)` in ascending order. For eight samples P75 is the sixth value and P95 is the maximum. Treat these as summaries of this run rather than estimates of production tail latency.
 
 In **Benchmarking → Repeat a SHA-256 benchmark**, run the same fixed workload twice. Each run hashes a 256 KiB zero-filled buffer, discards three untimed warm-up operations, and records eight batch durations. Each batch awaits eight Web Crypto calls sequentially. Input allocation stays outside the timed interval. Compare local samples under similar conditions. Browser scheduling and timer resolution affect elapsed time. The signature chart contains fixed artifact sizes and stays independent of timing runs.

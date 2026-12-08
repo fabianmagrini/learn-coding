@@ -8,24 +8,44 @@ import {
   summarizeBatchDurations,
 } from "../../domain/benchmark";
 
+type BenchmarkRun = {
+  samples: number[];
+  startedAt: string;
+  userAgent: string;
+  logicalProcessors: number;
+  visibilityAtStart: DocumentVisibilityState;
+  visibilityAtEnd: DocumentVisibilityState;
+};
+
 export function BenchmarkLab() {
   const [running, setRunning] = useState(false);
-  const [samples, setSamples] = useState<number[]>([]);
+  const [result, setResult] = useState<BenchmarkRun>();
   const [failed, setFailed] = useState(false);
+  const samples = result?.samples ?? [];
   const summary = summarizeBatchDurations(samples);
 
   async function run() {
     setRunning(true);
-    setSamples([]);
+    setResult(undefined);
     setFailed(false);
     try {
       const input = new Uint8Array(digestMethod.bytes);
-      setSamples(
-        await runDigestBenchmark(
-          () => crypto.subtle.digest("SHA-256", input),
-          () => performance.now(),
-        ),
+      const startedAt = new Date().toISOString();
+      const userAgent = navigator.userAgent;
+      const logicalProcessors = navigator.hardwareConcurrency;
+      const visibilityAtStart = document.visibilityState;
+      const samples = await runDigestBenchmark(
+        () => crypto.subtle.digest("SHA-256", input),
+        () => performance.now(),
       );
+      setResult({
+        samples,
+        startedAt,
+        userAgent,
+        logicalProcessors,
+        visibilityAtStart,
+        visibilityAtEnd: document.visibilityState,
+      });
     } catch {
       setFailed(true);
     } finally {
@@ -71,6 +91,50 @@ export function BenchmarkLab() {
                 ? `${samples.length} measured batches complete.`
                 : "Ready to measure."}
         </p>
+        {result && (
+          <section aria-labelledby="benchmark-environment">
+            <h3 id="benchmark-environment">Provider and run environment</h3>
+            <dl style={{ overflowWrap: "anywhere" }}>
+              <div>
+                <dt>Provider</dt>
+                <dd>Browser Web Crypto (SubtleCrypto)</dd>
+              </div>
+              <div>
+                <dt>Operation</dt>
+                <dd>SHA-256 digest</dd>
+              </div>
+              <div>
+                <dt>Timer</dt>
+                <dd>performance.now()</dd>
+              </div>
+              <div>
+                <dt>Run started (UTC)</dt>
+                <dd>
+                  <time dateTime={result.startedAt}>{result.startedAt}</time>
+                </dd>
+              </div>
+              <div>
+                <dt>Browser-reported user agent</dt>
+                <dd>{result.userAgent || "Unavailable"}</dd>
+              </div>
+              <div>
+                <dt>Browser-reported logical processors</dt>
+                <dd>{result.logicalProcessors || "Unavailable"}</dd>
+              </div>
+              <div>
+                <dt>Page visibility at start and end</dt>
+                <dd>
+                  {result.visibilityAtStart} / {result.visibilityAtEnd}
+                </dd>
+              </div>
+            </dl>
+            <p>
+              The browser may report reduced environment values. These details
+              describe the local comparison conditions and stay with the result
+              in this page session.
+            </p>
+          </section>
+        )}
         {summary && (
           <section aria-labelledby="batch-summary">
             <h3 id="batch-summary">Batch timing summary</h3>

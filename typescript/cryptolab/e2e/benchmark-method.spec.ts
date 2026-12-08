@@ -16,6 +16,19 @@ test("repeats the fixed workload without changing signature lengths", async ({
       "8 measured batches complete.",
     );
     await expect(samples).toHaveCount(8);
+    const environment = benchmark.getByRole("region", {
+      name: "Provider and run environment",
+    });
+    await expect(environment).toContainText(
+      "Browser Web Crypto (SubtleCrypto)",
+    );
+    await expect(environment).toContainText(
+      await page.evaluate(() => navigator.userAgent),
+    );
+    await expect(environment.locator("time")).toHaveAttribute(
+      "datetime",
+      /^\d{4}-\d{2}-\d{2}T.+Z$/,
+    );
     const summary = benchmark.getByRole("region", {
       name: "Batch timing summary",
     });
