@@ -25,4 +25,4 @@ The file declares CycloneDX 1.7 and uses its cryptographic component fields. Exa
 
 ## Next step
 
-Reference checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) visualizes dependencies.
+Reference checked and human review approved December 8, 2026. Continue with the [dependency graph](CRYPTOGRAPHIC-DEPENDENCY-GRAPH.md) to see how services reach a shared provider in a separate synthetic package snapshot.

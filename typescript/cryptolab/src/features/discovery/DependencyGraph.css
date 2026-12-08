@@ -1,0 +1,72 @@
+.dependency-graph-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.dependency-graph-layout {
+  position: relative;
+  width: 786px;
+  height: 212px;
+}
+
+.dependency-graph-edge,
+.dependency-graph-horizontal,
+.dependency-graph-vertical {
+  pointer-events: none;
+}
+
+.dependency-graph-horizontal,
+.dependency-graph-vertical {
+  position: absolute;
+  color: #789e8b;
+}
+
+.dependency-graph-horizontal {
+  border-top: 1px solid currentColor;
+}
+
+.dependency-graph-vertical {
+  border-left: 1px solid currentColor;
+}
+
+.dependency-graph-arrow::after {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.dependency-graph-node {
+  position: absolute;
+  padding: 0.4rem;
+  border: 1px solid #537c6a;
+  border-radius: 0.35rem;
+  background: var(--panel);
+  color: #e9f1ed;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.dependency-graph-node[aria-pressed="true"] {
+  border: 2px solid var(--green);
+  background: #123527;
+  font-weight: 700;
+}
+
+.dependency-graph-node:focus-visible,
+.dependency-graph-scroll:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.dependency-graph-summary {
+  overflow-wrap: anywhere;
+}

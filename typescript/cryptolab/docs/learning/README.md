@@ -34,3 +34,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Transitive cryptographic dependencies](TRANSITIVE-CRYPTOGRAPHIC-DEPENDENCIES.md)
 - [Discovery evidence confidence](DISCOVERY-EVIDENCE-CONFIDENCE.md)
 - [Generate and inspect a CycloneDX CBOM](GENERATE-AND-INSPECT-CBOM.md)
+- [Cryptographic dependency graph](CRYPTOGRAPHIC-DEPENDENCY-GRAPH.md)

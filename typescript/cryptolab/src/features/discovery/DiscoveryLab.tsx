@@ -9,6 +9,7 @@ import { TlsDiscoveryWalkthrough } from "./TlsDiscoveryWalkthrough";
 import { DependencyWalkthrough } from "./DependencyWalkthrough";
 import { EvidenceConfidence } from "./EvidenceConfidence";
 import { CbomInspector } from "./CbomInspector";
+import { DependencyGraph } from "./DependencyGraph";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -98,6 +99,7 @@ export function DiscoveryLab() {
       <DependencyWalkthrough />
       <EvidenceConfidence />
       <CbomInspector />
+      <DependencyGraph />
     </LabShell>
   );
 }
