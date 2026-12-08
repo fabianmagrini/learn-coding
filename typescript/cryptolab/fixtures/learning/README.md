@@ -5,3 +5,5 @@ This directory contains deliberately synthetic, reusable inputs for lessons and 
 Allowed fixture categories include invented messages, public artifacts, malformed inputs, and tampered variants. Private keys and shared secrets must be generated ephemerally by the approved provider and must never be committed, logged, snapshotted, or persisted here.
 
 Every fixture must state its teaching purpose, use obviously fictional identities, and avoid values that could be mistaken for production measurements. A tampered fixture must retain its untampered source so learners can compare them.
+
+The [source-scan fixture](source-scan.js.txt) contrasts literal and configurable algorithm arguments with a comment and a plain string. Its parameters stand in for runtime values.

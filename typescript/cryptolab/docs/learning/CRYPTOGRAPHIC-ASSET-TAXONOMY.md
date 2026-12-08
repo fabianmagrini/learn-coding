@@ -23,4 +23,4 @@ The first four categories correspond to the **standard-defined** CycloneDX 1.7 c
 
 ## Next step
 
-Source checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) traces where algorithm evidence comes from in source code.
+Source checked and human review approved December 8, 2026. Continue with the [source-scanning walkthrough](CRYPTOGRAPHIC-SOURCE-SCAN.md) to trace algorithm evidence to a call site.

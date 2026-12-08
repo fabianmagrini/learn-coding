@@ -4,6 +4,7 @@ import { LabShell, Pill } from "../../components/LabUi";
 import { findings } from "../../data";
 import { filterFindings } from "../../domain/discovery";
 import { AssetTaxonomy } from "./AssetTaxonomy";
+import { SourceScanWalkthrough } from "./SourceScanWalkthrough";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -88,6 +89,7 @@ export function DiscoveryLab() {
         ))}
       </section>
       <AssetTaxonomy />
+      <SourceScanWalkthrough />
     </LabShell>
   );
 }
