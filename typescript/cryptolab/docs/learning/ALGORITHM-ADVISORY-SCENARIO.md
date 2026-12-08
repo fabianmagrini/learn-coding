@@ -25,4 +25,4 @@ Use the [Mosca comparison](MOSCA-INEQUALITY.md) to explain why the change in mar
 
 The joint guidance describes using cryptographic inventory, data criticality, and system dependencies to prioritize transition planning. Source checked and human review approved December 8, 2026. [CISA, NSA, and NIST, *Quantum-Readiness: Migration to Post-Quantum Cryptography*](https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf)
 
-Continue with **Discovery & CBOM** to connect inventory evidence to a broader migration roadmap.
+Continue with the [cryptographic asset taxonomy exercise](CRYPTOGRAPHIC-ASSET-TAXONOMY.md) in **Discovery & CBOM** to connect inventory evidence to a broader migration roadmap.

@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M9 — Discovery and CBOM learning path
 
-**Next item:** M9.1 — Cryptographic asset taxonomy
+**Next item:** M9.2 — Source-scanning walkthrough and hard-coded algorithm discovery
 
-**Outcome:** A learner can classify cryptographic assets and identify the evidence needed to inventory each type.
+**Outcome:** A learner can trace algorithm findings to source lines and distinguish direct evidence from unresolved configuration.
 
 **Prior milestone:** M6 — Quantum threat learning path is complete and approved.
 
@@ -202,7 +202,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Teach how organizations discover and manage their cryptographic estate.
 
-- [ ] **M9.1 · P0** — Cryptographic asset taxonomy
+- [x] **M9.1 · P0** — Cryptographic asset taxonomy. Human review approved. Evidence: [classification exercise](../src/features/discovery/AssetTaxonomy.tsx), [learner guide](learning/CRYPTOGRAPHIC-ASSET-TAXONOMY.md), and [browser coverage](../e2e/asset-taxonomy.spec.ts).
 - [ ] **M9.2 · P0** — Source-scanning walkthrough and hard-coded algorithm discovery
 - [ ] **M9.3 · P1** — Certificate and TLS discovery
 - [ ] **M9.4 · P1** — Transitive cryptographic dependencies

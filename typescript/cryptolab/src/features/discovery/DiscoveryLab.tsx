@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { findings } from "../../data";
 import { filterFindings } from "../../domain/discovery";
+import { AssetTaxonomy } from "./AssetTaxonomy";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -86,6 +87,7 @@ export function DiscoveryLab() {
           </div>
         ))}
       </section>
+      <AssetTaxonomy />
     </LabShell>
   );
 }

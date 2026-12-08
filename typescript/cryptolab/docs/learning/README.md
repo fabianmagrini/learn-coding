@@ -28,3 +28,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Data-lifetime risk exercise](DATA-LIFETIME-RISK.md)
 - [Quantum simulation limits](QUANTUM-SIMULATION-LIMITS.md)
 - [Unexpected algorithm advisory scenario](ALGORITHM-ADVISORY-SCENARIO.md)
+- [Cryptographic asset taxonomy](CRYPTOGRAPHIC-ASSET-TAXONOMY.md)
