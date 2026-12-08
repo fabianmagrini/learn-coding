@@ -20,4 +20,4 @@ Indirect prompt injection can arise when an assistant interprets instructions em
 
 ## Next step
 
-Reference checked and human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) reviews agent limitations across the full path.
+Reference checked and human review approved December 9, 2026. Continue with the [agent limitations knowledge check](AGENT-LIMITATIONS-CHECK.md) to review decisions across the full path.

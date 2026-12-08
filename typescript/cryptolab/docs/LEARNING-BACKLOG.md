@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M10 — AI-assisted remediation path
+**Active learner milestone:** M11 — Learning paths, navigation, and glossary
 
-**Next item:** M10.8 — Agent limitations knowledge check
+**Next item:** M11.1 — Beginner path
 
-**Outcome:** A learner can explain the limits of an AI draft, a deterministic lookup, an imported source, and a passing test run.
+**Outcome:** A new learner can find an ordered route from basic cryptographic primitives to their first post-quantum experiment.
 
-**Prior milestone:** M9 — Discovery and CBOM learning path is complete and approved.
+**Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -211,7 +211,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M9.7 · P1** — Dependency graph. Human review approved. Evidence: [interactive graph](../src/features/discovery/DependencyGraph.tsx), [existing path tests](../src/domain/dependencyPath.test.ts), [learner guide](learning/CRYPTOGRAPHIC-DEPENDENCY-GRAPH.md), and [browser coverage](../e2e/dependency-graph.spec.ts).
 - [x] **M9.8 · P0** — Risk prioritization and migration backlog. Human review approved. Evidence: [backlog exercise](../src/features/discovery/MigrationBacklog.tsx), [ranking tests](../src/domain/migrationBacklog.test.ts), [learner guide](learning/PRIORITIZE-CRYPTOGRAPHIC-MIGRATION.md), and [browser and export coverage](../e2e/migration-backlog.spec.ts).
 
-## M10 — AI-assisted remediation path
+## M10 — AI-assisted remediation path (complete)
 
 **Goal:** Teach governed AI use in cryptographic engineering.
 
@@ -222,7 +222,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M10.5 · P0** — Proposed changes, generated tests, and verification. Human review approved. Evidence: [proposal lab](../src/features/guided/VerifyTlsProposal.tsx), [verification tests](../src/domain/tlsProposalVerification.test.ts), [learner guide](learning/VERIFY-PROPOSED-CHANGES.md), and [browser coverage](../e2e/verify-tls-proposal.spec.ts).
 - [x] **M10.6 · P0** — Human approval gate and audit trail. Human review approved. Evidence: [approval workflow](../src/domain/tlsProposalWorkflow.ts), [transition tests](../src/domain/tlsProposalWorkflow.test.ts), [learner guide](learning/HUMAN-APPROVAL-AND-AUDIT.md), and [browser coverage](../e2e/tls-approval.spec.ts).
 - [x] **M10.7 · P0** — Prompt-injection and untrusted-source exercise. Human review approved. Evidence: [source review](../src/features/guided/UntrustedSourceReview.tsx), [boundary test](../src/domain/sourceEvidence.test.ts), [learner guide](learning/REVIEW-UNTRUSTED-SOURCES.md), and [browser coverage](../e2e/untrusted-source-review.spec.ts).
-- [ ] **M10.8 · P1** — Agent limitations knowledge check
+- [x] **M10.8 · P1** — Agent limitations knowledge check. Human review approved. Evidence: [knowledge check](../src/features/guided/AgentLimitationsCheck.tsx), [learner guide](learning/AGENT-LIMITATIONS-CHECK.md), and [browser coverage](../e2e/agent-limitations-check.spec.ts).
 
 ## M11 — Learning paths, navigation, and glossary
 

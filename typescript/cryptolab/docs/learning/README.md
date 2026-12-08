@@ -43,3 +43,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Verify proposed changes](VERIFY-PROPOSED-CHANGES.md)
 - [Human approval and audit trail](HUMAN-APPROVAL-AND-AUDIT.md)
 - [Review untrusted sources](REVIEW-UNTRUSTED-SOURCES.md)
+- [Agent limitations knowledge check](AGENT-LIMITATIONS-CHECK.md)
