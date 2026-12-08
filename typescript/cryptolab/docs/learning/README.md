@@ -24,3 +24,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Grover search demonstration](GROVER-SEARCH.md)
 - [Symmetric and asymmetric quantum impact](QUANTUM-CRYPTOGRAPHIC-IMPACT.md)
 - [Harvest-now-decrypt-later timeline](HARVEST-NOW-DECRYPT-LATER.md)
+- [Mosca inequality calculator](MOSCA-INEQUALITY.md)

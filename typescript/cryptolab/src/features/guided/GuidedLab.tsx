@@ -16,6 +16,7 @@ import { ShorDemonstration } from "./ShorDemonstration";
 import { GroverDemonstration } from "./GroverDemonstration";
 import { QuantumImpactComparison } from "./QuantumImpactComparison";
 import { HarvestTimeline } from "./HarvestTimeline";
+import { MoscaCalculator } from "./MoscaCalculator";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -71,6 +72,7 @@ export function GuidedLab({ id }: { id: string }) {
           <GroverDemonstration />
           <QuantumImpactComparison />
           <HarvestTimeline />
+          <MoscaCalculator />
         </>
       ) : (
         <div className="generic-grid">

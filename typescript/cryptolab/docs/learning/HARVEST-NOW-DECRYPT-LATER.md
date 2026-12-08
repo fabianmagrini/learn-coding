@@ -20,4 +20,4 @@ Open **Threat Simulator → Harvest now, decrypt later**. The **hypothetical** e
 
 ## Next step
 
-Source checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) adds migration lead time to the planning question.
+Source checked and human review approved December 8, 2026. The [Mosca inequality calculator](MOSCA-INEQUALITY.md) adds migration lead time to the planning question.

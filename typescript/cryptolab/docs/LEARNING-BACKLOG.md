@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M6.6 — Mosca inequality calculator
+**Next item:** M6.7 — Data-lifetime risk exercise
 
-**Outcome:** A learner can compare confidentiality lifetime and migration lead time with a hypothetical threat horizon and interpret the planning margin.
+**Outcome:** A learner can compare synthetic data classes and justify which migration needs attention first under changing threat assumptions.
 
 **Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
@@ -167,7 +167,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M6.3 · P1** — Small Grover demonstration. Human review approved. Evidence: [toy demonstration](../src/features/guided/GroverDemonstration.tsx), [amplitude tests](../src/domain/groverToy.test.ts), [worked guide](learning/GROVER-SEARCH.md), and [browser coverage](../e2e/grover-demonstration.spec.ts).
 - [x] **M6.4 · P0** — Symmetric versus asymmetric impact. Human review approved. Evidence: [migration check](../src/features/guided/QuantumImpactComparison.tsx), [learner guide](learning/QUANTUM-CRYPTOGRAPHIC-IMPACT.md), and [browser coverage](../e2e/quantum-impact.spec.ts).
 - [x] **M6.5 · P0** — Harvest-now-decrypt-later timeline. Human review approved. Evidence: [interactive timeline](../src/features/guided/HarvestTimeline.tsx), [boundary tests](../src/domain/confidentialityTimeline.test.ts), [learner guide](learning/HARVEST-NOW-DECRYPT-LATER.md), and [browser coverage](../e2e/harvest-timeline.spec.ts).
-- [ ] **M6.6 · P0** — Mosca inequality calculator
+- [x] **M6.6 · P0** — Mosca inequality calculator. Human review approved. Evidence: [calculator](../src/features/guided/MoscaCalculator.tsx), [arithmetic and input tests](../src/domain/moscaTiming.test.ts), [learner guide](learning/MOSCA-INEQUALITY.md), and [browser coverage](../e2e/mosca-calculator.spec.ts).
 - [ ] **M6.7 · P0** — Data-lifetime risk exercise
 - [ ] **M6.8 · P0** — “What this simulation does not prove” module
 - [ ] **M6.9 · P1** — Unexpected algorithm advisory scenario
