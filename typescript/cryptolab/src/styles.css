@@ -20,3 +20,5 @@
 .hybrid-compatibility-table caption,.hybrid-compatibility-table th,.hybrid-compatibility-table td{padding:clamp(.25rem,1vw,.75rem);text-align:left}
 .hybrid-compatibility-table th,.hybrid-compatibility-table td{border:1px solid var(--line);vertical-align:top}
 .profiles button.active strong{color:#d6e2dc}
+
+html{scroll-padding-top:5rem}

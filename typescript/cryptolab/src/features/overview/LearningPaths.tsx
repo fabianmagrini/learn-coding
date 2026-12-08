@@ -1,0 +1,106 @@
+import { aesGcmLesson } from "../../learning/aesGcmLesson";
+import { ecdsaLesson } from "../../learning/ecdsaLesson";
+import { hkdfLesson } from "../../learning/hkdfLesson";
+import { mlKemLesson } from "../../learning/mlKemLesson";
+import { sha256Lesson } from "../../learning/sha256Lesson";
+
+const beginnerSteps = [
+  {
+    title: "Hash a message with SHA-256",
+    href: "/labs/classical#sha-256-lesson",
+    minutes: sha256Lesson.estimatedMinutes,
+    outcome: "Compare digests for identical and edited messages.",
+  },
+  {
+    title: "Try authenticated encryption",
+    href: "/labs/classical#aes-gcm-lesson",
+    minutes: aesGcmLesson.estimatedMinutes,
+    outcome:
+      "Encrypt and recover a sample message, then see a modified record rejected.",
+  },
+  {
+    title: "Verify a digital signature",
+    href: "/labs/classical#ecdsa-lesson",
+    minutes: ecdsaLesson.estimatedMinutes,
+    outcome:
+      "Use a public key to verify a signature and compare what happens after an edit.",
+  },
+  {
+    title: "Establish a shared secret with ML-KEM",
+    href: "/labs/pqc",
+    minutes: mlKemLesson.estimatedMinutes,
+    outcome:
+      "Trace how two parties establish shared key material with a post-quantum mechanism.",
+  },
+] as const;
+
+const engineerSteps = [
+  {
+    title: "Separate derived keys with HKDF context",
+    href: "/labs/classical#hkdf-lesson",
+    minutes: hkdfLesson.estimatedMinutes,
+    outcome: "Compare how labels and salt affect derived outputs.",
+  },
+  {
+    title: "Bind derived keys to a handshake transcript",
+    href: "/labs/hybrid#transcript-binding",
+    minutes: 5,
+    outcome:
+      "Keep input material fixed and see how an edited or reordered transcript affects derived output.",
+  },
+  {
+    title: "Plan a migration that preserves existing readers",
+    href: "/labs/agility#format-migration",
+    minutes: 10,
+    outcome:
+      "Compare reader compatibility before the rollout, during dual-write, and after cutover.",
+  },
+  {
+    title: "Measure sequential and concurrent digest throughput",
+    href: "/labs/benchmark#digest-throughput",
+    minutes: 10,
+    outcome:
+      "Compare equal workloads and explain what a local throughput result can establish.",
+  },
+] as const;
+
+const paths = [
+  {
+    id: "beginner-path",
+    title: "Beginner learning path",
+    description:
+      "Start here if hashing, encryption, or signatures are new to you. Use the lab’s sample inputs and work through the lessons in order.",
+    steps: beginnerSteps,
+  },
+  {
+    id: "software-engineer-path",
+    title: "Software-engineer learning path",
+    description:
+      "For developers who know the basics and want to reason about implementation boundaries, compatibility, and measurement.",
+    steps: engineerSteps,
+  },
+] as const;
+
+export function LearningPaths() {
+  return paths.map(({ id, title, description, steps }) => (
+    <section
+      key={id}
+      className="panel lesson-stack hybrid-refresher-links"
+      aria-labelledby={id}
+    >
+      <h2 id={id}>{title}</h2>
+      <p>
+        About {steps.reduce((total, step) => total + step.minutes, 0)} minutes.{" "}
+        {description}
+      </p>
+      <ol>
+        {steps.map(({ title, href, minutes, outcome }) => (
+          <li key={href}>
+            <a href={href}>{title}</a> · {minutes} min
+            <p>{outcome}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ));
+}

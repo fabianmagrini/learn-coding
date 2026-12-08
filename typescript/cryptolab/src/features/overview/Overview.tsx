@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import { Pill } from "../../components/LabUi";
 import { labs } from "../../data";
-import { BeginnerPath } from "./BeginnerPath";
+import { LearningPaths } from "./LearningPaths";
 
 type OverviewProps = Readonly<{ onNavigate: (id: string) => void }>;
 
@@ -104,7 +104,7 @@ export function Overview({ onNavigate }: OverviewProps) {
           </button>
         </section>
       )}
-      <BeginnerPath />
+      <LearningPaths />
       <div className="metrics">
         <Metric label="Algorithms" value="12" delta="7 classical · 5 PQC" />
         <Metric label="Experiments" value="24" delta="3 completed this week" />

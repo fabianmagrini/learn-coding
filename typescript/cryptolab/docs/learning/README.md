@@ -45,3 +45,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Review untrusted sources](REVIEW-UNTRUSTED-SOURCES.md)
 - [Agent limitations knowledge check](AGENT-LIMITATIONS-CHECK.md)
 - [Beginner learning path](BEGINNER-PATH.md)
+- [Software-engineer learning path](SOFTWARE-ENGINEER-PATH.md)

@@ -19,4 +19,4 @@ Try the short learning activities first. Each lesson explains its result and off
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) builds a path for software engineers.
+Human review approved December 9, 2026. Continue with the [software-engineer path](SOFTWARE-ENGINEER-PATH.md) for key derivation, migration compatibility, and measurement.

@@ -1,5 +1,5 @@
 import { Atom, Code2, Menu, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BrowserRouter, useLocation, useNavigate } from "react-router-dom";
 import { Pill } from "./components/LabUi";
 import { labs } from "./data";
@@ -23,6 +23,12 @@ function RoutedApp() {
   const page = labs.some((lab) => lab.id === routeId) ? routeId : "overview";
   const selected = useMemo(() => labs.find((lab) => lab.id === page)!, [page]);
   const [navigationOpen, setNavigationOpen] = useState(false);
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView?.();
+    }
+  }, [location.pathname, location.hash]);
 
   function navigateTo(id: string) {
     navigate(id === "overview" ? "/" : `/labs/${id}`);
