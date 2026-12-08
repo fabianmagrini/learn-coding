@@ -8,4 +8,4 @@ Open **Overview → Browse the algorithm catalogue** to find the primitives taug
 
 Use the [beginner path](BEGINNER-PATH.md) for a recommended order. Browse the [post-quantum migration path](POST-QUANTUM-MIGRATION-PATH.md) when choosing a sequence of migration exercises.
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) adds a keyboard-accessible glossary.
+Human review approved December 9, 2026. Use the [cryptography glossary](CRYPTOGRAPHY-GLOSSARY.md) to look up terms you encounter in the catalogue.

@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M11 — Learning paths, navigation, and glossary
 
-**Next item:** M11.8 — Searchable, keyboard-accessible glossary
+**Next item:** M11.9 — Bookmarks, estimated-time summaries, and progress dashboard
 
-**Outcome:** A learner can look up unfamiliar terminology using the keyboard and follow a definition to its lab.
+**Outcome:** A learner can bookmark learning paths, review their time estimates, and resume locally saved guided lessons from the overview.
 
 **Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
 
@@ -235,7 +235,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M11.5 · P0** — Post-quantum migration path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/POST-QUANTUM-MIGRATION-PATH.md), and [browser coverage](../e2e/post-quantum-migration-path.spec.ts).
 - [x] **M11.6 · P1** — AI and discovery path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/AI-AND-DISCOVERY-PATH.md), and [browser coverage](../e2e/ai-discovery-path.spec.ts).
 - [x] **M11.7 · P0** — Searchable algorithm catalogue. Human review approved. Evidence: [catalogue UI](../src/features/overview/AlgorithmCatalogue.tsx), [search tests](../src/domain/algorithmCatalogue.test.ts), [learner guide](learning/ALGORITHM-CATALOGUE.md), and [browser coverage](../e2e/algorithm-catalogue.spec.ts).
-- [ ] **M11.8 · P0** — Searchable, keyboard-accessible glossary
+- [x] **M11.8 · P0** — Searchable, keyboard-accessible glossary. Human review approved. Evidence: [glossary UI](../src/features/overview/CryptoGlossary.tsx), [search tests](../src/domain/glossary.test.ts), [learner guide](learning/CRYPTOGRAPHY-GLOSSARY.md), and [keyboard browser coverage](../e2e/crypto-glossary.spec.ts).
 - [ ] **M11.9 · P1** — Bookmarks, estimated-time summaries, and progress dashboard
 
 ## M12 — Written learning guides

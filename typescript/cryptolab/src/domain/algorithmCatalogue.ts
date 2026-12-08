@@ -1,3 +1,5 @@
+import { filterLearningEntries } from "./learningSearch";
+
 type Entry = {
   name: string;
   family: "Classical" | "Post-quantum";
@@ -81,12 +83,9 @@ const catalogue: readonly Entry[] = [
 ];
 
 export function searchAlgorithms(query: string) {
-  const terms = query
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-  return catalogue.filter(({ name, family, purpose }) => {
-    const searchable = `${name} ${family} ${purpose}`.toLowerCase();
-    return terms.every((term) => searchable.includes(term));
-  });
+  return filterLearningEntries(
+    catalogue,
+    query,
+    ({ name, family, purpose }) => `${name} ${family} ${purpose}`,
+  );
 }

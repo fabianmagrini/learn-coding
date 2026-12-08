@@ -11,6 +11,7 @@ import { Pill } from "../../components/LabUi";
 import { labs } from "../../data";
 import { LearningPaths } from "./LearningPaths";
 import { AlgorithmCatalogue } from "./AlgorithmCatalogue";
+import { CryptoGlossary } from "./CryptoGlossary";
 
 type OverviewProps = Readonly<{ onNavigate: (id: string) => void }>;
 
@@ -66,6 +67,8 @@ export function Overview({ onNavigate }: OverviewProps) {
           </div>
           <p className="hybrid-refresher-links">
             <a href="#algorithm-catalogue">Browse the algorithm catalogue</a>
+            {" · "}
+            <a href="#cryptography-glossary">Look up a glossary term</a>
           </p>
         </div>
         <div className="orbit" aria-label="Crypto-agility illustration">
@@ -110,6 +113,7 @@ export function Overview({ onNavigate }: OverviewProps) {
       )}
       <LearningPaths />
       <AlgorithmCatalogue />
+      <CryptoGlossary />
       <div className="metrics">
         <Metric label="Algorithms" value="12" delta="7 classical · 5 PQC" />
         <Metric label="Experiments" value="24" delta="3 completed this week" />
