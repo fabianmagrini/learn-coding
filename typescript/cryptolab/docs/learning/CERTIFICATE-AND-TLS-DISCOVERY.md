@@ -24,4 +24,4 @@ This walkthrough compares evidence with policy. Certificate trust, hostname veri
 
 ## Next step
 
-References checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) examines transitive cryptographic dependencies.
+References checked and human review approved December 8, 2026. Continue with [transitive cryptographic dependencies](TRANSITIVE-CRYPTOGRAPHIC-DEPENDENCIES.md) to find providers brought in by other packages.

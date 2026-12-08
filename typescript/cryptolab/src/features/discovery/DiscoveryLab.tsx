@@ -6,6 +6,7 @@ import { filterFindings } from "../../domain/discovery";
 import { AssetTaxonomy } from "./AssetTaxonomy";
 import { SourceScanWalkthrough } from "./SourceScanWalkthrough";
 import { TlsDiscoveryWalkthrough } from "./TlsDiscoveryWalkthrough";
+import { DependencyWalkthrough } from "./DependencyWalkthrough";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -92,6 +93,7 @@ export function DiscoveryLab() {
       <AssetTaxonomy />
       <SourceScanWalkthrough />
       <TlsDiscoveryWalkthrough />
+      <DependencyWalkthrough />
     </LabShell>
   );
 }

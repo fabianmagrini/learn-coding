@@ -31,3 +31,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Cryptographic asset taxonomy](CRYPTOGRAPHIC-ASSET-TAXONOMY.md)
 - [Cryptographic source scanning](CRYPTOGRAPHIC-SOURCE-SCAN.md)
 - [Certificate and TLS discovery](CERTIFICATE-AND-TLS-DISCOVERY.md)
+- [Transitive cryptographic dependencies](TRANSITIVE-CRYPTOGRAPHIC-DEPENDENCIES.md)

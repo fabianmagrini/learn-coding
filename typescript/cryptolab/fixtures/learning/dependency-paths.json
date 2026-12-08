@@ -1,0 +1,13 @@
+{
+  "services": ["casework.example.test", "gateway.example.test", "support.example.test"],
+  "provider": "example-crypto-provider@2.4.0",
+  "dependencies": {
+    "casework.example.test": ["example-record-client@4.1.0"],
+    "example-record-client@4.1.0": ["example-envelope-sdk@1.8.0"],
+    "example-envelope-sdk@1.8.0": ["example-crypto-provider@2.4.0"],
+    "example-crypto-provider@2.4.0": [],
+    "gateway.example.test": ["example-crypto-provider@2.4.0"],
+    "support.example.test": ["example-ticket-formatter@1.2.0"],
+    "example-ticket-formatter@1.2.0": []
+  }
+}
