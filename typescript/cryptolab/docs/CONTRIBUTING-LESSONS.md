@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [PQC selection guide](../src/features/pqc/PqcSelectionGuide.tsx) in **Post-Quantum → Continue** shortlists the lab’s parameter sets by operation, minimum claimed category, and modeled public-artifact subtotal. After shortlisting, verify protocol support and encodings, run the [interoperability exercise](EXPERIMENT-RUNTIME.md#ml-kem-768-interoperability-exercise) where applicable, and measure actual wire size and performance.
+
 The [PQC artifact comparison](../src/features/pqc/PqcArtifactComparison.tsx) separates specification lengths from an illustrative exchange subtotal. Learners vary the KEM, signing set, and whether the verifier already holds a trusted key. The calculation excludes certificates and protocol framing.
 
 The [security-category comparison](../src/features/pqc/SecurityCategories.tsx) cites NIST reference problems and FIPS parameter claims. Its local filter models a minimum category and a required purpose. SLH-DSA variants are grouped by category. The exercise leaves protocol compatibility and artifact sizes to separate checks.

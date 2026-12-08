@@ -25,11 +25,11 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M4 — Post-quantum algorithm path
+**Active learner milestone:** M7 — Benchmarking and protocol impact
 
-**Next item:** M4.12 — PQC algorithm-selection guide
+**Next item:** M7.1 — Reproducible methodology, warm-up, and repeated measurements
 
-**Outcome:** A learner can shortlist post-quantum parameter sets using purpose, category, byte budget, and provider evidence.
+**Outcome:** A learner can repeat a local benchmark and distinguish warm-up operations from timed samples.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -127,7 +127,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Done when:** Learners can distinguish hashing, encryption, MACs, signatures, KDFs, and key agreement.
 
-## M4 — Post-quantum algorithm path
+## M4 — Post-quantum algorithm path (complete)
 
 **Goal:** Extend the M1 lesson pattern across standardized PQC.
 
@@ -142,7 +142,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M4.9 · P0** — Security-category comparison. Human content review approved. Evidence: [reference table and purpose filter](../src/features/pqc/SecurityCategories.tsx), [domain tests](../src/domain/pqcCategories.test.ts), and [browser coverage](../e2e/pqc-categories.spec.ts).
 - [x] **M4.10 · P0** — Key, ciphertext, and signature-size comparison. Implemented with an [artifact byte-budget exercise](../src/features/pqc/PqcArtifactComparison.tsx), [domain tests](../src/domain/pqcArtifactSizes.test.ts), and [browser coverage](../e2e/pqc-artifacts.spec.ts). Human content review approved.
 - [x] **M4.11 · P1** — Provider interoperability experiments. Implemented with a [local ML-KEM-768 cross-provider check](../scripts/check-kem-interoperability.mjs) and [learner runbook](EXPERIMENT-RUNTIME.md). Human content and provider review approved.
-- [ ] **M4.12 · P1** — PQC algorithm-selection guide
+- [x] **M4.12 · P1** — PQC algorithm-selection guide. Human content review approved. Evidence: [interactive shortlist](../src/features/pqc/PqcSelectionGuide.tsx), [constraint tests](../src/domain/pqcShortlist.test.ts), and [browser coverage](../e2e/pqc-selection.spec.ts).
 
 ## M5 — Hybrid migration path (complete)
 
