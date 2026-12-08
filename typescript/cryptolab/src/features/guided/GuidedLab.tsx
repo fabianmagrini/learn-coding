@@ -13,6 +13,7 @@ import { HandshakeSize } from "./HandshakeSize";
 import { HybridMigration } from "./HybridMigration";
 import { QuantumPrimer } from "./QuantumPrimer";
 import { ShorDemonstration } from "./ShorDemonstration";
+import { GroverDemonstration } from "./GroverDemonstration";
 
 const content: Record<string, [string, string, string[]]> = {
   hybrid: [
@@ -65,6 +66,7 @@ export function GuidedLab({ id }: { id: string }) {
         <>
           <QuantumPrimer />
           <ShorDemonstration />
+          <GroverDemonstration />
         </>
       ) : (
         <div className="generic-grid">

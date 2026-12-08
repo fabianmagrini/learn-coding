@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M6 — Quantum threat learning path
 
-**Next item:** M6.3 — Small Grover demonstration
+**Next item:** M6.4 — Symmetric versus asymmetric impact
 
-**Outcome:** A learner can explain how Grover iterations change the chance of finding a marked item in a toy search.
+**Outcome:** A learner can distinguish quantum key-search effects from structural attacks on public-key systems and explain what to migrate.
 
 **Prior milestone:** M7 — Benchmarking and protocol impact is complete and approved.
 
@@ -164,7 +164,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M6.1 · P0** — Quantum-computing primer. Human review approved. Evidence: [primer](../src/features/guided/QuantumPrimer.tsx), [learner guide](learning/QUANTUM-COMPUTING-PRIMER.md), and [browser coverage](../e2e/quantum-primer.spec.ts).
 - [x] **M6.2 · P1** — Small Shor demonstration. Human review approved. Evidence: [toy Shor demonstration](../src/features/guided/ShorDemonstration.tsx), [worked guide](learning/SHOR-ORDER-FINDING.md), and [browser coverage](../e2e/shor-demonstration.spec.ts).
-- [ ] **M6.3 · P1** — Small Grover demonstration
+- [x] **M6.3 · P1** — Small Grover demonstration. Human review approved. Evidence: [toy demonstration](../src/features/guided/GroverDemonstration.tsx), [amplitude tests](../src/domain/groverToy.test.ts), [worked guide](learning/GROVER-SEARCH.md), and [browser coverage](../e2e/grover-demonstration.spec.ts).
 - [ ] **M6.4 · P0** — Symmetric versus asymmetric impact
 - [ ] **M6.5 · P0** — Harvest-now-decrypt-later timeline
 - [ ] **M6.6 · P0** — Mosca inequality calculator

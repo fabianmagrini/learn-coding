@@ -25,4 +25,4 @@ In the first trial the half-order power is 4, and 4² − 1 = (4 − 1)(4 + 1) =
 
 Source checked and human review approved December 8, 2026. [Peter Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer*, §5](https://arxiv.org/abs/quant-ph/9508027)
 
-The [next backlog item](../LEARNING-BACKLOG.md#m6--quantum-threat-learning-path) uses Grover’s algorithm to introduce a different quantum task, search.
+Continue with the [Grover search demonstration](GROVER-SEARCH.md) to see how interference changes the probability of finding a marked entry.

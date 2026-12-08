@@ -21,3 +21,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)
 - [Quantum computing primer](QUANTUM-COMPUTING-PRIMER.md)
 - [Shor order-finding demonstration](SHOR-ORDER-FINDING.md)
+- [Grover search demonstration](GROVER-SEARCH.md)
