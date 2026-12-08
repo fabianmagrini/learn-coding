@@ -29,6 +29,8 @@ Optional mathematical and enterprise depth must not block the main journey. A le
 
 ## Typed content
 
+The [PQC artifact comparison](../src/features/pqc/PqcArtifactComparison.tsx) separates specification lengths from an illustrative exchange subtotal. Learners vary the KEM, signing set, and whether the verifier already holds a trusted key. The calculation excludes certificates and protocol framing.
+
 The [security-category comparison](../src/features/pqc/SecurityCategories.tsx) cites NIST reference problems and FIPS parameter claims. Its local filter models a minimum category and a required purpose. SLH-DSA variants are grouped by category. The exercise leaves protocol compatibility and artifact sizes to separate checks.
 
 The [hash-tree intuition exercise](../src/features/pqc/HashTreeIntuition.tsx) uses public labels and browser SHA-256 to reconstruct a four-leaf tree root. It distinguishes authenticating a path against a trusted root from verifying a signature. The toy tree omits signing keys, address-aware hashing, and the SLH-DSA hypertree.
