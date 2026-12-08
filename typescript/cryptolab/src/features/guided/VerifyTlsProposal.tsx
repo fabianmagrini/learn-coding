@@ -1,23 +1,15 @@
-import { useState } from "react";
+import { useReducer } from "react";
 import { ProvenanceLabel } from "../../components/LearningUi";
 import {
-  generateTlsAcceptanceTests,
-  verifyTlsProposal,
-} from "../../domain/tlsProposalVerification";
-
-const tests = generateTlsAcceptanceTests("TLS 1.3", "TLS 1.2");
-const proposals = [
-  {
-    label: "Draft A · Keep TLS 1.2 for compatibility",
-    allowed: ["TLS 1.2", "TLS 1.3"],
-  },
-  { label: "Draft B · Allow only TLS 1.3", allowed: ["TLS 1.3"] },
-] as const;
+  advanceTlsReview,
+  initialTlsReview,
+  proposalTests as tests,
+  tlsDrafts as proposals,
+} from "../../domain/tlsProposalWorkflow";
 
 export function VerifyTlsProposal() {
-  const [index, setIndex] = useState(0);
-  const [results, setResults] =
-    useState<ReturnType<typeof verifyTlsProposal>>();
+  const [review, dispatch] = useReducer(advanceTlsReview, initialTlsReview);
+  const { draft: index, results, stage, trail } = review;
   const proposal = proposals[index];
   const passed = results?.filter((result) => result.passed).length;
 
@@ -37,14 +29,16 @@ export function VerifyTlsProposal() {
         Policy draft{" "}
         <select
           value={index}
-          onChange={(event) => {
-            setIndex(Number(event.target.value));
-            setResults(undefined);
-          }}
+          onChange={(event) =>
+            dispatch({
+              type: "select",
+              draft: event.target.value === "0" ? 0 : 1,
+            })
+          }
         >
-          {proposals.map(({ label }, option) => (
-            <option key={label} value={option}>
-              {label}
+          {proposals.map(({ id, label }, option) => (
+            <option key={id} value={option}>
+              {id} · {label}
             </option>
           ))}
         </select>
@@ -55,7 +49,7 @@ export function VerifyTlsProposal() {
       <div>
         <button
           className="primary"
-          onClick={() => setResults(verifyTlsProposal(tests, proposal.allowed))}
+          onClick={() => dispatch({ type: "verify" })}
         >
           Run generated tests
         </button>
@@ -88,6 +82,36 @@ export function VerifyTlsProposal() {
           ))}
         </tbody>
       </table>
+      <section aria-labelledby="tls-proposal-approval">
+        <h3 id="tls-proposal-approval">Human approval and audit trail</h3>
+        <p>
+          A passing run makes the current draft eligible for approval. Switching
+          drafts or rerunning verification clears approval. Applying here
+          records a simulation event in this page session.
+        </p>
+        <div>
+          <button
+            className="ghost"
+            disabled={stage !== "reviewable"}
+            onClick={() => dispatch({ type: "approve" })}
+          >
+            Approve this draft
+          </button>{" "}
+          <button
+            className="ghost"
+            disabled={stage !== "approved"}
+            onClick={() => dispatch({ type: "apply" })}
+          >
+            Apply in simulation
+          </button>
+        </div>
+        <p aria-live="polite">{trail[trail.length - 1]}</p>
+        <ol aria-label="Session audit trail">
+          {trail.map((entry, sequence) => (
+            <li key={sequence}>{entry}</li>
+          ))}
+        </ol>
+      </section>
       <p>
         The tests call the local policy function with fixture observations. A
         reviewer still needs deployment and compatibility evidence before

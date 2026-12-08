@@ -25,4 +25,4 @@ The browser runs the cases against the same local [policy comparison function](.
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) adds an approval gate and an audit trail.
+Human review approved December 9, 2026. Continue with [human approval and the audit trail](HUMAN-APPROVAL-AND-AUDIT.md) to review and record a decision on the verified draft.
