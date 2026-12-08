@@ -19,4 +19,4 @@ Evaluate an approved authenticated-encryption migration and its nonce requiremen
 
 ## Next step
 
-References checked December 8, 2026. Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) turns a CBOM finding into an evidence-backed migration recommendation.
+References checked December 8, 2026. Human review approved December 9, 2026. Continue with the [CBOM migration recommendation review](CBOM-MIGRATION-RECOMMENDATIONS.md) to attach a verification step to a proposed action.

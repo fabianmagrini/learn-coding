@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M10 — AI-assisted remediation path
 
-**Next item:** M10.4 — CBOM risk explanation and migration recommendations
+**Next item:** M10.5 — Proposed changes, generated tests, and verification
 
-**Outcome:** A learner can cite component evidence, explain its limits, and choose a migration recommendation with a verification step.
+**Outcome:** A learner can review a scoped policy proposal and verify its behavior against requirements-derived test cases.
 
 **Prior milestone:** M9 — Discovery and CBOM learning path is complete and approved.
 
@@ -218,7 +218,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M10.1 · P0** — Verified result versus hypothesis. Human review approved. Evidence: [AI draft exercise](../src/features/guided/DraftEvidenceReview.tsx), [learner guide](learning/VERIFY-AI-DRAFT-CLAIMS.md), and [browser coverage](../e2e/draft-evidence-review.spec.ts).
 - [x] **M10.2 · P0** — Deterministic tool use. Human review approved. Evidence: [lookup lab](../src/features/guided/DeterministicLookup.tsx), [lookup contract tests](../src/domain/cbomLookup.test.ts), [learner guide](learning/DETERMINISTIC-EVIDENCE-TOOLS.md), and [browser replay coverage](../e2e/deterministic-lookup.spec.ts).
 - [x] **M10.3 · P1** — Educational weakened-cipher investigation. Human review approved. Evidence: [investigation](../src/features/guided/WeakenedCipherInvestigation.tsx), [pattern check tests](../src/domain/repeatedBlocks.test.ts), [learner guide](learning/WEAKENED-CIPHER-INVESTIGATION.md), and [browser coverage](../e2e/weakened-cipher-investigation.spec.ts).
-- [ ] **M10.4 · P0** — CBOM risk explanation and migration recommendations
+- [x] **M10.4 · P0** — CBOM risk explanation and migration recommendations. Human review approved. Evidence: [recommendation review](../src/features/guided/CbomRiskReview.tsx), [learner guide](learning/CBOM-MIGRATION-RECOMMENDATIONS.md), and [browser coverage](../e2e/cbom-risk-review.spec.ts).
 - [ ] **M10.5 · P0** — Proposed changes, generated tests, and verification
 - [ ] **M10.6 · P0** — Human approval gate and audit trail
 - [ ] **M10.7 · P0** — Prompt-injection and untrusted-source exercise
