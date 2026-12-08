@@ -7,6 +7,7 @@ import { AssetTaxonomy } from "./AssetTaxonomy";
 import { SourceScanWalkthrough } from "./SourceScanWalkthrough";
 import { TlsDiscoveryWalkthrough } from "./TlsDiscoveryWalkthrough";
 import { DependencyWalkthrough } from "./DependencyWalkthrough";
+import { EvidenceConfidence } from "./EvidenceConfidence";
 
 export function DiscoveryLab() {
   const [query, setQuery] = useState("");
@@ -94,6 +95,7 @@ export function DiscoveryLab() {
       <SourceScanWalkthrough />
       <TlsDiscoveryWalkthrough />
       <DependencyWalkthrough />
+      <EvidenceConfidence />
     </LabShell>
   );
 }

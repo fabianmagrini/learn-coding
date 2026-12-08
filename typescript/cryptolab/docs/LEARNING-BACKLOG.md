@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M9 — Discovery and CBOM learning path
 
-**Next item:** M9.5 — Evidence confidence and false positives
+**Next item:** M9.6 — CycloneDX CBOM generation and inspector
 
-**Outcome:** A learner can assess the evidence behind an inventory claim and decide whether to accept, investigate, or dismiss the finding.
+**Outcome:** A learner can generate a CycloneDX CBOM for a synthetic inventory and inspect how evidence maps to exported components.
 
 **Prior milestone:** M6 — Quantum threat learning path is complete and approved.
 
@@ -206,7 +206,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M9.2 · P0** — Source-scanning walkthrough and hard-coded algorithm discovery. Human review approved. Evidence: [walkthrough](../src/features/discovery/SourceScanWalkthrough.tsx), [matching tests](../src/domain/sourceScan.test.ts), [learner guide](learning/CRYPTOGRAPHIC-SOURCE-SCAN.md), and [browser coverage](../e2e/source-scan-walkthrough.spec.ts).
 - [x] **M9.3 · P1** — Certificate and TLS discovery. Human review approved. Evidence: [walkthrough](../src/features/discovery/TlsDiscoveryWalkthrough.tsx), [policy comparison tests](../src/domain/tlsDiscovery.test.ts), [learner guide](learning/CERTIFICATE-AND-TLS-DISCOVERY.md), and [browser coverage](../e2e/tls-discovery.spec.ts).
 - [x] **M9.4 · P1** — Transitive cryptographic dependencies. Human review approved. Evidence: [walkthrough](../src/features/discovery/DependencyWalkthrough.tsx), [path tests](../src/domain/dependencyPath.test.ts), [learner guide](learning/TRANSITIVE-CRYPTOGRAPHIC-DEPENDENCIES.md), and [browser coverage](../e2e/dependency-walkthrough.spec.ts).
-- [ ] **M9.5 · P0** — Evidence confidence and false positives
+- [x] **M9.5 · P0** — Evidence confidence and false positives. Human review approved. Evidence: [review exercise](../src/features/discovery/EvidenceConfidence.tsx), [learner guide](learning/DISCOVERY-EVIDENCE-CONFIDENCE.md), and [browser coverage](../e2e/evidence-confidence.spec.ts).
 - [ ] **M9.6 · P0** — CycloneDX CBOM generation and inspector
 - [ ] **M9.7 · P1** — Dependency graph
 - [ ] **M9.8 · P0** — Risk prioritization and migration backlog

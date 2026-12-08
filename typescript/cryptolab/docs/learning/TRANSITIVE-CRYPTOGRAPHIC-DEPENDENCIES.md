@@ -20,4 +20,4 @@ An npm lockfile describes a resolved dependency tree. In an installed project, `
 
 ## Next step
 
-References checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) examines evidence confidence and false positives.
+References checked and human review approved December 8, 2026. Continue with [discovery evidence confidence](DISCOVERY-EVIDENCE-CONFIDENCE.md) to decide when a dependency result supports a claim and when it needs corroboration.
