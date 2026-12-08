@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M11 — Learning paths, navigation, and glossary
 
-**Next item:** M11.3 — Security-engineer path
+**Next item:** M11.4 — Enterprise-architect path
 
-**Outcome:** A security engineer can trace evidence from a scoped TLS observation to an incident triage and reviewed change.
+**Outcome:** An enterprise architect can use the labs to connect migration priorities, protocol constraints, rollout gates, and decision records.
 
 **Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
 
@@ -230,7 +230,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M11.1 · P0** — Beginner path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/BEGINNER-PATH.md), and [browser navigation coverage](../e2e/beginner-path.spec.ts).
 - [x] **M11.2 · P1** — Software-engineer path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/SOFTWARE-ENGINEER-PATH.md), and [browser coverage](../e2e/software-engineer-path.spec.ts).
-- [ ] **M11.3 · P1** — Security-engineer path
+- [x] **M11.3 · P1** — Security-engineer path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/SECURITY-ENGINEER-PATH.md), and [browser coverage](../e2e/security-engineer-path.spec.ts).
 - [ ] **M11.4 · P1** — Enterprise-architect path
 - [ ] **M11.5 · P0** — Post-quantum migration path
 - [ ] **M11.6 · P1** — AI and discovery path

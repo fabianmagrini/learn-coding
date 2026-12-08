@@ -19,4 +19,4 @@ Open **Overview → Software-engineer learning path**. Each link opens the exerc
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) builds the security-engineer path.
+Human review approved December 9, 2026. Continue with the [security-engineer path](SECURITY-ENGINEER-PATH.md) to review evidence and scope a remediation.

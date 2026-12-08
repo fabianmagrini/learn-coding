@@ -64,6 +64,37 @@ const engineerSteps = [
   },
 ] as const;
 
+const securitySteps = [
+  {
+    title: "Compare a TLS observation with policy",
+    href: "/labs/discovery#tls-discovery",
+    minutes: 5,
+    outcome:
+      "Separate an observed mismatch from a session with missing evidence.",
+  },
+  {
+    title: "Assess confidence in a discovery finding",
+    href: "/labs/discovery#evidence-confidence",
+    minutes: 5,
+    outcome:
+      "Decide whether the evidence supports the finding or needs corroboration.",
+  },
+  {
+    title: "Scope a fictional algorithm advisory",
+    href: "/labs/threat#algorithm-advisory",
+    minutes: 5,
+    outcome:
+      "Trace which service matches the advisory and reassess its migration plan.",
+  },
+  {
+    title: "Verify and approve a proposed policy change",
+    href: "/labs/ai#verify-tls-proposal",
+    minutes: 10,
+    outcome:
+      "Run acceptance tests and use the audit trail to trace human approval.",
+  },
+] as const;
+
 const paths = [
   {
     id: "beginner-path",
@@ -78,6 +109,13 @@ const paths = [
     description:
       "For developers who know the basics and want to reason about implementation boundaries, compatibility, and measurement.",
     steps: engineerSteps,
+  },
+  {
+    id: "security-engineer-path",
+    title: "Security-engineer learning path",
+    description:
+      "For security reviewers who want to turn scoped evidence into a defensible remediation decision.",
+    steps: securitySteps,
   },
 ] as const;
 
