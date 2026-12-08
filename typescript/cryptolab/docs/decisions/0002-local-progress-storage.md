@@ -11,6 +11,10 @@ Learners should resume lessons without creating an account or disclosing learnin
 
 Progress uses the versioned `LessonProgress` contract and will be stored locally in the browser. It contains lesson/section IDs, completed activity IDs, prediction choices, knowledge-check outcomes, attempts, and timestamps only. Provide reset first, then export and deletion before progress features are considered complete.
 
+The overview dashboard reads the existing per-lesson records through the progress store. It counts completed section IDs that still exist in the lesson and keeps lesson reset and export attached to the lesson.
+
+Learning path bookmarks use a separate `cryptolab.path-bookmarks.v1` key containing a schema version and path IDs. Clearing bookmarks removes that record. Time estimates come from the path and lesson definitions and are calculated when the dashboard renders.
+
 ## Alternatives
 
 ### Implemented storage layout

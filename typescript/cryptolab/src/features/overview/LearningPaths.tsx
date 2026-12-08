@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { createPathBookmarkStore } from "../../learning/pathBookmarks";
+import { LessonProgressSummary } from "./LessonProgressSummary";
 import { aesGcmLesson } from "../../learning/aesGcmLesson";
 import { ecdsaLesson } from "../../learning/ecdsaLesson";
 import { hkdfLesson } from "../../learning/hkdfLesson";
@@ -246,26 +249,119 @@ const paths = [
   },
 ] as const;
 
+const pathSummaries = paths.map((path) => ({
+  ...path,
+  minutes: path.steps.reduce((total, step) => total + step.minutes, 0),
+}));
+
+const bookmarkStore = createPathBookmarkStore({
+  getItem: (key) => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: (key) => window.localStorage.removeItem(key),
+});
+
 export function LearningPaths() {
-  return paths.map(({ id, title, description, steps }) => (
-    <section
-      key={id}
-      className="panel lesson-stack hybrid-refresher-links"
-      aria-labelledby={id}
-    >
-      <h2 id={id}>{title}</h2>
-      <p>
-        About {steps.reduce((total, step) => total + step.minutes, 0)} minutes.{" "}
-        {description}
-      </p>
-      <ol>
-        {steps.map(({ title, href, minutes, outcome }) => (
-          <li key={href}>
-            <a href={href}>{title}</a> · {minutes} min
-            <p>{outcome}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  ));
+  const [bookmarks, setBookmarks] = useState(bookmarkStore.load);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const saved = pathSummaries.filter(({ id }) => bookmarks.includes(id));
+
+  useEffect(() => {
+    const refresh = () => setBookmarks(bookmarkStore.load());
+    window.addEventListener("pageshow", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
+  function save(next: string[]) {
+    setBookmarks(next);
+    setStorageAvailable(bookmarkStore.save(next));
+  }
+
+  return (
+    <>
+      <section
+        className="panel lesson-stack hybrid-refresher-links"
+        aria-labelledby="learning-dashboard"
+      >
+        <h2 id="learning-dashboard">Learning dashboard</h2>
+        <p>Bookmarks and guided lesson progress are local to this browser.</p>
+        <section aria-labelledby="bookmarked-learning-paths">
+          <h3 id="bookmarked-learning-paths">Bookmarked paths</h3>
+          {saved.length ? (
+            <>
+              <p>
+                {saved.length} bookmarked · about{" "}
+                {saved.reduce((total, path) => total + path.minutes, 0)} minutes
+                combined.
+              </p>
+              <ul>
+                {saved.map(({ id, title, minutes }) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{title}</a> · {minutes} min
+                  </li>
+                ))}
+              </ul>
+              <button className="ghost" onClick={() => save([])}>
+                Clear path bookmarks
+              </button>
+            </>
+          ) : (
+            <p>Bookmark a path to keep it here.</p>
+          )}
+          {!storageAvailable && (
+            <p role="status">
+              Browser storage is unavailable. Bookmark changes may be lost on
+              reload.
+            </p>
+          )}
+        </section>
+        <LessonProgressSummary />
+      </section>
+      {pathSummaries.map(({ id, title, description, steps, minutes }) => {
+        const bookmarked = bookmarks.includes(id);
+        return (
+          <section
+            key={id}
+            className="panel lesson-stack hybrid-refresher-links"
+            aria-labelledby={id}
+          >
+            <h2 id={id}>{title}</h2>
+            <p>
+              About {minutes} minutes. {description}
+            </p>
+            <div>
+              <button
+                className={bookmarked ? "primary" : "ghost"}
+                aria-label={`Bookmark path: ${title}`}
+                aria-pressed={bookmarked}
+                onClick={() => {
+                  const current = storageAvailable
+                    ? bookmarkStore.load()
+                    : bookmarks;
+                  save(
+                    current.includes(id)
+                      ? current.filter((value) => value !== id)
+                      : [...current, id],
+                  );
+                }}
+              >
+                Bookmark path
+              </button>
+            </div>
+            <ol>
+              {steps.map(({ title, href, minutes, outcome }) => (
+                <li key={href}>
+                  <a href={href}>{title}</a> · {minutes} min
+                  <p>{outcome}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+    </>
+  );
 }

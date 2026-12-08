@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M11 — Learning paths, navigation, and glossary
+**Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M11.9 — Bookmarks, estimated-time summaries, and progress dashboard
+**Next item:** M12.1 — Start here guide
 
-**Outcome:** A learner can bookmark learning paths, review their time estimates, and resume locally saved guided lessons from the overview.
+**Outcome:** A first-time reader can choose a path and complete a short orientation with or without running the app.
 
-**Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
+**Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -224,7 +224,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M10.7 · P0** — Prompt-injection and untrusted-source exercise. Human review approved. Evidence: [source review](../src/features/guided/UntrustedSourceReview.tsx), [boundary test](../src/domain/sourceEvidence.test.ts), [learner guide](learning/REVIEW-UNTRUSTED-SOURCES.md), and [browser coverage](../e2e/untrusted-source-review.spec.ts).
 - [x] **M10.8 · P1** — Agent limitations knowledge check. Human review approved. Evidence: [knowledge check](../src/features/guided/AgentLimitationsCheck.tsx), [learner guide](learning/AGENT-LIMITATIONS-CHECK.md), and [browser coverage](../e2e/agent-limitations-check.spec.ts).
 
-## M11 — Learning paths, navigation, and glossary
+## M11 — Learning paths, navigation, and glossary (complete)
 
 **Goal:** Make the accumulated content easy to discover and complete.
 
@@ -236,7 +236,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M11.6 · P1** — AI and discovery path. Human review approved. Evidence: [ordered path](../src/features/overview/LearningPaths.tsx), [learner guide](learning/AI-AND-DISCOVERY-PATH.md), and [browser coverage](../e2e/ai-discovery-path.spec.ts).
 - [x] **M11.7 · P0** — Searchable algorithm catalogue. Human review approved. Evidence: [catalogue UI](../src/features/overview/AlgorithmCatalogue.tsx), [search tests](../src/domain/algorithmCatalogue.test.ts), [learner guide](learning/ALGORITHM-CATALOGUE.md), and [browser coverage](../e2e/algorithm-catalogue.spec.ts).
 - [x] **M11.8 · P0** — Searchable, keyboard-accessible glossary. Human review approved. Evidence: [glossary UI](../src/features/overview/CryptoGlossary.tsx), [search tests](../src/domain/glossary.test.ts), [learner guide](learning/CRYPTOGRAPHY-GLOSSARY.md), and [keyboard browser coverage](../e2e/crypto-glossary.spec.ts).
-- [ ] **M11.9 · P1** — Bookmarks, estimated-time summaries, and progress dashboard
+- [x] **M11.9 · P1** — Bookmarks, estimated-time summaries, and progress dashboard. Human review approved. Evidence: [dashboard and bookmarks](../src/features/overview/LearningPaths.tsx), [storage tests](../src/learning/pathBookmarks.test.ts), [progress tests](../src/learning/progressSummary.test.ts), [learner guide](learning/LEARNING-DASHBOARD.md), and [browser coverage](../e2e/learning-dashboard.spec.ts).
 
 ## M12 — Written learning guides
 

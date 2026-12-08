@@ -69,6 +69,8 @@ export function Overview({ onNavigate }: OverviewProps) {
             <a href="#algorithm-catalogue">Browse the algorithm catalogue</a>
             {" · "}
             <a href="#cryptography-glossary">Look up a glossary term</a>
+            {" · "}
+            <a href="#learning-dashboard">Open the learning dashboard</a>
           </p>
         </div>
         <div className="orbit" aria-label="Crypto-agility illustration">
