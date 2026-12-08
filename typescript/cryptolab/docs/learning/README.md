@@ -17,6 +17,7 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 
 ## Available guides
 
+- [Cryptography fundamentals](CRYPTOGRAPHY-FUNDAMENTALS.md)
 - [ML-KEM-768 lesson guide](ML-KEM-768.md)
 - [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)
 - [Quantum computing primer](QUANTUM-COMPUTING-PRIMER.md)

@@ -43,4 +43,4 @@ Use the lab’s sample inputs. Some exercises run browser or server cryptography
 
 ## Continue
 
-Reference checked and human review approved December 9, 2026. Continue with the [beginner path](BEGINNER-PATH.md) or browse the [learning guide index](README.md) for another topic. The [written guide backlog](../LEARNING-BACKLOG.md#m12--written-learning-guides) tracks the cryptography fundamentals guide.
+Reference checked and human review approved December 9, 2026. Continue with the [beginner path](BEGINNER-PATH.md) or browse the [learning guide index](README.md) for another topic. Read [cryptography fundamentals](CRYPTOGRAPHY-FUNDAMENTALS.md) to choose a primitive for each security goal.
