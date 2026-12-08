@@ -164,6 +164,43 @@ const migrationSteps = [
   },
 ] as const;
 
+const aiDiscoverySteps = [
+  {
+    title: "Trace a cryptographic finding to source code",
+    href: "/labs/discovery#source-scan-walkthrough",
+    minutes: 5,
+    outcome:
+      "Separate a literal algorithm argument from an unresolved configuration reference.",
+  },
+  {
+    title: "Generate and inspect the evidence in a CBOM",
+    href: "/labs/discovery#cbom-inspector",
+    minutes: 5,
+    outcome: "Match each generated component to its source evidence.",
+  },
+  {
+    title: "Check AI draft claims against the document",
+    href: "/labs/ai#draft-evidence-review",
+    minutes: 5,
+    outcome:
+      "Distinguish a verified statement, a hypothesis, and a claim the document contradicts.",
+  },
+  {
+    title: "Review evidence from an untrusted source",
+    href: "/labs/ai#untrusted-source-review",
+    minutes: 5,
+    outcome:
+      "Keep the reported observation and leave requests from the source outside the approval decision.",
+  },
+  {
+    title: "Test a proposal and trace its approval",
+    href: "/labs/ai#verify-tls-proposal",
+    minutes: 10,
+    outcome:
+      "Run acceptance tests and record an explicit approval for the verified draft.",
+  },
+] as const;
+
 const paths = [
   {
     id: "beginner-path",
@@ -199,6 +236,13 @@ const paths = [
     description:
       "For learners who know the basics of public and symmetric keys and want to plan a hybrid transition.",
     steps: migrationSteps,
+  },
+  {
+    id: "ai-discovery-path",
+    title: "AI and discovery learning path",
+    description:
+      "For developers and reviewers who want to verify AI-assisted findings before acting on them.",
+    steps: aiDiscoverySteps,
   },
 ] as const;
 

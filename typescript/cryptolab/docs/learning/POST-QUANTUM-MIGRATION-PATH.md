@@ -20,4 +20,4 @@ Open **Overview → Post-quantum migration learning path**. Use the exercises to
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) connects discovery evidence with AI-assisted review.
+Human review approved December 9, 2026. Continue with the [AI and discovery path](AI-AND-DISCOVERY-PATH.md) to see how evidence supports an AI-assisted review.

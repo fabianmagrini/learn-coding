@@ -49,3 +49,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Security-engineer learning path](SECURITY-ENGINEER-PATH.md)
 - [Enterprise-architect learning path](ENTERPRISE-ARCHITECT-PATH.md)
 - [Post-quantum migration learning path](POST-QUANTUM-MIGRATION-PATH.md)
+- [AI and discovery learning path](AI-AND-DISCOVERY-PATH.md)
