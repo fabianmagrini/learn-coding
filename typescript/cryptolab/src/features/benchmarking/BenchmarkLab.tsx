@@ -2,6 +2,7 @@ import { CircleDot, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { signatureData } from "../../data";
+import { ArtifactWorkload } from "./ArtifactWorkload";
 import {
   digestMethod,
   runDigestBenchmark,
@@ -202,6 +203,7 @@ export function BenchmarkLab() {
           </p>
         </div>
       </div>
+      <ArtifactWorkload />
     </LabShell>
   );
 }
