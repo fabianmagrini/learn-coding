@@ -17,4 +17,4 @@ A report shows a repeated tool result and a passing test suite. **What can you t
 
 ## Next step
 
-Human review approved December 9, 2026. The [next milestone](../LEARNING-BACKLOG.md#m11--learning-paths-navigation-and-glossary) organizes the labs into learning paths.
+Human review approved December 9, 2026. The [beginner learning path](BEGINNER-PATH.md) organizes the foundational labs into an ordered route.

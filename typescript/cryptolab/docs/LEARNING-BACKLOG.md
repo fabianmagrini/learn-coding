@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M11 — Learning paths, navigation, and glossary
 
-**Next item:** M11.1 — Beginner path
+**Next item:** M11.2 — Software-engineer path
 
-**Outcome:** A new learner can find an ordered route from basic cryptographic primitives to their first post-quantum experiment.
+**Outcome:** A software engineer can follow linked exercises on key derivation, transcript context, compatibility, and measurement.
 
 **Prior milestone:** M10 — AI-assisted remediation path is complete and approved.
 
@@ -228,7 +228,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 **Goal:** Make the accumulated content easy to discover and complete.
 
-- [ ] **M11.1 · P0** — Beginner path
+- [x] **M11.1 · P0** — Beginner path. Human review approved. Evidence: [ordered path](../src/features/overview/BeginnerPath.tsx), [learner guide](learning/BEGINNER-PATH.md), and [browser navigation coverage](../e2e/beginner-path.spec.ts).
 - [ ] **M11.2 · P1** — Software-engineer path
 - [ ] **M11.3 · P1** — Security-engineer path
 - [ ] **M11.4 · P1** — Enterprise-architect path

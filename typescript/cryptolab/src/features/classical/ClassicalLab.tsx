@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import {
   AlgorithmStrip,
@@ -159,6 +159,9 @@ const algorithms = [
 
 export function ClassicalLab() {
   const { hash } = useLocation();
+  useEffect(() => {
+    document.getElementById(hash.slice(1))?.scrollIntoView?.();
+  }, [hash]);
   const [message, setMessage] = useState("Transfer $250.00 to account ••8842");
   const [active, setActive] = useState<SupportedExperiment>("SHA-256");
   const [output, setOutput] = useState("");
@@ -220,7 +223,12 @@ export function ClassicalLab() {
       sub="Build intuition for the primitives that secure today’s systems."
       tag="LIVE WEB CRYPTO"
     >
-      <details className="panel">
+      <details
+        className="panel"
+        id="sha-256-lesson"
+        open={hash === "#sha-256-lesson" || undefined}
+        style={{ scrollMarginTop: "5rem" }}
+      >
         <summary>Open guided SHA-256 lesson</summary>
         <ExperimentLesson
           lesson={sha256Lesson}
@@ -278,7 +286,12 @@ export function ClassicalLab() {
           }}
         />
       </details>
-      <details className="panel">
+      <details
+        className="panel"
+        id="aes-gcm-lesson"
+        open={hash === "#aes-gcm-lesson" || undefined}
+        style={{ scrollMarginTop: "5rem" }}
+      >
         <summary>Open guided AES-256-GCM lesson</summary>
         <ExperimentLesson
           lesson={aesGcmLesson}
@@ -297,7 +310,12 @@ export function ClassicalLab() {
           }}
         />
       </details>
-      <details className="panel">
+      <details
+        className="panel"
+        id="ecdsa-lesson"
+        open={hash === "#ecdsa-lesson" || undefined}
+        style={{ scrollMarginTop: "5rem" }}
+      >
         <summary>Open guided ECDSA P-256 lesson</summary>
         <ExperimentLesson
           lesson={ecdsaLesson}
