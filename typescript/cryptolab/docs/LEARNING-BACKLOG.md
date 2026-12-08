@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M9 — Discovery and CBOM learning path
 
-**Next item:** M9.3 — Certificate and TLS discovery
+**Next item:** M9.4 — Transitive cryptographic dependencies
 
-**Outcome:** A learner can distinguish certificate metadata, negotiated TLS settings, and configured policy using captured evidence.
+**Outcome:** A learner can trace a cryptographic provider through indirect dependencies and distinguish package evidence from runtime use.
 
 **Prior milestone:** M6 — Quantum threat learning path is complete and approved.
 
@@ -204,7 +204,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 - [x] **M9.1 · P0** — Cryptographic asset taxonomy. Human review approved. Evidence: [classification exercise](../src/features/discovery/AssetTaxonomy.tsx), [learner guide](learning/CRYPTOGRAPHIC-ASSET-TAXONOMY.md), and [browser coverage](../e2e/asset-taxonomy.spec.ts).
 - [x] **M9.2 · P0** — Source-scanning walkthrough and hard-coded algorithm discovery. Human review approved. Evidence: [walkthrough](../src/features/discovery/SourceScanWalkthrough.tsx), [matching tests](../src/domain/sourceScan.test.ts), [learner guide](learning/CRYPTOGRAPHIC-SOURCE-SCAN.md), and [browser coverage](../e2e/source-scan-walkthrough.spec.ts).
-- [ ] **M9.3 · P1** — Certificate and TLS discovery
+- [x] **M9.3 · P1** — Certificate and TLS discovery. Human review approved. Evidence: [walkthrough](../src/features/discovery/TlsDiscoveryWalkthrough.tsx), [policy comparison tests](../src/domain/tlsDiscovery.test.ts), [learner guide](learning/CERTIFICATE-AND-TLS-DISCOVERY.md), and [browser coverage](../e2e/tls-discovery.spec.ts).
 - [ ] **M9.4 · P1** — Transitive cryptographic dependencies
 - [ ] **M9.5 · P0** — Evidence confidence and false positives
 - [ ] **M9.6 · P0** — CycloneDX CBOM generation and inspector

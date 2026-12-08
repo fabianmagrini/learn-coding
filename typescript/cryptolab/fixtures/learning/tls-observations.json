@@ -1,0 +1,39 @@
+[
+  {
+    "endpoint": "portal.example.test",
+    "captureTime": "2026-12-01T10:00:00Z",
+    "allowedVersions": ["TLS 1.3"],
+    "tls": {
+      "version": "TLS 1.3",
+      "cipherSuite": "TLS_AES_128_GCM_SHA256"
+    },
+    "certificate": {
+      "issuer": "Example Faculty CA",
+      "expiresAt": "2027-05-01T00:00:00Z",
+      "subjectKey": "EC P-256",
+      "issuerSignature": "ECDSA with SHA-256"
+    }
+  },
+  {
+    "endpoint": "partner.example.test",
+    "captureTime": "2026-12-01T10:05:00Z",
+    "allowedVersions": ["TLS 1.3"],
+    "tls": {
+      "version": "TLS 1.2",
+      "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+    },
+    "certificate": {
+      "issuer": "Example Faculty CA",
+      "expiresAt": "2027-03-01T00:00:00Z",
+      "subjectKey": "RSA-2048",
+      "issuerSignature": "ECDSA with SHA-256"
+    }
+  },
+  {
+    "endpoint": "archive.example.test",
+    "captureTime": "2026-12-01T10:10:00Z",
+    "allowedVersions": ["TLS 1.3"],
+    "tls": null,
+    "certificate": null
+  }
+]

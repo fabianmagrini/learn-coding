@@ -30,3 +30,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Unexpected algorithm advisory scenario](ALGORITHM-ADVISORY-SCENARIO.md)
 - [Cryptographic asset taxonomy](CRYPTOGRAPHIC-ASSET-TAXONOMY.md)
 - [Cryptographic source scanning](CRYPTOGRAPHIC-SOURCE-SCAN.md)
+- [Certificate and TLS discovery](CERTIFICATE-AND-TLS-DISCOVERY.md)

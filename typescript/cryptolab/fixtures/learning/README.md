@@ -7,3 +7,5 @@ Allowed fixture categories include invented messages, public artifacts, malforme
 Every fixture must state its teaching purpose, use obviously fictional identities, and avoid values that could be mistaken for production measurements. A tampered fixture must retain its untampered source so learners can compare them.
 
 The [source-scan fixture](source-scan.js.txt) contrasts literal and configurable algorithm arguments with a comment and a plain string. Its parameters stand in for runtime values.
+
+The [TLS observation fixtures](tls-observations.json) represent a policy match, a version mismatch, and missing handshake evidence. The hosts, timestamps, and leaf certificate summaries are synthetic.

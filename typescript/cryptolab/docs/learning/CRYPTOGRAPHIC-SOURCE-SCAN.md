@@ -24,4 +24,4 @@ The **derived** findings come from matching a narrow text pattern in the **illus
 
 ## Next step
 
-API references checked and human review approved December 8, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m9--discovery-and-cbom-learning-path) covers certificate and TLS discovery.
+API references checked and human review approved December 8, 2026. Continue with [certificate and TLS discovery](CERTIFICATE-AND-TLS-DISCOVERY.md) to compare an offline handshake observation with intended policy.
