@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M7 — Benchmarking and protocol impact
 
-**Next item:** M7.2 — Median and percentile reporting
+**Next item:** M7.3 — Provider and environment metadata
 
-**Outcome:** A learner can interpret median and tail timings for repeated benchmark batches.
+**Outcome:** A learner can identify which browser provider and run conditions produced a benchmark result.
 
 **Prior milestone:** M1 implementation is verified. Its separate human content and security review remains pending.
 
@@ -177,7 +177,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 **Goal:** Teach cryptographic selection as an engineering trade-off.
 
 - [x] **M7.1 · P0** — Reproducible methodology, warm-up, and repeated measurements. Human review approved. Evidence: [fixed browser method](../src/domain/benchmark.ts), [timing boundary tests](../src/domain/benchmark.test.ts), and [repeat-run browser coverage](../e2e/benchmark-method.spec.ts).
-- [ ] **M7.2 · P0** — Median and percentile reporting
+- [x] **M7.2 · P0** — Median and percentile reporting. Human review approved. Evidence: [batch statistics](../src/domain/benchmark.ts), [calculation tests](../src/domain/benchmark.test.ts), and [browser coverage](../e2e/benchmark-method.spec.ts).
 - [ ] **M7.3 · P0** — Provider and environment metadata
 - [ ] **M7.4 · P0** — Key, ciphertext, and signature-size comparisons
 - [ ] **M7.5 · P1** — TLS, JWT, HTTP-header, and certificate-chain impact

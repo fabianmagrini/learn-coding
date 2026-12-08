@@ -2,12 +2,17 @@ import { CircleDot, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { LabShell, Pill } from "../../components/LabUi";
 import { signatureData } from "../../data";
-import { digestMethod, runDigestBenchmark } from "../../domain/benchmark";
+import {
+  digestMethod,
+  runDigestBenchmark,
+  summarizeBatchDurations,
+} from "../../domain/benchmark";
 
 export function BenchmarkLab() {
   const [running, setRunning] = useState(false);
   const [samples, setSamples] = useState<number[]>([]);
   const [failed, setFailed] = useState(false);
+  const summary = summarizeBatchDurations(samples);
 
   async function run() {
     setRunning(true);
@@ -66,6 +71,30 @@ export function BenchmarkLab() {
                 ? `${samples.length} measured batches complete.`
                 : "Ready to measure."}
         </p>
+        {summary && (
+          <section aria-labelledby="batch-summary">
+            <h3 id="batch-summary">Batch timing summary</h3>
+            <dl>
+              <div>
+                <dt>Median</dt>
+                <dd>{summary.median.toFixed(2)} ms</dd>
+              </div>
+              <div>
+                <dt>P75</dt>
+                <dd>{summary.p75.toFixed(2)} ms</dd>
+              </div>
+              <div>
+                <dt>P95</dt>
+                <dd>{summary.p95.toFixed(2)} ms</dd>
+              </div>
+            </dl>
+            <p>
+              The median averages the middle two batches. P75 and P95 use
+              nearest rank. With eight observations, P95 is the slowest batch in
+              this run.
+            </p>
+          </section>
+        )}
         {samples.length > 0 && (
           <ol aria-label="Measured batch durations">
             {samples.map((duration, index) => (

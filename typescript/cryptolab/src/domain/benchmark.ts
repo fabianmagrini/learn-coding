@@ -5,6 +5,19 @@ export const digestMethod = {
   operationsPerSample: 8,
 } as const;
 
+export function summarizeBatchDurations(samples: readonly number[]) {
+  if (samples.length === 0) return undefined;
+  const ordered = [...samples].sort((left, right) => left - right);
+  const middle = Math.floor(ordered.length / 2);
+  const median =
+    ordered.length % 2 === 0
+      ? (ordered[middle - 1] + ordered[middle]) / 2
+      : ordered[middle];
+  const nearestRank = (percentile: number) =>
+    ordered[Math.ceil(percentile * ordered.length) - 1];
+  return { median, p75: nearestRank(0.75), p95: nearestRank(0.95) };
+}
+
 export async function runDigestBenchmark(
   digest: () => Promise<unknown>,
   now: () => number,

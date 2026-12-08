@@ -16,6 +16,12 @@ test("repeats the fixed workload without changing signature lengths", async ({
       "8 measured batches complete.",
     );
     await expect(samples).toHaveCount(8);
+    const summary = benchmark.getByRole("region", {
+      name: "Batch timing summary",
+    });
+    await expect(summary.getByText("Median", { exact: true })).toBeVisible();
+    await expect(summary.getByText("P75", { exact: true })).toBeVisible();
+    await expect(summary.getByText("P95", { exact: true })).toBeVisible();
     await expect(samples.last()).toHaveText(/Batch 8 · \d+\.\d{2} ms/);
     await expect(page.getByText("7,856 B", { exact: true })).toBeVisible();
   }
