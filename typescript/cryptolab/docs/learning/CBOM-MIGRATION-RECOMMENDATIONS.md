@@ -24,4 +24,4 @@ The [certificate walkthrough](CERTIFICATE-AND-TLS-DISCOVERY.md) explains leaf me
 
 ## Next step
 
-Human review approved December 9, 2026. The [next backlog item](../LEARNING-BACKLOG.md#m10--ai-assisted-remediation-path) pairs a proposed change with generated tests and verification.
+Human review approved December 9, 2026. Continue with the [proposed-change lab](VERIFY-PROPOSED-CHANGES.md) to run tests derived from a requirement.

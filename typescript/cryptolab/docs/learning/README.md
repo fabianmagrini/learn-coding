@@ -40,3 +40,4 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Deterministic evidence tools](DETERMINISTIC-EVIDENCE-TOOLS.md)
 - [Weakened-cipher investigation](WEAKENED-CIPHER-INVESTIGATION.md)
 - [CBOM migration recommendations](CBOM-MIGRATION-RECOMMENDATIONS.md)
+- [Verify proposed changes](VERIFY-PROPOSED-CHANGES.md)
