@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M12.10 — AI-assisted remediation guide
+**Next item:** M12.11 — Offline glossary
 
-**Outcome:** A learner can turn a scripted AI proposal into a scoped review record with reproducible evidence, acceptance tests, and an explicit human decision.
+**Outcome:** A learner can look up definitions and find the relevant written exercise without opening the application.
 
 **Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
@@ -251,7 +251,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M12.7 · P1** — `CBOM-AND-DISCOVERY.md`. Human review approved. Evidence: [discovery guide](learning/CBOM-AND-DISCOVERY.md), [export journey](../e2e/cbom-inspector.spec.ts), and [prioritization journey](../e2e/migration-backlog.spec.ts).
 - [x] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`. Human review approved. Evidence: [benchmark guide](learning/BENCHMARKING-GUIDE.md), [throughput journey](../e2e/digest-throughput.spec.ts), and [protocol-budget journey](../e2e/protocol-budget.spec.ts).
 - [x] **M12.9 · P1** — `THREAT-MODELLING.md`. Human review approved. Evidence: [threat modelling guide](learning/THREAT-MODELLING.md), [authentication journey](../e2e/hybrid-authentication.spec.ts), and [confidentiality timeline journey](../e2e/harvest-timeline.spec.ts).
-- [ ] **M12.10 · P1** — `AI-ASSISTED-REMEDIATION.md`
+- [x] **M12.10 · P1** — `AI-ASSISTED-REMEDIATION.md`. Human review approved. Evidence: [remediation guide](learning/AI-ASSISTED-REMEDIATION.md), [proposal verification journey](../e2e/verify-tls-proposal.spec.ts), and [approval journey](../e2e/tls-approval.spec.ts).
 - [ ] **M12.11 · P0** — `GLOSSARY.md`
 
 Each guide includes audience, prerequisites, objectives, time, concepts, hands-on steps, misconceptions, review questions, primary references, and the next guide.

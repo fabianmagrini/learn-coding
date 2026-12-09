@@ -41,4 +41,4 @@ Choose one row and write the asset, trust boundary, assumed capability, control 
 
 ## Continue
 
-References checked and human review approved December 9, 2026. The [next written guide](../LEARNING-BACKLOG.md#m12--written-learning-guides) applies the same evidence discipline to AI-assisted remediation.
+References checked and human review approved December 9, 2026. Continue with the [AI-assisted remediation guide](AI-ASSISTED-REMEDIATION.md) to connect evidence, verification, and human approval.
