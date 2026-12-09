@@ -6,6 +6,8 @@ Use **Tab** to move from search to **Clear glossary search** and then to the mat
 
 The glossary covers ten terms used in the labs. Open the [offline glossary](GLOSSARY.md) for additional definitions and links to the written exercises. Use the [algorithm catalogue](ALGORITHM-CATALOGUE.md) to find a particular primitive or parameter set.
 
+In guided lessons, **Define** opens a glossary popover without leaving the lesson. The close button receives focus. Press **Escape** or activate **Close definition** to return to the term.
+
 ## References
 
 Definitions summarize terms used by the labs. Source references checked and human review approved December 9, 2026.

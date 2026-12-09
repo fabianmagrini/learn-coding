@@ -233,6 +233,7 @@ export function ClassicalLab() {
           success="Three digests generated."
           challengeLabel="Check the changed-bit count"
           exportLabel="Export SHA-256 progress"
+          glossaryTerm="Digest"
           nextRoute="/labs/pqc"
           depthNotes={{
             engineering:
@@ -280,6 +281,7 @@ export function ClassicalLab() {
           success="Four derivations compared."
           challengeLabel="Compare salt and info changes"
           exportLabel="Export HKDF progress"
+          glossaryTerm="HKDF"
           depthNotes={{
             engineering:
               "Encode context labels consistently on every peer that needs to derive the same key.",
@@ -303,6 +305,7 @@ export function ClassicalLab() {
           success="Encryption and verification checks ran."
           challengeLabel="Compare tampering results"
           exportLabel="Export AES-256-GCM progress"
+          glossaryTerm="AEAD"
           depthNotes={{
             engineering:
               "The receiver must supply the original nonce and exact associated data bytes to decrypt.",

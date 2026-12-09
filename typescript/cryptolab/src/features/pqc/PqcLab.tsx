@@ -1,6 +1,7 @@
 import { Check, Clock, Play, Server, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 import { LessonShell } from "../../components/LessonShell";
+import { GlossaryTerm } from "../../components/GlossaryTerm";
 import { Pill } from "../../components/LabUi";
 import { getKemStep, ML_KEM_768_STEP_COUNT } from "../../domain/kem";
 import { countCorrectAnswers } from "../../learning/knowledgeCheck";
@@ -12,7 +13,6 @@ import {
   KnowledgeCheck,
   NextLesson,
   ProvenanceLabel,
-  GlossaryTerm,
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
 import { KemParameterComparison } from "./KemParameterComparison";
@@ -302,7 +302,7 @@ function LearnSection({
           </p>
         </div>
       </div>
-      <GlossaryTerm term="KEM">Key encapsulation mechanism.</GlossaryTerm>
+      <GlossaryTerm term="KEM" />
       {(depth === "mathematical" || depth === "engineering") && (
         <LatticeIntuition noise={noise} onNoise={onNoise} />
       )}

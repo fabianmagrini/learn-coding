@@ -1,0 +1,20 @@
+.lesson-glossary-definition {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1.25rem;
+  color: #e9f1ed;
+  background: var(--panel);
+  border: 1px solid #789e8b;
+  border-radius: 0.5rem;
+}
+
+.lesson-glossary-definition h3 {
+  margin-top: 0;
+}
+
+.lesson-glossary-definition button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}

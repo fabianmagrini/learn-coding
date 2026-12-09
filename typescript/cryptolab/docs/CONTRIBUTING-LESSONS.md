@@ -118,6 +118,8 @@ Use the shared `ChallengeActivity` for the run control, prerequisites, case sele
 
 Author each knowledge check as a typed `check` activity with stable choice IDs and an explanation for each choice. The shared renderer records attempts and uses the same stored answer IDs for feedback and scoring. Preserve existing question and choice IDs so saved answers remain usable.
 
+Use `GlossaryTerm` with the canonical term name when a learner needs a definition without leaving the lesson. Add or update the definition in the shared glossary.
+
 ## Evidence and citations
 
 Prefer standards bodies, RFCs, official provider/runtime documentation, and original research. Blogs may clarify a concept but cannot be the sole authority for a standard or security claim.

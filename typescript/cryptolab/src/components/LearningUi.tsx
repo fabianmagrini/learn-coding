@@ -183,18 +183,6 @@ export function ChallengeActivity({
   );
 }
 
-export function GlossaryTerm({
-  term,
-  children,
-}: Readonly<{ term: string; children: ReactNode }>) {
-  return (
-    <details className="glossary-term">
-      <summary>{term}</summary>
-      <div>{children}</div>
-    </details>
-  );
-}
-
 export function NextLesson({
   title,
   rationale,

@@ -80,3 +80,9 @@ export function searchGlossary(query: string) {
     ({ term, expansion, definition }) => `${term} ${expansion} ${definition}`,
   );
 }
+
+export type GlossaryTermName = (typeof glossary)[number]["term"];
+
+export function getGlossaryTerm(term: GlossaryTermName) {
+  return glossary.find((entry) => entry.term === term);
+}

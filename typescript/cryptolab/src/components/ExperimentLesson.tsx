@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LessonShell } from "./LessonShell";
+import { GlossaryTerm } from "./GlossaryTerm";
+import type { GlossaryTermName } from "../domain/glossary";
 import {
   ChallengeActivity,
   ChoiceActivity,
@@ -25,6 +27,7 @@ export function ExperimentLesson({
   depthNotes,
   nextRoute,
   exportLabel,
+  glossaryTerm,
   providerLabel = "Browser Web Crypto on this device",
 }: {
   lesson: Lesson;
@@ -35,6 +38,7 @@ export function ExperimentLesson({
   depthNotes: Partial<Record<(typeof depthLevels)[number], string>>;
   nextRoute?: string;
   exportLabel: string;
+  glossaryTerm?: GlossaryTermName;
   providerLabel?: string;
 }) {
   const { progress, update, reset, progressJson, storageAvailable } =
@@ -102,6 +106,7 @@ export function ExperimentLesson({
             return (
               <div key={activity.id}>
                 <p>{activity.markdown}</p>
+                {glossaryTerm && <GlossaryTerm term={glossaryTerm} />}
                 <ul>
                   {lesson.objectives.map(({ id, text }) => (
                     <li key={id}>{text}</li>

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { searchGlossary } from "./glossary";
+import { getGlossaryTerm, searchGlossary } from "./glossary";
 
 it("finds terms by acronym, expansion, and definition", () => {
   expect(
@@ -14,4 +14,11 @@ it("finds terms by acronym, expansion, and definition", () => {
 it("lists all terms for an empty search and reports no unrelated results", () => {
   expect(searchGlossary(" ")).toHaveLength(10);
   expect(searchGlossary("unrelated")).toEqual([]);
+});
+
+it("looks up the exact canonical term used by a guided lesson", () => {
+  expect(getGlossaryTerm("KEM")).toMatchObject({
+    term: "KEM",
+    expansion: "Key encapsulation mechanism",
+  });
 });

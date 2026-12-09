@@ -11,6 +11,8 @@ Interactive diagrams, predictions, artifact inspectors, and assessments can excl
 
 Learning interactions are keyboard operable, screen-reader labelled, understandable without color, responsive, and compatible with reduced motion. Diagrams provide synchronized textual equivalents. Hover information is also available through focus or activation. Knowledge checks explain all answers. Accessibility is part of each backlog item's acceptance criteria and browser journey.
 
+In-context glossary definitions use a non-modal HTML popover with a named dialog, a keyboard-operable trigger, and an explicit close control. Opening focuses the close control. Escape and explicit dismissal restore focus to the invoking term.
+
 ## Alternatives
 
 - A later accessibility remediation milestone: creates expensive structural debt.
