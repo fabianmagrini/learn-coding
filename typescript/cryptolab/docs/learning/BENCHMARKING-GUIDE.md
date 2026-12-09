@@ -41,4 +41,4 @@ Change the limit to 4,096 bytes. The Authorization value remains 3,621 bytes, an
 
 ## Continue
 
-References checked and human review approved December 9, 2026. The [next written guide](../LEARNING-BACKLOG.md#m12--written-learning-guides) connects evidence to threat modelling.
+References checked and human review approved December 9, 2026. Continue with the [threat modelling guide](THREAT-MODELLING.md) to connect evidence to trust boundaries and controls.

@@ -26,6 +26,7 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [CBOM and discovery guide](CBOM-AND-DISCOVERY.md)
 - [Benchmarking and byte-budget guide](BENCHMARKING-GUIDE.md)
 - [Benchmark interpretation guide](BENCHMARK-INTERPRETATION.md)
+- [Threat modelling guide](THREAT-MODELLING.md)
 - [Quantum computing primer](QUANTUM-COMPUTING-PRIMER.md)
 - [Shor order-finding demonstration](SHOR-ORDER-FINDING.md)
 - [Grover search demonstration](GROVER-SEARCH.md)
