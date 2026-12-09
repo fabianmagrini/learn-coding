@@ -6,7 +6,7 @@ import { getKemStep, ML_KEM_768_STEP_COUNT } from "../../domain/kem";
 import { mlKemLesson } from "../../learning/mlKemLesson";
 import { useLessonProgress } from "../../components/useLessonProgress";
 import {
-  ChallengeFeedback,
+  ChallengeActivity,
   ChoiceActivity,
   KnowledgeCheck,
   NextLesson,
@@ -642,32 +642,20 @@ function ChallengeSection({
   const challenge = challenges.find((item) => item.id === selected)!;
   return (
     <div className="lesson-stack">
-      <p className="lesson-lead">
-        These challenges use synthetic artifacts and never reveal or persist key
-        material.
-      </p>
-      <div className="challenge-list">
-        {challenges.map((item) => (
-          <button
-            key={item.id}
-            className={selected === item.id ? "active" : ""}
-            onClick={() => onSelect(item.id)}
-          >
-            <span>{item.kind}</span>
-            <strong>{item.title}</strong>
-          </button>
-        ))}
-      </div>
-      <button className="primary" onClick={onRun}>
-        <Play size={15} /> Run safe challenge
-      </button>
-      {ran && (
-        <ChallengeFeedback
-          kind={challenge.kind}
-          result={challenge.result}
-          reset="Return to the original synthetic ciphertext and authenticated protocol state."
-        />
-      )}
+      <ChallengeActivity
+        instructions="These challenges use synthetic artifacts and never reveal or persist key material."
+        actionLabel="Run safe challenge"
+        onRun={onRun}
+        options={{ cases: challenges, selected, onSelect }}
+        outcome={
+          ran ? { kind: challenge.kind, text: challenge.result } : undefined
+        }
+        resetGuidance={
+          ran
+            ? "Return to the original synthetic ciphertext and authenticated protocol state."
+            : undefined
+        }
+      />
       <div className="boundary">
         <ShieldAlert />
         <div>

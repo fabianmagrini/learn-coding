@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LessonShell } from "./LessonShell";
-import { ChoiceActivity, ProvenanceLabel } from "./LearningUi";
+import {
+  ChallengeActivity,
+  ChoiceActivity,
+  ProvenanceLabel,
+} from "./LearningUi";
 import { useLessonProgress } from "./useLessonProgress";
 import { depthLevels, type Lesson } from "../learning/schema";
 
@@ -216,21 +220,17 @@ export function ExperimentLesson({
             );
           case "challenge":
             return (
-              <div key={activity.id}>
-                <p>{activity.instructions}</p>
-                <button
-                  className="ghost"
-                  disabled={!result}
-                  onClick={() => setChallenged(true)}
-                >
-                  {challengeLabel}
-                </button>
-                {!result && <p>Run the experiment first.</p>}
-                {challenged && result && (
-                  <p role="status">{result.challenge}</p>
-                )}
-                <p>{activity.resetGuidance}</p>
-              </div>
+              <ChallengeActivity
+                key={activity.id}
+                instructions={activity.instructions}
+                actionLabel={challengeLabel}
+                waiting={result ? undefined : "Run the experiment first."}
+                onRun={() => setChallenged(true)}
+                outcome={
+                  challenged && result ? { text: result.challenge } : undefined
+                }
+                resetGuidance={activity.resetGuidance}
+              />
             );
           case "continue":
             return (

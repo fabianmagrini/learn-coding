@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import type { LessonProgress, ProvenanceKind } from "../learning/schema";
+import type {
+  LessonActivity,
+  LessonProgress,
+  ProvenanceKind,
+} from "../learning/schema";
 
 export type Choice = readonly [id: string, label: string];
 
@@ -96,22 +100,76 @@ export function ProvenanceLabel({ kind }: { kind: ProvenanceKind }) {
   );
 }
 
-export function ChallengeFeedback({
-  kind,
-  result,
-  reset,
-}: {
-  kind: "mathematical" | "protocol" | "policy";
-  result: string;
-  reset: string;
-}) {
+type FailureClass = Extract<
+  LessonActivity,
+  { type: "challenge" }
+>["failureClass"];
+
+export function ChallengeActivity({
+  instructions,
+  actionLabel,
+  onRun,
+  waiting,
+  options,
+  outcome,
+  resetGuidance,
+}: Readonly<{
+  instructions: string;
+  actionLabel: string;
+  onRun: () => void;
+  waiting?: string;
+  options?: {
+    cases: readonly { id: string; title: string; kind: FailureClass }[];
+    selected: string;
+    onSelect: (id: string) => void;
+  };
+  outcome?: { text: string; kind?: FailureClass };
+  resetGuidance?: string;
+}>) {
   return (
-    <div className="feedback correct" role="status">
-      <strong>{kind.toUpperCase()} FAILURE</strong>
-      <p>{result}</p>
-      <p>
-        <b>Reset:</b> {reset}
-      </p>
+    <div className="lesson-stack">
+      <p className="lesson-lead">{instructions}</p>
+      {options && (
+        <div
+          className="challenge-list"
+          role="group"
+          aria-label="Challenge scenarios"
+        >
+          {options.cases.map(({ id, title, kind }) => (
+            <button
+              key={id}
+              className={options.selected === id ? "active" : ""}
+              aria-pressed={options.selected === id}
+              onClick={() => options.onSelect(id)}
+            >
+              <span>{kind}</span>
+              <strong>{title}</strong>
+            </button>
+          ))}
+        </div>
+      )}
+      <div>
+        <button className="primary" disabled={Boolean(waiting)} onClick={onRun}>
+          {actionLabel}
+        </button>
+      </div>
+      {waiting && <p>{waiting}</p>}
+      {outcome?.kind ? (
+        <div className="feedback correct" role="status">
+          <strong>{outcome.kind.toUpperCase()} FAILURE</strong>
+          <p>{outcome.text}</p>
+          {resetGuidance && (
+            <p>
+              <b>Reset:</b> {resetGuidance}
+            </p>
+          )}
+        </div>
+      ) : (
+        <>
+          {outcome && <p role="status">{outcome.text}</p>}
+          {resetGuidance && <p>{resetGuidance}</p>}
+        </>
+      )}
     </div>
   );
 }

@@ -114,6 +114,8 @@ Every lesson supplies:
 
 Schema changes require tests, documentation, migration consideration, and an ADR update or replacement.
 
+Use the shared `ChallengeActivity` for the run control, prerequisites, case selection when needed, and feedback. The lesson owns its evidence and decides when a new experiment or selected case clears the previous outcome.
+
 ## Evidence and citations
 
 Prefer standards bodies, RFCs, official provider/runtime documentation, and original research. Blogs may clarify a concept but cannot be the sole authority for a standard or security claim.
