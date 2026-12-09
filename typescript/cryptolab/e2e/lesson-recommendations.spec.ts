@@ -22,9 +22,11 @@ test("follows a classical lesson recommendation and shows its source and refresh
       .getByRole("region", { name: "Primary references" })
       .getByRole("link", { name: "RFC 4231 §4.2" }),
   ).toBeVisible();
-  await recommendations.getByRole("link", { name: "HKDF" }).click();
+  await recommendations.getByRole("link", { name: "HKDF" }).press("Enter");
   await expect(page).toHaveURL(/#hkdf-lesson$/);
-  await expect(page.locator("#hkdf-lesson")).toHaveAttribute("open", "");
+  const hkdf = page.locator("#hkdf-lesson");
+  await expect(hkdf).toHaveAttribute("open", "");
+  await expect(hkdf.locator("summary")).toBeFocused();
 });
 
 test("opens lattice intuition over saved ML-KEM progress and continues to the hybrid lab", async ({
@@ -66,9 +68,9 @@ test("opens lattice intuition over saved ML-KEM progress and continues to the hy
   ).toBeVisible();
   await recommendations
     .getByRole("link", { name: "Continue to hybrid migration" })
-    .click();
+    .press("Enter");
   await expect(page).toHaveURL(/\/labs\/hybrid#hybrid-refreshers$/);
   await expect(
     page.getByRole("heading", { name: "Before combining algorithms" }),
-  ).toBeVisible();
+  ).toBeFocused();
 });

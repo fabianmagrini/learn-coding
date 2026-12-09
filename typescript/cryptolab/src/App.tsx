@@ -25,9 +25,17 @@ function RoutedApp() {
   const [navigationOpen, setNavigationOpen] = useState(false);
 
   useEffect(() => {
-    if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView?.();
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+
+    const focusTarget = target.matches("details")
+      ? (target.querySelector<HTMLElement>(":scope > summary") ?? target)
+      : target;
+    if (focusTarget.tabIndex < 0 && !focusTarget.hasAttribute("tabindex")) {
+      focusTarget.tabIndex = -1;
     }
+    focusTarget.focus({ preventScroll: true });
+    target.scrollIntoView?.();
   }, [location.pathname, location.hash]);
 
   function navigateTo(id: string) {

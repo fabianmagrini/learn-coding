@@ -116,6 +116,8 @@ Schema changes require tests, documentation, migration consideration, and an ADR
 
 Use `nextLessonId` for the Continue activity and `refresherLessonId` for prerequisites with a refresher. Use the canonical lesson ID from the [algorithm catalogue](../src/domain/algorithmCatalogue.ts). Register destinations for standalone concepts alongside the catalogue and verify that a direct visit displays the linked content. The [shared recommendations panel](../src/components/LessonRecommendations.tsx) displays the typed next activity, linked prerequisites, and primary references. Keep claim-level citations beside the claims in Learn.
 
+For example, HMAC uses `nextLessonId: "hkdf-sha-256"` to recommend HKDF and `refresherLessonId: "sha-256"` for its SHA-256 prerequisite. Put exported definitions in files ending in `Lesson.ts` so the lesson link test discovers them. An unresolved next lesson displays as plain text, and an unresolved refresher is omitted. In Continue, confirm each expected link is clickable, press Enter to follow it, and check that the intended content opens and receives focus when the URL targets a section.
+
 Use the shared `ChallengeActivity` for the run control, prerequisites, case selection when needed, and feedback. The lesson owns its evidence and decides when a new experiment or selected case clears the previous outcome.
 
 Author each knowledge check as a typed `check` activity with stable choice IDs and an explanation for each choice. The shared renderer records attempts and uses the same stored answer IDs for feedback and scoring. Preserve existing question and choice IDs so saved answers remain usable.

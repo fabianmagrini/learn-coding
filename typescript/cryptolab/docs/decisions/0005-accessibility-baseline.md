@@ -13,6 +13,8 @@ Learning interactions are keyboard operable, screen-reader labelled, understanda
 
 In-context glossary definitions use a non-modal HTML popover with a named dialog, a keyboard-operable trigger, and an explicit close control. Opening focuses the close control. Escape and explicit dismissal restore focus to the invoking term.
 
+Links to in-app sections move focus to the destination as well as scrolling to it. For a collapsible lesson, focus lands on its summary control.
+
 ## Alternatives
 
 - A later accessibility remediation milestone: creates expensive structural debt.
