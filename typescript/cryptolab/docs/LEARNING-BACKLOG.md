@@ -25,13 +25,13 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Current focus
 
-**Active learner milestone:** M12 — Written learning guides
+**Active learner milestone:** M2 — Learning platform foundation
 
-**Next item:** M12.11 — Offline glossary
+**Next item:** M2.7 — Reusable challenge activities
 
-**Outcome:** A learner can look up definitions and find the relevant written exercise without opening the application.
+**Outcome:** A learner can use consistent challenge controls and feedback across provider-backed and synthetic lessons.
 
-**Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
+**Prior milestone:** M12 — Written learning guides is complete and approved.
 
 **Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
@@ -238,7 +238,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M11.8 · P0** — Searchable, keyboard-accessible glossary. Human review approved. Evidence: [glossary UI](../src/features/overview/CryptoGlossary.tsx), [search tests](../src/domain/glossary.test.ts), [learner guide](learning/CRYPTOGRAPHY-GLOSSARY.md), and [keyboard browser coverage](../e2e/crypto-glossary.spec.ts).
 - [x] **M11.9 · P1** — Bookmarks, estimated-time summaries, and progress dashboard. Human review approved. Evidence: [dashboard and bookmarks](../src/features/overview/LearningPaths.tsx), [storage tests](../src/learning/pathBookmarks.test.ts), [progress tests](../src/learning/progressSummary.test.ts), [learner guide](learning/LEARNING-DASHBOARD.md), and [browser coverage](../e2e/learning-dashboard.spec.ts).
 
-## M12 — Written learning guides
+## M12 — Written learning guides (complete)
 
 **Goal:** Keep the learning journey useful without running the application.
 
@@ -252,7 +252,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`. Human review approved. Evidence: [benchmark guide](learning/BENCHMARKING-GUIDE.md), [throughput journey](../e2e/digest-throughput.spec.ts), and [protocol-budget journey](../e2e/protocol-budget.spec.ts).
 - [x] **M12.9 · P1** — `THREAT-MODELLING.md`. Human review approved. Evidence: [threat modelling guide](learning/THREAT-MODELLING.md), [authentication journey](../e2e/hybrid-authentication.spec.ts), and [confidentiality timeline journey](../e2e/harvest-timeline.spec.ts).
 - [x] **M12.10 · P1** — `AI-ASSISTED-REMEDIATION.md`. Human review approved. Evidence: [remediation guide](learning/AI-ASSISTED-REMEDIATION.md), [proposal verification journey](../e2e/verify-tls-proposal.spec.ts), and [approval journey](../e2e/tls-approval.spec.ts).
-- [ ] **M12.11 · P0** — `GLOSSARY.md`
+- [x] **M12.11 · P0** — `GLOSSARY.md`. Human review approved. Evidence: [offline glossary](learning/GLOSSARY.md), [guide index](learning/README.md), and [searchable glossary guide](learning/CRYPTOGRAPHY-GLOSSARY.md).
 
 Each guide includes audience, prerequisites, objectives, time, concepts, hands-on steps, misconceptions, review questions, primary references, and the next guide.
 

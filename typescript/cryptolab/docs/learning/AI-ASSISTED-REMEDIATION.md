@@ -43,4 +43,4 @@ Use **Human approval and audit trail** to review and approve the passing draft, 
 
 ## Continue
 
-Reference checked and human review approved December 9, 2026. Try the [agent limitations check](AGENT-LIMITATIONS-CHECK.md), or consult the [written guide backlog](../LEARNING-BACKLOG.md#m12--written-learning-guides) for the final offline glossary.
+Reference checked and human review approved December 9, 2026. Try the [agent limitations check](AGENT-LIMITATIONS-CHECK.md), or use the [offline glossary](GLOSSARY.md) to look up unfamiliar terms.

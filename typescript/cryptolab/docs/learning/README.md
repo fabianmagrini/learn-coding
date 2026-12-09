@@ -60,5 +60,6 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 - [Post-quantum migration learning path](POST-QUANTUM-MIGRATION-PATH.md)
 - [AI and discovery learning path](AI-AND-DISCOVERY-PATH.md)
 - [Algorithm catalogue](ALGORITHM-CATALOGUE.md)
+- [Offline glossary](GLOSSARY.md)
 - [Search the cryptography glossary](CRYPTOGRAPHY-GLOSSARY.md)
 - [Learning dashboard and bookmarks](LEARNING-DASHBOARD.md)

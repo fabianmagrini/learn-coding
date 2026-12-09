@@ -15,7 +15,7 @@ You’ll choose a learning path, interpret one cryptographic result, and find th
 | Work through a hybrid post-quantum migration | [Post-quantum migration path](POST-QUANTUM-MIGRATION-PATH.md), about 70 minutes |
 | Trace a finding and check an AI-assisted recommendation | [AI and discovery path](AI-AND-DISCOVERY-PATH.md), about 30 minutes |
 
-In the running app, the paths are on **Overview**. Use the [learning dashboard](LEARNING-DASHBOARD.md) to bookmark a path and resume guided lessons. Use the [algorithm catalogue](ALGORITHM-CATALOGUE.md) for a specific primitive or the [glossary](CRYPTOGRAPHY-GLOSSARY.md) for a term.
+In the running app, the paths are on **Overview**. Use the [learning dashboard](LEARNING-DASHBOARD.md) to bookmark a path and resume guided lessons. Use the [algorithm catalogue](ALGORITHM-CATALOGUE.md) for a specific primitive or the [offline glossary](GLOSSARY.md) for a term.
 
 ## Try a first result
 

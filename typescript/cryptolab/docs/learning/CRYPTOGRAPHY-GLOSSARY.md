@@ -4,7 +4,7 @@ Open **Overview → Look up a glossary term**. Search by an acronym, its expansi
 
 Use **Tab** to move from search to **Clear glossary search** and then to the matching lesson links. **Enter** activates the focused button or link. Clearing the search returns focus to the search field and restores all definitions.
 
-The glossary covers ten terms used in the labs. Use the [algorithm catalogue](ALGORITHM-CATALOGUE.md) to find a particular primitive or parameter set.
+The glossary covers ten terms used in the labs. Open the [offline glossary](GLOSSARY.md) for additional definitions and links to the written exercises. Use the [algorithm catalogue](ALGORITHM-CATALOGUE.md) to find a particular primitive or parameter set.
 
 ## References
 
