@@ -23,17 +23,12 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 - [x] **AF.4 · P0** — Document deep-module and technology policy — Evidence: [engineering standards](ENGINEERING-STANDARDS.md) and [ADR 0006](decisions/0006-deep-feature-modules.md)
 - [x] **AF.5 · P0** — Align current browser tooling and full verification — Evidence: [package manifest](../package.json), [Playwright configuration](../playwright.config.ts), and [testing strategy](TESTING.md)
 
-## Current focus
+## Backlog status
 
-**Active learner milestone:** M2 — Learning platform foundation
+Architecture Fitness and all 12 learning milestones are complete. Every tracked item has acceptance evidence, and no items are open.
 
-**Next item:** M2.11 — Related concepts and next-lesson recommendations
+The final approved item was M2.11. Learners can follow a recommended lesson, revisit related concepts, and find primary references in a consistent format. The [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) journeys exercise the shared shell and isolated progress.
 
-**Outcome:** A learner can follow a recommended lesson, revisit related concepts, and find references in a consistent format.
-
-**Prior milestone:** M12 — Written learning guides is complete and approved.
-
-**Review record:** The project owner approved the SHA-256 lesson and M2 review. [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) exercise the shared shell and isolated progress. The remaining M2 implementation work is tracked below.
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
 
 ## Shared lesson model
@@ -52,7 +47,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 ---
 
-## M1 — Gold-standard ML-KEM-768 lesson
+## M1 — Gold-standard ML-KEM-768 lesson (complete)
 
 **Goal:** Establish the reusable educational pattern through the most important post-quantum experiment.  
 **Estimate:** 2–3 weeks.  
@@ -94,7 +89,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 
 ---
 
-## M2 — Learning platform foundation
+## M2 — Learning platform foundation (complete)
 
 **Goal:** Generalize the M1 lesson infrastructure for every laboratory.
 
@@ -108,7 +103,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M2.8 · P0** — Reusable knowledge checks with explained answers. Human review approved. Evidence: [shared check renderer](../src/components/LearningUi.tsx), [answer tests](../src/learning/knowledgeCheck.test.ts), [typed ML-KEM questions](../src/learning/mlKemLesson.ts), and [legacy progress browser coverage](../e2e/knowledge-check.spec.ts).
 - [x] **M2.9 · P0** — Claim provenance component — Evidence: [shared learning UI](../src/components/LearningUi.tsx)
 - [x] **M2.10 · P1** — Accessible glossary popover approved. Evidence: [shared definition control](../src/components/GlossaryTerm.tsx), [canonical glossary](../src/domain/glossary.ts), and [keyboard and accessibility tests](../e2e/glossary-popover.spec.ts).
-- [-] **M2.11 · P1** — Related concepts and next-lesson recommendations — Both lessons offer recommendations. A shared reference and recommendation renderer remains open.
+- [x] **M2.11 · P1** — Related concepts and next-lesson recommendations. Human review approved. Evidence: [shared recommendations and references](../src/components/LessonRecommendations.tsx), [lesson route lookup](../src/domain/algorithmCatalogue.ts), and [browser navigation tests](../e2e/lesson-recommendations.spec.ts).
 - [x] **M2.12 · P1** — Learner progress export and deletion — Evidence: [progress hook](../src/components/useLessonProgress.ts) and [ML-KEM journey](../e2e/ml-kem-lesson.spec.ts)
 
 **Done when:** A new lesson is primarily typed content and activities, without duplicating navigation, progress, quiz, reference, or persistence logic.

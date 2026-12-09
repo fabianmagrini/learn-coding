@@ -182,15 +182,3 @@ export function ChallengeActivity({
     </div>
   );
 }
-
-export function NextLesson({
-  title,
-  rationale,
-}: Readonly<{ title: string; rationale: string }>) {
-  return (
-    <section aria-labelledby="next-lesson-title">
-      <h3 id="next-lesson-title">Continue: {title}</h3>
-      <p>{rationale}</p>
-    </section>
-  );
-}

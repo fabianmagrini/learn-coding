@@ -170,7 +170,7 @@ export const hmacLesson = lessonSchema.parse({
           id: "next",
           title: "HKDF",
           type: "continue",
-          nextLessonId: "hkdf",
+          nextLessonId: "hkdf-sha-256",
           rationale:
             "Next in the learning path: use HMAC as a building block for deriving keys in separate contexts.",
         },

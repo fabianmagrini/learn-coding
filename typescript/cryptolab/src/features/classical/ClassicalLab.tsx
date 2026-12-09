@@ -234,7 +234,6 @@ export function ClassicalLab() {
           challengeLabel="Check the changed-bit count"
           exportLabel="Export SHA-256 progress"
           glossaryTerm="Digest"
-          nextRoute="/labs/pqc"
           depthNotes={{
             engineering:
               "Matching digests require matching input bytes. These samples are encoded as UTF-8.",
@@ -352,7 +351,6 @@ export function ClassicalLab() {
           success="Agreement and derivation checks ran."
           challengeLabel="Compare a fresh key"
           exportLabel="Export X25519 progress"
-          nextRoute="/labs/pqc"
           depthNotes={{
             engineering:
               "Use the authenticated protocol’s transcript and KDF rules; the browser run only illustrates local agreement.",
@@ -374,7 +372,6 @@ export function ClassicalLab() {
           success="Encryption and signature checks ran."
           challengeLabel="Verify the edited message"
           exportLabel="Export RSA progress"
-          nextRoute="/labs/pqc"
           depthNotes={{
             engineering:
               "OAEP limits input length. With RSA-2048 and SHA-256 the limit is 256 − 2 × 32 − 2 = 190 bytes.",

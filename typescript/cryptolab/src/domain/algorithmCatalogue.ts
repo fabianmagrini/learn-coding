@@ -102,3 +102,17 @@ export function searchAlgorithms(query: string) {
     ({ name, family, purpose }) => `${name} ${family} ${purpose}`,
   );
 }
+
+const conceptRoutes: ReadonlyMap<string, string> = new Map([
+  ["classical-foundations", "/labs/classical"],
+  ["threat-foundations", "/labs/threat"],
+  ["hybrid-key-establishment", "/labs/hybrid#hybrid-refreshers"],
+  ["lattice-intuition", "/labs/pqc#lattice-intuition"],
+]);
+
+export function resolveLessonRoute(lessonId: string): string | undefined {
+  return (
+    catalogue.find((entry) => entry.lessonId === lessonId)?.href ??
+    conceptRoutes.get(lessonId)
+  );
+}

@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import {
+  LessonRecommendations,
+  LessonReferenceLink,
+} from "./LessonRecommendations";
 import { LessonShell } from "./LessonShell";
 import { GlossaryTerm } from "./GlossaryTerm";
 import type { GlossaryTermName } from "../domain/glossary";
@@ -25,7 +28,6 @@ export function ExperimentLesson({
   success,
   challengeLabel,
   depthNotes,
-  nextRoute,
   exportLabel,
   glossaryTerm,
   providerLabel = "Browser Web Crypto on this device",
@@ -36,7 +38,6 @@ export function ExperimentLesson({
   success: string;
   challengeLabel: string;
   depthNotes: Partial<Record<(typeof depthLevels)[number], string>>;
-  nextRoute?: string;
   exportLabel: string;
   glossaryTerm?: GlossaryTermName;
   providerLabel?: string;
@@ -119,9 +120,9 @@ export function ExperimentLesson({
                       {claim.text} <ProvenanceLabel kind={claim.provenance} />{" "}
                       {lesson.references
                         .filter(({ id }) => claim.referenceIds.includes(id))
-                        .map(({ id, title, url }) => (
-                          <span key={id}>
-                            <a href={url}>{title}</a>{" "}
+                        .map((reference) => (
+                          <span key={reference.id}>
+                            <LessonReferenceLink reference={reference} />{" "}
                           </span>
                         ))}
                     </p>
@@ -235,14 +236,7 @@ export function ExperimentLesson({
           case "continue":
             return (
               <div key={activity.id}>
-                <p>{activity.rationale}</p>
-                <p>
-                  {nextRoute ? (
-                    <Link to={nextRoute}>{activity.title}</Link>
-                  ) : (
-                    activity.title
-                  )}
-                </p>
+                <LessonRecommendations lesson={lesson} activity={activity} />
                 <a
                   download={`${lesson.id}-progress.json`}
                   href={`data:application/json;charset=utf-8,${encodeURIComponent(progressJson)}`}

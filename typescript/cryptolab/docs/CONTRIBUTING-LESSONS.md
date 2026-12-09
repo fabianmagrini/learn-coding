@@ -114,6 +114,8 @@ Every lesson supplies:
 
 Schema changes require tests, documentation, migration consideration, and an ADR update or replacement.
 
+Use `nextLessonId` for the Continue activity and `refresherLessonId` for prerequisites with a refresher. Use the canonical lesson ID from the [algorithm catalogue](../src/domain/algorithmCatalogue.ts). Register destinations for standalone concepts alongside the catalogue and verify that a direct visit displays the linked content. The [shared recommendations panel](../src/components/LessonRecommendations.tsx) displays the typed next activity, linked prerequisites, and primary references. Keep claim-level citations beside the claims in Learn.
+
 Use the shared `ChallengeActivity` for the run control, prerequisites, case selection when needed, and feedback. The lesson owns its evidence and decides when a new experiment or selected case clears the previous outcome.
 
 Author each knowledge check as a typed `check` activity with stable choice IDs and an explanation for each choice. The shared renderer records attempts and uses the same stored answer IDs for feedback and scoring. Preserve existing question and choice IDs so saved answers remain usable.

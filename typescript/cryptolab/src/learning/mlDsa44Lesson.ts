@@ -313,7 +313,7 @@ export const mlDsa87Lesson = lessonSchema.parse({
             id: "next",
             title: "SLH-DSA",
             type: "continue",
-            nextLessonId: "slh-dsa",
+            nextLessonId: "slh-dsa-sha2-128f",
             rationale:
               "Next, compare lattice-based signatures with a stateless hash-based scheme.",
           },

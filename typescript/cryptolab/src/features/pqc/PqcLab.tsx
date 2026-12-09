@@ -1,5 +1,7 @@
 import { Check, Clock, Play, Server, ShieldAlert } from "lucide-react";
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { LessonRecommendations } from "../../components/LessonRecommendations";
 import { LessonShell } from "../../components/LessonShell";
 import { GlossaryTerm } from "../../components/GlossaryTerm";
 import { Pill } from "../../components/LabUi";
@@ -11,7 +13,6 @@ import {
   ChallengeActivity,
   ChoiceActivity,
   KnowledgeCheck,
-  NextLesson,
   ProvenanceLabel,
 } from "../../components/LearningUi";
 import type { LessonProgress } from "../../learning/schema";
@@ -80,6 +81,18 @@ const questions = mlKemLesson.sections.flatMap(({ activities }) =>
 );
 
 export function PqcLab() {
+  const location = useLocation();
+  const changeLocation = useNavigate();
+  const showLattice = location.hash === "#lattice-intuition";
+
+  function leaveLatticeLink() {
+    if (showLattice) {
+      void changeLocation(
+        { pathname: location.pathname, search: location.search },
+        { replace: true },
+      );
+    }
+  }
   const {
     progress,
     update: updateProgress,
@@ -100,20 +113,24 @@ export function PqcLab() {
   const [challengeId, setChallengeId] = useState(challenges[0].id);
   const [challengeRun, setChallengeRun] = useState(false);
   const [noise, setNoise] = useState(0);
-  const sectionIndex = Math.max(
-    0,
-    mlKemLesson.sections.findIndex(
-      (section) => section.id === progress.currentSectionId,
-    ),
-  );
+  const sectionIndex = showLattice
+    ? 0
+    : Math.max(
+        0,
+        mlKemLesson.sections.findIndex(
+          (section) => section.id === progress.currentSectionId,
+        ),
+      );
 
   function navigate(index: number) {
     const target = mlKemLesson.sections[index];
     if (!target) return;
+    leaveLatticeLink();
     updateProgress({ currentSectionId: target.id });
   }
 
   function completeSection() {
+    leaveLatticeLink();
     const currentId = mlKemLesson.sections[sectionIndex].id;
     updateProgress({
       currentSectionId: mlKemLesson.sections[sectionIndex + 1]?.id ?? currentId,
@@ -162,11 +179,17 @@ export function PqcLab() {
         anchorId="ml-kem-lesson"
         sectionIndex={sectionIndex}
         completedSectionIds={progress.completedActivityIds}
-        depth={depth}
-        onDepthChange={setDepth}
+        depth={showLattice ? "mathematical" : depth}
+        onDepthChange={(newDepth) => {
+          if (showLattice) navigate(sectionIndex);
+          setDepth(newDepth);
+        }}
         onNavigate={navigate}
         onComplete={completeSection}
-        onReset={reset}
+        onReset={() => {
+          leaveLatticeLink();
+          reset();
+        }}
       >
         {sectionIndex === 0 && (
           <LearnSection
@@ -178,7 +201,7 @@ export function PqcLab() {
                   : [...current, id],
               )
             }
-            depth={depth}
+            depth={showLattice ? "mathematical" : depth}
             noise={noise}
             onNoise={setNoise}
           />
@@ -645,28 +668,21 @@ function ContinueSection({ progress }: { progress: LessonProgress }) {
             </li>
           </ul>
         </section>
-        <NextLesson
-          title="Hybrid key establishment"
-          rationale="Explore how classical and post-quantum key establishment fit together."
-        />
       </div>
-      <section className="references">
-        <h3>Primary references</h3>
-        {mlKemLesson.references.map((reference) => (
-          <a
-            key={reference.id}
-            href={reference.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {reference.publisher}: {reference.title}
-          </a>
+      {mlKemLesson.sections
+        .flatMap(({ activities }) => activities)
+        .filter((activity) => activity.type === "continue")
+        .map((activity) => (
+          <LessonRecommendations
+            key={activity.id}
+            lesson={mlKemLesson}
+            activity={activity}
+          />
         ))}
-        <p className="lesson-note">
-          Lesson completion is educational progress, not professional
-          certification.
-        </p>
-      </section>
+      <p className="lesson-note">
+        Lesson completion is educational progress, not professional
+        certification.
+      </p>
     </div>
   );
 }
