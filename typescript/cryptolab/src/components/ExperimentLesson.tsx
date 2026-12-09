@@ -4,6 +4,7 @@ import { LessonShell } from "./LessonShell";
 import {
   ChallengeActivity,
   ChoiceActivity,
+  KnowledgeCheck,
   ProvenanceLabel,
 } from "./LearningUi";
 import { useLessonProgress } from "./useLessonProgress";
@@ -123,13 +124,8 @@ export function ExperimentLesson({
                 {depthNotes[depth] && <p>{depthNotes[depth]}</p>}
               </div>
             );
-          case "predict":
-          case "check": {
-            const prediction = activity.type === "predict";
-            const response = progress.knowledgeChecks[activity.id];
-            const selected = prediction
-              ? progress.predictions[activity.id]
-              : response?.choiceId;
+          case "predict": {
+            const selected = progress.predictions[activity.id];
             return (
               <ChoiceActivity
                 key={activity.id}
@@ -138,23 +134,12 @@ export function ExperimentLesson({
                 choices={activity.choices.map(({ id, label }) => [id, label])}
                 selected={selected}
                 onSelect={(choiceId) =>
-                  prediction
-                    ? update({
-                        predictions: {
-                          ...progress.predictions,
-                          [activity.id]: choiceId,
-                        },
-                      })
-                    : update({
-                        knowledgeChecks: {
-                          ...progress.knowledgeChecks,
-                          [activity.id]: {
-                            choiceId,
-                            correct: choiceId === activity.correctChoiceId,
-                            attempts: (response?.attempts ?? 0) + 1,
-                          },
-                        },
-                      })
+                  update({
+                    predictions: {
+                      ...progress.predictions,
+                      [activity.id]: choiceId,
+                    },
+                  })
                 }
                 feedback={
                   <p role="status">
@@ -170,6 +155,16 @@ export function ExperimentLesson({
               />
             );
           }
+          case "check":
+            return (
+              <KnowledgeCheck
+                key={activity.id}
+                questions={[activity]}
+                answers={progress.knowledgeChecks}
+                onChange={(knowledgeChecks) => update({ knowledgeChecks })}
+                showScore={false}
+              />
+            );
           case "run":
             return (
               <div key={activity.id}>

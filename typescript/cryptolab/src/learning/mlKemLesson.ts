@@ -207,23 +207,109 @@ export const mlKemLesson = lessonSchema.parse({
       title: "Check",
       activities: [
         {
-          id: "check-authentication",
+          id: "public-artifact",
           type: "check",
-          title: "Check the authentication boundary",
-          prompt: "What does a successful KEM prove?",
+          title: "Public artifacts",
+          prompt: "Which artifact is safe to send publicly?",
+          correctChoiceId: "ciphertext",
           choices: [
             {
-              id: "shared-material",
-              label: "Both operations derived matching key material",
-              explanation: "Correct; identity needs another mechanism.",
+              id: "ciphertext",
+              label: "ML-KEM ciphertext",
+              explanation: "The ciphertext and encapsulation key are public.",
             },
             {
-              id: "peer-identity",
-              label: "The peer identity is authenticated",
-              explanation: "A KEM alone does not authenticate the peer.",
+              id: "private-key",
+              label: "Private decapsulation key",
+              explanation:
+                "The decapsulation key remains with its owner. The ciphertext is public.",
             },
           ],
-          correctChoiceId: "shared-material",
+        },
+        {
+          id: "kem-purpose",
+          type: "check",
+          title: "KEM purpose",
+          prompt: "What does ML-KEM establish?",
+          correctChoiceId: "key-material",
+          choices: [
+            {
+              id: "key-material",
+              label: "Shared key material",
+              explanation:
+                "The parties use the shared material with other cryptographic mechanisms.",
+            },
+            {
+              id: "message",
+              label: "An encrypted application message",
+              explanation:
+                "The KEM ciphertext carries an encapsulation. Use a separate encryption mechanism for application data.",
+            },
+          ],
+        },
+        {
+          id: "authentication",
+          type: "check",
+          title: "Authentication boundary",
+          prompt: "Does a matching shared secret authenticate the peer?",
+          correctChoiceId: "no",
+          choices: [
+            {
+              id: "no",
+              label: "No, authentication is separate",
+              explanation:
+                "The protocol must authenticate public keys and bind identities to the exchange.",
+            },
+            {
+              id: "yes",
+              label: "Yes, identity is proven",
+              explanation:
+                "Matching material establishes agreement. Peer identity requires the surrounding protocol’s authentication check.",
+            },
+          ],
+        },
+        {
+          id: "timing",
+          type: "check",
+          title: "Timing evidence",
+          prompt: "What does the displayed duration represent?",
+          correctChoiceId: "local",
+          choices: [
+            {
+              id: "local",
+              label: "One local provider measurement",
+              explanation:
+                "Provider, hardware, runtime, workload, and methodology affect performance.",
+            },
+            {
+              id: "universal",
+              label: "Universal ML-KEM performance",
+              explanation:
+                "This run describes one provider in its local environment. Compare other configurations separately.",
+            },
+          ],
+        },
+        {
+          id: "tamper",
+          type: "check",
+          title: "Implicit rejection",
+          prompt: "What should the application do after implicit rejection?",
+          correctChoiceId: "fail-protocol",
+          choices: [
+            {
+              id: "fail-protocol",
+              label:
+                "Treat confirmation or decryption failure as a protocol failure",
+              explanation:
+                "The protocol detects failure through key confirmation or authenticated traffic.",
+            },
+            {
+              id: "trust-output",
+              label: "Trust any derived bytes as the original secret",
+              explanation:
+                "Decapsulation can produce different key material. The protocol must check confirmation or authenticated traffic.",
+            },
+          ],
         },
       ],
     },

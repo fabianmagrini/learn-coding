@@ -3,6 +3,7 @@ import { useState } from "react";
 import { LessonShell } from "../../components/LessonShell";
 import { Pill } from "../../components/LabUi";
 import { getKemStep, ML_KEM_768_STEP_COUNT } from "../../domain/kem";
+import { countCorrectAnswers } from "../../learning/knowledgeCheck";
 import { mlKemLesson } from "../../learning/mlKemLesson";
 import { useLessonProgress } from "../../components/useLessonProgress";
 import {
@@ -74,66 +75,9 @@ const challenges = [
   },
 ] as const;
 
-const questions = [
-  {
-    id: "public-artifact",
-    prompt: "Which artifact is safe to send publicly?",
-    answer: "ciphertext",
-    choices: [
-      ["ciphertext", "ML-KEM ciphertext"],
-      ["private-key", "Private decapsulation key"],
-    ],
-    explanation:
-      "The ciphertext and encapsulation key are public; the private key remains protected.",
-  },
-  {
-    id: "kem-purpose",
-    prompt: "What does ML-KEM establish?",
-    answer: "key-material",
-    choices: [
-      ["key-material", "Shared key material"],
-      ["message", "An encrypted application message"],
-    ],
-    explanation:
-      "A KEM establishes key material for use by other cryptographic mechanisms.",
-  },
-  {
-    id: "authentication",
-    prompt: "Does a matching shared secret authenticate the peer?",
-    answer: "no",
-    choices: [
-      ["no", "No, authentication is separate"],
-      ["yes", "Yes, identity is proven"],
-    ],
-    explanation:
-      "The protocol must authenticate public keys and bind identities to the exchange.",
-  },
-  {
-    id: "timing",
-    prompt: "What does the displayed duration represent?",
-    answer: "local",
-    choices: [
-      ["local", "One local provider measurement"],
-      ["universal", "Universal ML-KEM performance"],
-    ],
-    explanation:
-      "Provider, hardware, runtime, load, and methodology affect performance.",
-  },
-  {
-    id: "tamper",
-    prompt: "What should the application do after implicit rejection?",
-    answer: "fail-protocol",
-    choices: [
-      [
-        "fail-protocol",
-        "Treat confirmation or decryption failure as a protocol failure",
-      ],
-      ["trust-output", "Trust any derived bytes as the original secret"],
-    ],
-    explanation:
-      "Protocols must confirm key possession or authenticate subsequent traffic; decapsulation output alone is not success.",
-  },
-] as const;
+const questions = mlKemLesson.sections.flatMap(({ activities }) =>
+  activities.filter((activity) => activity.type === "check"),
+);
 
 export function PqcLab() {
   const {
@@ -207,20 +151,6 @@ export function PqcLab() {
     });
   }
 
-  function answer(questionId: string, choiceId: string, answer: string) {
-    const previous = progress.knowledgeChecks[questionId];
-    updateProgress({
-      knowledgeChecks: {
-        ...progress.knowledgeChecks,
-        [questionId]: {
-          choiceId,
-          correct: choiceId === answer,
-          attempts: (previous?.attempts ?? 0) + 1,
-        },
-      },
-    });
-  }
-
   return (
     <>
       <MlDsaLesson parameter="44" />
@@ -281,7 +211,11 @@ export function PqcLab() {
           />
         )}
         {sectionIndex === 5 && (
-          <CheckSection progress={progress} onAnswer={answer} />
+          <KnowledgeCheck
+            questions={questions}
+            answers={progress.knowledgeChecks}
+            onChange={(knowledgeChecks) => updateProgress({ knowledgeChecks })}
+          />
         )}
         {sectionIndex === 6 && <ContinueSection progress={progress} />}
         {sectionIndex === 6 && <KemParameterComparison />}
@@ -672,26 +606,8 @@ function ChallengeSection({
   );
 }
 
-function CheckSection({
-  progress,
-  onAnswer,
-}: {
-  progress: LessonProgress;
-  onAnswer: (question: string, choice: string, answer: string) => void;
-}) {
-  return (
-    <KnowledgeCheck
-      questions={questions}
-      progress={progress}
-      onAnswer={onAnswer}
-    />
-  );
-}
-
 function ContinueSection({ progress }: { progress: LessonProgress }) {
-  const correct = questions.filter(
-    (question) => progress.knowledgeChecks[question.id]?.correct,
-  ).length;
+  const correct = countCorrectAnswers(questions, progress.knowledgeChecks);
   return (
     <div className="lesson-stack">
       <div className="completion">

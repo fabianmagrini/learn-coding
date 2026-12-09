@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M2 — Learning platform foundation
 
-**Next item:** M2.8 — Reusable knowledge checks
+**Next item:** M2.10 — Accessible glossary popover
 
-**Outcome:** A learner can retry typed knowledge checks with explained choices and resume recorded answers across guided lessons.
+**Outcome:** A learner can open an in-context glossary definition with the keyboard and return focus to the term on dismissal.
 
 **Prior milestone:** M12 — Written learning guides is complete and approved.
 
@@ -105,7 +105,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M2.5 · P1** — Quick, engineering, mathematical, and enterprise depth levels — Evidence: [lesson shell](../src/components/LessonShell.tsx)
 - [x] **M2.6 · P0** — Reusable prediction activities — Evidence: [shared choice activity](../src/components/LearningUi.tsx)
 - [x] **M2.7 · P0** — Reusable challenge activities. Human review approved. Evidence: [shared controls and feedback](../src/components/LearningUi.tsx), [provider-backed integration](../src/components/ExperimentLesson.tsx), and [browser coverage](../e2e/challenge-activity.spec.ts).
-- [-] **M2.8 · P0** — Reusable knowledge checks with explained answers — Both lessons use shared choice controls. Assessment state and feedback still differ between lesson views.
+- [x] **M2.8 · P0** — Reusable knowledge checks with explained answers. Human review approved. Evidence: [shared check renderer](../src/components/LearningUi.tsx), [answer tests](../src/learning/knowledgeCheck.test.ts), [typed ML-KEM questions](../src/learning/mlKemLesson.ts), and [legacy progress browser coverage](../e2e/knowledge-check.spec.ts).
 - [x] **M2.9 · P0** — Claim provenance component — Evidence: [shared learning UI](../src/components/LearningUi.tsx)
 - [-] **M2.10 · P1** — Accessible glossary popover — ML-KEM has an inline disclosure.
 - [-] **M2.11 · P1** — Related concepts and next-lesson recommendations — Both lessons offer recommendations. A shared reference and recommendation renderer remains open.

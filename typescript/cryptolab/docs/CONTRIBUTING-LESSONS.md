@@ -116,6 +116,8 @@ Schema changes require tests, documentation, migration consideration, and an ADR
 
 Use the shared `ChallengeActivity` for the run control, prerequisites, case selection when needed, and feedback. The lesson owns its evidence and decides when a new experiment or selected case clears the previous outcome.
 
+Author each knowledge check as a typed `check` activity with stable choice IDs and an explanation for each choice. The shared renderer records attempts and uses the same stored answer IDs for feedback and scoring. Preserve existing question and choice IDs so saved answers remain usable.
+
 ## Evidence and citations
 
 Prefer standards bodies, RFCs, official provider/runtime documentation, and original research. Blogs may clarify a concept but cannot be the sole authority for a standard or security claim.

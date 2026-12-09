@@ -5,6 +5,13 @@ import type {
   ProvenanceKind,
 } from "../learning/schema";
 
+import {
+  countCorrectAnswers,
+  recordKnowledgeAnswer,
+  type CheckQuestion,
+  type KnowledgeAnswers,
+} from "../learning/knowledgeCheck";
+
 export type Choice = readonly [id: string, label: string];
 
 export function ChoiceActivity({
@@ -43,44 +50,46 @@ export function ChoiceActivity({
 
 export function KnowledgeCheck({
   questions,
-  progress,
-  onAnswer,
+  answers,
+  onChange,
+  showScore = true,
 }: Readonly<{
-  questions: ReadonlyArray<{
-    id: string;
-    prompt: string;
-    answer: string;
-    choices: readonly Choice[];
-    explanation: string;
-  }>;
-  progress: LessonProgress;
-  onAnswer: (question: string, choice: string, answer: string) => void;
+  questions: readonly CheckQuestion[];
+  answers: KnowledgeAnswers;
+  onChange: (answers: KnowledgeAnswers) => void;
+  showScore?: boolean;
 }>) {
-  const correct = questions.filter(
-    (question) => progress.knowledgeChecks[question.id]?.correct,
-  ).length;
   return (
     <div className="lesson-stack">
-      <p aria-live="polite">
-        {correct} / {questions.length} correct
-      </p>
+      {showScore && (
+        <p aria-live="polite">
+          {countCorrectAnswers(questions, answers)} / {questions.length} correct
+        </p>
+      )}
       {questions.map((question, index) => {
-        const response = progress.knowledgeChecks[question.id];
+        const selected = answers[question.id]?.choiceId;
+        const choice = question.choices.find(({ id }) => id === selected);
+        const correct = selected === question.correctChoiceId;
         return (
           <div className="knowledge-check" key={question.id}>
             <ChoiceActivity
               name={question.id}
-              prompt={`${index + 1}. ${question.prompt}`}
-              choices={question.choices}
-              selected={response?.choiceId}
-              onSelect={(choice) =>
-                onAnswer(question.id, choice, question.answer)
+              prompt={
+                showScore ? `${index + 1}. ${question.prompt}` : question.prompt
+              }
+              choices={question.choices.map(({ id, label }) => [id, label])}
+              selected={selected}
+              onSelect={(choiceId) =>
+                onChange(recordKnowledgeAnswer(answers, question, choiceId))
               }
               feedback={
-                response && (
-                  <p className={response.correct ? "correct" : "incorrect"}>
-                    {response.correct ? "Correct. " : "Not yet. "}
-                    {question.explanation}
+                choice && (
+                  <p
+                    role="status"
+                    className={correct ? "correct" : "incorrect"}
+                  >
+                    {correct ? "Correct. " : "Try again. "}
+                    {choice.explanation}
                   </p>
                 )
               }
