@@ -27,9 +27,9 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 **Active learner milestone:** M12 — Written learning guides
 
-**Next item:** M12.8 — Benchmarking guide
+**Next item:** M12.9 — Threat modelling guide
 
-**Outcome:** A learner can design and report a benchmark or byte-budget comparison using the metric that answers the question.
+**Outcome:** A learner can model a synthetic protocol exposure, state the assumptions, and link planned controls to observable checks.
 
 **Prior milestone:** M11 — Learning paths, navigation, and glossary is complete and approved.
 
@@ -249,7 +249,7 @@ Every lesson includes objectives, prerequisites, estimated time, progressive dep
 - [x] **M12.5 · P1** — `HYBRID-MIGRATION.md`. Human review approved. Evidence: [hybrid migration guide](learning/HYBRID-MIGRATION.md), [compatibility journey](../e2e/hybrid-compatibility.spec.ts), and [rollout journey](../e2e/hybrid-migration.spec.ts).
 - [x] **M12.6 · P1** — `CRYPTO-AGILITY.md`. Human review approved. Evidence: [crypto-agility guide](learning/CRYPTO-AGILITY.md), [format migration journey](../e2e/format-migration.spec.ts), and [recovery journey](../e2e/migration-recovery.spec.ts).
 - [x] **M12.7 · P1** — `CBOM-AND-DISCOVERY.md`. Human review approved. Evidence: [discovery guide](learning/CBOM-AND-DISCOVERY.md), [export journey](../e2e/cbom-inspector.spec.ts), and [prioritization journey](../e2e/migration-backlog.spec.ts).
-- [ ] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`
+- [x] **M12.8 · P1** — `BENCHMARKING-GUIDE.md`. Human review approved. Evidence: [benchmark guide](learning/BENCHMARKING-GUIDE.md), [throughput journey](../e2e/digest-throughput.spec.ts), and [protocol-budget journey](../e2e/protocol-budget.spec.ts).
 - [ ] **M12.9 · P1** — `THREAT-MODELLING.md`
 - [ ] **M12.10 · P1** — `AI-ASSISTED-REMEDIATION.md`
 - [ ] **M12.11 · P0** — `GLOSSARY.md`

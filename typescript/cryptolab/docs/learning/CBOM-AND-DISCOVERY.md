@@ -31,4 +31,4 @@ A cryptographic inventory is useful when it records where an asset was found and
 
 References checked and human review approved December 9, 2026. The lab uses selected synthetic records and sample assumptions. For inventory and transition planning guidance, see the [CISA, NSA, and NIST quantum-readiness publication](https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf).
 
-The [next written guide](../LEARNING-BACKLOG.md#m12--written-learning-guides) covers benchmarks and interpreting measured evidence.
+Continue with the [benchmarking guide](BENCHMARKING-GUIDE.md) to collect measured evidence and model protocol byte budgets.
