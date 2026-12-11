@@ -7,6 +7,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Pill } from "../../components/LabUi";
 import { labs } from "../../data";
 import { LearningPaths } from "./LearningPaths";
@@ -54,9 +55,10 @@ export function Overview({ onNavigate }: OverviewProps) {
             future.
           </p>
           <div className="hero-actions">
-            <button className="primary" onClick={() => onNavigate("classical")}>
-              <FlaskConical size={16} /> Start experimenting
-            </button>
+            <Link className="primary" to="/labs/classical#sha-256-lesson">
+              <FlaskConical size={16} aria-hidden="true" /> Try your first
+              experiment
+            </Link>
             <button
               className="ghost"
               onClick={() => setStorm((active) => !active)}
@@ -65,6 +67,9 @@ export function Overview({ onNavigate }: OverviewProps) {
               {storm ? "Close scenario" : "Launch crypto storm"}
             </button>
           </div>
+          <p>
+            About five minutes to predict and compare three SHA-256 digests.
+          </p>
           <p className="hybrid-refresher-links">
             <a href="#algorithm-catalogue">Browse the algorithm catalogue</a>
             {" · "}

@@ -4,6 +4,8 @@ CryptoLab is a post-quantum cryptography and crypto-agility playground for devel
 
 You’ll choose a learning path, interpret one cryptographic result, and find the evidence behind it.
 
+For a mixed-experience group, use the [team workshop facilitator guide](TEAM-WORKSHOP.md).
+
 ## Choose a starting point
 
 | If you want to… | Start with… |

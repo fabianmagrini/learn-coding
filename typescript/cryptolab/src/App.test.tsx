@@ -9,7 +9,7 @@ describe("CryptoLab user journeys", () => {
     render(<App />);
 
     await user.click(
-      screen.getByRole("button", { name: /start experimenting/i }),
+      screen.getByRole("link", { name: /try your first experiment/i }),
     );
     expect(
       screen.getByRole("heading", { name: /classical cryptography/i }),

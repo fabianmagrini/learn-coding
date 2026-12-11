@@ -4,6 +4,8 @@ An interactive post-quantum cryptography and crypto-agility learning playground.
 
 [Start here](docs/learning/START-HERE.md) to choose a learning path or try a short worked example without running the application.
 
+Running a team session? Use the [facilitator guide](docs/learning/TEAM-WORKSHOP.md) for a 60-minute workshop with a shared first experiment and a Crypto Storm team decision.
+
 CryptoLab is also an architecture learning example: it uses deep feature and service modules, explicit trust boundaries, executable dependency rules, and layered tests. See [Engineering Standards](docs/ENGINEERING-STANDARDS.md).
 
 ## Run locally

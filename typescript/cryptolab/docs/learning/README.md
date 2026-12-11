@@ -17,6 +17,7 @@ Use uppercase kebab-case filenames named in the backlog. Follow the [lesson auth
 
 ## Available guides
 
+- [Facilitator guide for a team workshop](TEAM-WORKSHOP.md)
 - [Cryptography fundamentals](CRYPTOGRAPHY-FUNDAMENTALS.md)
 - [Post-quantum primer](POST-QUANTUM-PRIMER.md)
 - [ML-KEM-768 experiment walkthrough](ML-KEM-WALKTHROUGH.md)

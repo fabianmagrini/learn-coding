@@ -25,11 +25,15 @@ Priorities are `P0` (milestone-critical), `P1` (important), and `P2` (enhancemen
 
 ## Backlog status
 
-Architecture Fitness and all 12 learning milestones are complete. Every tracked item has acceptance evidence, and no items are open.
+Architecture Fitness and all 12 learning milestones are complete. The original learning milestones have acceptance evidence. Follow-up work is tracked below.
 
 The final approved item was M2.11. Learners can follow a recommended lesson, revisit related concepts, and find primary references in a consistent format. The [ML-KEM](../e2e/ml-kem-lesson.spec.ts) and [SHA-256](../e2e/sha-256-lesson.spec.ts) journeys exercise the shared shell and isolated progress.
 
 **Delivery foundation:** [agent instructions](../AGENTS.md), [lesson authoring guide](CONTRIBUTING-LESSONS.md), [lesson contracts](../src/learning/schema.ts), and [architecture decisions](decisions/README.md).
+
+## Team workshop follow-up
+
+- [x] **TW.1 · P1** — Offer a direct first experiment, an open-ended Crypto Storm team challenge, and a facilitator guide with an offline fallback. Implementation approved. A mixed-level pilot is pending. Evidence: [first experiment journey](../e2e/first-experiment.spec.ts), [team challenge journey](../e2e/crypto-storm.spec.ts), and [facilitator guide](learning/TEAM-WORKSHOP.md).
 
 ## Shared lesson model
 
